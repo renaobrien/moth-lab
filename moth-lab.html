@@ -179,10 +179,6 @@ main .dark .sayit{color:var(--lime)}
 table th,table td{overflow-wrap:normal;word-break:normal}
 .tablewrap.wide table{min-width:640px}
 
-/* Headings follow the original serif treatment */
-h3{font:normal 1.72rem/1.16 Georgia,serif;letter-spacing:-.032em}
-.steps li{font-size:1.06rem}
-
 /* Quantum computer */
 .circuit{display:block;max-width:none}
 .circuit .cell{cursor:pointer}
@@ -195,16 +191,10 @@ h3{font:normal 1.72rem/1.16 Georgia,serif;letter-spacing:-.032em}
 .qrow .bar{height:16px}
 .qrow .amp{color:var(--mint)}
 
-/* Type system: two families. Serif for titles and the one-line statement. Sans for everything else. */
-:root{--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;--mono:var(--sans)}
-body,button,input,textarea,select{font-family:var(--sans)}
-h1,h2,h3,.sayit{font-family:var(--serif);font-weight:400}
-h4{font:600 1.05rem/1.4 var(--sans);letter-spacing:0}
-.tag,thead th,.stale{font-family:var(--sans);font-weight:600;font-size:.76rem;letter-spacing:.08em}
-.num,.metric,.circuit .gate,.circuit .qlabel,.circuit .steplabel{font-family:var(--sans);font-variant-numeric:tabular-nums}
-.metric{font-weight:600;font-size:1.9rem;letter-spacing:-.02em}
-.gates button{font-family:var(--sans)}
-pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* Long statements are body text, not headings */
+.statement{font-size:1.24rem;line-height:1.42;letter-spacing:-.012em;max-width:38ch}
+.steps li{font-size:1.02rem}
 </style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBpZD0ibCI+PHBhdGggZmlsbD0iI2RhZmY2NSIgZD0iTTUwIDQ1UTM1IDE4IDQgMjBRNiA1NSAzNCA1N1ExOSA2NyAyNSA5M1E0MyA4MSA1MCA1MiIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMzgiIHI9IjYiIGZpbGw9IiMwYjIxMWYiLz48cGF0aCBkPSJNNTAgNDRRNDggMTYgMzUgMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RhZmY2NSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PC9nPjx1c2UgaHJlZj0iI2wiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMCkgc2NhbGUoLTEgMSkiLz48ZWxsaXBzZSBjeD0iNTAiIGN5PSI1NSIgcng9IjUiIHJ5PSIxOCIgZmlsbD0iI2ZmOGI1NiIvPjwvc3ZnPgo="></head>
 <body>
 <header><nav class="wrap" aria-label="Sections"><a href="#home" aria-label="Home"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBpZD0ibCI+PHBhdGggZmlsbD0iI2RhZmY2NSIgZD0iTTUwIDQ1UTM1IDE4IDQgMjBRNiA1NSAzNCA1N1ExOSA2NyAyNSA5M1E0MyA4MSA1MCA1MiIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMzgiIHI9IjYiIGZpbGw9IiMwYjIxMWYiLz48cGF0aCBkPSJNNTAgNDRRNDggMTYgMzUgMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RhZmY2NSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PC9nPjx1c2UgaHJlZj0iI2wiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMCkgc2NhbGUoLTEgMSkiLz48ZWxsaXBzZSBjeD0iNTAiIGN5PSI1NSIgcng9IjUiIHJ5PSIxOCIgZmlsbD0iI2ZmOGI1NiIvPjwvc3ZnPgo=" width="40" height="40" alt=""></a><div id="tabs"></div><span id="saved" role="status"></span></nav>
@@ -319,6 +309,10 @@ const SRC={
  quantinuum:{label:'Quantinuum breaks error-correction world record by 10x',org:'Quantinuum',date:'2026-10-19',url:'https://www.quantinuum.com/press-releases/quantinuum-breaks-error-correction-world-record-by-10x-validating-its-leading-path-to-fault-tolerant-quantum-computing-by-2029'},
  echoes:{label:'Our Quantum Echoes algorithm is a big step toward real-world applications for quantum computing',org:'Google',date:'2025-10-22',url:'https://blog.google/innovation-and-ai/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/'},
  qubitreport:{label:'Quantum computing weekly round-up, week ending October 24, 2026',org:'The Qubit Report',date:'2026-10-23',url:'https://thequbitreport.com/quantum-computing-weekly-round-up/2026/10/23/quantum-computing-weekly-round-up-week-ending-october-24-2026/'},
+ ctxeng:{label:'Effective context engineering for AI agents',org:'Anthropic',date:'2025-09-29',url:'https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents'},
+ memsurvey:{label:'Memory in the Age of AI Agents (survey)',org:'arXiv 2512.13564',date:'2025-12-15',url:'https://arxiv.org/abs/2512.13564',note:'Revised January 13, 2026.'},
+ graphrag:{label:'GraphRAG documentation',org:'Microsoft Research',date:'',url:'https://microsoft.github.io/graphrag/',note:'Living page with a 2025 copyright line.'},
+ zdr:{label:'Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers',org:'Anthropic',date:'2026-12-17',url:'https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards'},
  ccbest:{label:'Rethinking Claude Code best practices',org:'Anthropic',date:'2026-12-16',url:'https://claude.dev/blog/rethinking-claude-code-best-practices/'},
  modeleval:{label:'How to evaluate new models: four best practices from six teams',org:'Anthropic',date:'2026-12-17',url:'https://claude.com/resources/articles/how-teams-evaluate-new-models'},
  harbor:{label:'Evaluating sandbox agents with Harbor on Gemini platform',org:'Google',date:'2026-12-16',url:'https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/'},
@@ -383,7 +377,7 @@ const MODULES=[
   deeper:['Anthropic Academy courses on Agent Skills, MCP and the Claude API (free): https://anthropic.skilljar.com/']},
  {id:'exec',title:'Executive agents and decisions',blurb:'Always-on assistants, the small models that make yes or no calls, how to test any of it, and how to tell whether a job suits an agent.',
   deeper:['Neo4j and Generative AI certification (free): https://graphacademy.neo4j.com/certifications/']},
- {id:'adv',title:'Advanced agents',blurb:'What changed in December 2026: setup over prompts, agents that run for a day, testing new models, grading outcomes, agents calling agents, and when a team of agents is worth it.'},
+ {id:'adv',title:'Advanced agents',blurb:'Setup over prompts, agents that run for a day, testing new models, grading outcomes, agents calling agents, teams of agents, context, memory, GraphRAG, and where agents run.'},
  {id:'data',title:'Systems and data',blurb:'The data layer every agent depends on: who can see which row, search by meaning, and how retrieval changed.',
   deeper:['Kleppmann and Riccomini, Designing Data-Intensive Applications, 2nd edition (book): https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/']},
  {id:'qc',title:'Run a quantum computer',blurb:'Hands-on. Eleven lessons, each with a circuit to run on the built-in quantum computer: interference, entanglement, teleportation, two algorithms, error correction, and real hardware.',
@@ -1154,7 +1148,86 @@ const LESSONS=[
   {q:'A plain shared board scored 36.9% and a fact-forwarding protocol scored 95.9%. What does that show?',options:['How agents communicate matters as much as whether they do','Boards always fail','Voting is useless'],right:0,why:'An unstructured board was worse than not talking. A specific protocol was far better.'},
   {q:'What should a multi-agent setup be compared against?',options:['Nothing','The same number of agents working independently','A person with a spreadsheet'],right:1,why:'Independent parallel runs are the cheap alternative. A team has to beat that to justify coordination.'}
  ],
- sources:['swarms','fold'],terms:['Agent','Subagent','Context window']}
+ sources:['swarms','fold'],terms:['Agent','Subagent','Context window']},
+{id:'adv-context-engineering',module:'adv',minutes:14,
+ title:'Context engineering',
+ idea:'Context engineering is deciding what goes into the model\'s limited window at each step, because quality falls as the window fills.',
+ why:'Most "the agent got dumber as the job went on" complaints are context problems. This is the skill that replaced prompt writing as the main lever on agent quality.',
+ sections:[
+  {h:'From prompt to context',html:`<p>Prompt engineering is about wording the instructions. <b>Context engineering</b> is the wider job: choosing everything the model sees at each step. That includes the instructions, the tool descriptions, documents fetched along the way, and the history of the conversation so far.</p><p>Anthropic's engineering team set the term out in September 2025 and described it as the natural next step after prompt engineering, since an agent working over many turns needs its whole context managed.</p>`},
+  {h:'Context rot',html:`<p>The reason it matters is <b>context rot</b>: as the number of tokens in the window grows, the model gets worse at recalling what is in there. Anthropic reports this across all models, with some degrading more gently than others.</p><p>So the window is a budget. Every extra document, every long tool result and every stale turn of conversation costs accuracy on everything else.</p>`},
+  {h:'Four ways to manage it',html:`<ul><li><b>Compaction.</b> When the window is nearly full, summarize the conversation and start a fresh window from the summary.</li><li><b>Structured notes.</b> The agent writes notes to a file outside the window and reads them back when needed.</li><li><b>Sub-agents.</b> A helper explores in its own clean window, possibly using tens of thousands of tokens, and hands back a short summary, often 1,000 to 2,000 tokens.</li><li><b>Just-in-time retrieval.</b> Keep light pointers, such as file names, in the window and load the contents only at the moment they are needed.</li></ul>`},
+  {h:'What the later guidance added',html:`<p>The 2026 guidance builds on this. OpenAI's September 2026 advice on skills makes the same point from another side: every skill an agent reads uses context and brings compaction closer, so the top of a skill should be a short router to the detail. Its harness case study found a single huge instructions file failed because it ate the window. Anthropic's October 2026 guide puts the practical ceiling for tool definitions at roughly 30 to 50 before tool choice degrades.</p>`}
+ ],
+ example:'A research agent reads forty reports and gets vaguer with each one. The fix has three parts. It writes a one-paragraph note per report to a file. It keeps only the list of file names in its window. When it drafts the summary, it loads the notes, and the forty full reports stay out.',
+ limits:'Compaction loses detail, and a bad summary early on can mislead the rest of the job. The main source here is from September 2025, which is over a year old. The idea has held and the product specifics around it have moved.',
+ line:'The window is a budget. Ask what is in the agent\'s context at step 50 and why each thing is there.',
+ quiz:[
+  {q:'What is context rot?',options:['Old files on a disk','The model recalling less accurately as its window fills','A billing error'],right:1,why:'More tokens in the window means worse recall of any one of them.'},
+  {q:'What does compaction do?',options:['Deletes the agent','Summarizes the conversation and continues in a fresh window','Adds more tools'],right:1,why:'It trades detail for room to keep working.'},
+  {q:'An agent must consult forty long documents. Which approach protects its context?',options:['Paste all forty in at the start','Keep pointers and load each one only when needed','Use a larger font'],right:1,why:'Just-in-time retrieval keeps the window small and loads content at the moment of use.'}
+ ],
+ sources:['ctxeng','astra','harness','fold'],terms:['Context window','Token','Compaction','Subagent','Skill']},
+
+{id:'adv-agent-memory',module:'adv',minutes:12,
+ title:'Agent memory',
+ idea:'Memory is whatever an agent keeps between tasks, and the useful questions are what kind it is, where it is stored, and who can change it.',
+ why:'Every assistant product now advertises memory. The word covers several different things with different risks, and clients need to know which one they are buying.',
+ sections:[
+  {h:'Memory and context are different',html:`<p>The <b>context window</b> is what the model can see right now. It is wiped when the task ends. <b>Memory</b> is what survives: something stored outside the window and brought back later.</p>`},
+  {h:'Three kinds, by purpose',html:`<p>A widely cited academic survey from December 2025 sorts agent memory by what it is for:</p><ul><li><b>Factual memory.</b> What the agent knows about the world and about you. "The client's fiscal year ends in March."</li><li><b>Experiential memory.</b> What it learned from doing things. "Last time this report failed because the export was in the wrong format."</li><li><b>Working memory.</b> What it is holding for the task in hand.</li></ul>`},
+  {h:'Three places it can live',html:`<p>The same survey sorts memory by form:</p><ul><li><b>As text.</b> Notes or records in a file or database, read back into the window. You can open it, read it and edit it.</li><li><b>In the model's weights.</b> Learned into the model itself by further training. You cannot read it or easily remove it.</li><li><b>In hidden internal state.</b> Kept in the model's internal representations. Also not inspectable.</li></ul><p>Almost every product on the market today uses the first kind. That is good news for control: text memory can be audited.</p>`},
+  {h:'Questions to ask of any memory feature',html:`<ul><li>Can I see what it has stored?</li><li>Can I correct or delete an entry?</li><li>What decides what gets saved?</li><li>Can something the agent reads, such as an email, write itself into memory? A 2026 survey of retrieval agents names this risk <b>memory poisoning</b>: bad content saved once keeps resurfacing.</li><li>Is memory shared across users or kept per person?</li></ul>`}
+ ],
+ example:'An assistant "remembers" that a supplier\'s bank details changed, because a fraudulent email said so three weeks ago. Nobody reviewed the memory. The next payment run uses the new details. The control that would have caught it: bank details are never written to memory from email content, and memory entries are visible to the finance lead.',
+ limits:'The survey is academic and was submitted in December 2025, which makes it just over a year old. The categories are stable. Product behavior is not covered by it and varies a great deal.',
+ line:'Ask what the agent remembers, where that is stored, and who can read and correct it. If nobody can inspect it, treat it as a risk.',
+ quiz:[
+  {q:'How does memory differ from the context window?',options:['Memory survives after the task ends','They are the same','Memory is always larger'],right:0,why:'The window is wiped at the end of a task. Memory is stored outside it and brought back.'},
+  {q:'Which form of memory can you open and edit?',options:['Memory in the model\'s weights','Memory stored as text','Hidden internal state'],right:1,why:'Text memory is a file or database record. The other two are not inspectable.'},
+  {q:'What is memory poisoning?',options:['A full disk','Bad content saved to memory that keeps resurfacing','Forgetting a password'],right:1,why:'Once a false entry is stored, the agent keeps acting on it until someone removes it.'}
+ ],
+ sources:['memsurvey','sok'],terms:['Context window','Agent','Prompt injection']},
+
+{id:'adv-graphrag',module:'adv',minutes:12,
+ title:'GraphRAG',
+ idea:'GraphRAG builds a map of the people, things and relationships in a document collection first, so it can answer questions about the whole collection that passage search cannot.',
+ why:'"What are the main themes across all our client feedback?" is the kind of question executives ask and ordinary document search fails. This is the method built for it, and it costs more.',
+ sections:[
+  {h:'What passage search misses',html:`<p>Standard retrieval finds the few passages closest in meaning to the question. That works for "what does the contract say about termination?" It fails in two cases Microsoft Research names: when the answer requires connecting facts that sit in different documents, and when the question is about the collection as a whole.</p>`},
+  {h:'How the map is built',html:`<p>Microsoft's GraphRAG does its work before any question is asked:</p><ol><li>Split the documents into units of text.</li><li>Have a model read each unit and pull out the <b>entities</b> (people, companies, products, places), the <b>relationships</b> between them, and key claims.</li><li>Link all of that into a <b>graph</b>: a network of things and the connections between them.</li><li>Group the graph into clusters of closely related things, called communities, at several levels of detail.</li><li>Write a summary of each community.</li></ol>`},
+  {h:'Two kinds of question',html:`<ul><li><b>Global search</b> answers questions about the whole collection by drawing on the community summaries. "What themes come up most?"</li><li><b>Local search</b> answers questions about a specific thing by looking at it and its neighbors in the graph. "Which suppliers are connected to this delayed project?"</li></ul><p>Plain passage search is still included as a mode. GraphRAG adds to it.</p>`},
+  {h:'The cost',html:`<p>Building the map means a model reads every document in advance, which is slower and more expensive than computing embeddings. The map also has to be rebuilt or updated as documents change. Microsoft's own documentation says the default settings may not give the best results and recommends tuning.</p><p>The test for whether it is worth it: do your users ask about connections and themes, or do they look things up?</p>`}
+ ],
+ example:'A firm has 3,000 client interview transcripts. "What did Acme say about pricing?" is a lookup, and ordinary search handles it. "What are the five most common reasons clients leave, and which account managers are linked to them?" needs themes and connections. That second question is the case for a graph.',
+ limits:'This describes one implementation, from its documentation, which carries a 2025 copyright and no version or cost figures. Other graph approaches exist. Run both methods on the same set of real questions before committing.',
+ line:'Ordinary retrieval finds passages. GraphRAG answers questions about the whole collection and the links inside it, at a higher build cost.',
+ quiz:[
+  {q:'Which question suits GraphRAG over ordinary passage search?',options:['What is the termination clause in this contract?','What themes recur across all 3,000 interviews?','What is the client\'s phone number?'],right:1,why:'Whole-collection questions are what community summaries are for.'},
+  {q:'What is an entity in this context?',options:['A person, company, product or place pulled from the text','A type of database lock','A billing unit'],right:0,why:'Entities and the relationships between them form the graph.'},
+  {q:'What is the main added cost of GraphRAG?',options:['It needs quantum hardware','A model must read every document in advance to build the map','It cannot use text'],right:1,why:'The indexing step is the expense, and it repeats as documents change.'}
+ ],
+ sources:['graphrag','llama','sok'],terms:['RAG','Embedding','Vector search']},
+
+{id:'adv-where-agents-run',module:'adv',minutes:12,
+ title:'Where agents run',
+ idea:'Choosing between a vendor\'s hosted agent service and running agents yourself comes down to who operates the machinery, where the data sits, and who holds the keys.',
+ why:'"Should we run this on their platform or ours?" comes up in every serious agent project. The answer is rarely technical. It is about data, control and staffing.',
+ sections:[
+  {h:'Three places',html:`<ul><li><b>On a laptop.</b> Fine for trying things. It stops when the lid closes, and it has access to everything on that machine.</li><li><b>Hosted by the model vendor.</b> The vendor runs the loop, the sandboxes and the session records. You supply the instructions, tools and credentials.</li><li><b>In your own cloud.</b> You run all of it and call the model as a service.</li></ul>`},
+  {h:'What hosting gives you',html:`<p>Anthropic's account of building its hosted service describes the benefits in plain terms: a failed sandbox is replaced and the job continues, a crashed harness restarts from the session log, and credentials stay in a vault the agent's code cannot reach. Its December 2026 guidance for its coding product recommends cloud sessions for long jobs for the same reasons: a fresh copy of the project, limited network access, and secrets supplied from outside.</p><p>You get that without staffing a team to build and maintain it.</p>`},
+  {h:'What self-running gives you',html:`<p>Control over where data is processed and stored, the ability to connect to systems that are not reachable from outside your network, and freedom to switch models. The cost is that reliability, security and upgrades are now your team's job.</p>`},
+  {h:'The data question is no longer all-or-nothing',html:`<p>Two December 2026 developments blur the line. Anthropic began offering <b>zero data retention</b> for eligible customers in public beta, where neither it nor the cloud provider keeps a copy of inputs and outputs, and the data sits in storage the customer controls. Mistral began hosting other labs' models on European infrastructure with EU endpoints.</p><p>So a hosted service can now meet requirements that used to force self-hosting. The questions to ask are specific: is anything retained, where is it processed, and who can review flagged content.</p>`}
+ ],
+ example:'A health-data company wants an agent to triage support tickets. Requirements: data stays in region, nothing retained by the vendor, no engineers to spare. A hosted service with zero data retention and a regional endpoint can meet all three. Two years ago the same requirements would have meant building it in-house.',
+ limits:'The zero-retention offer is in public beta, has eligibility rules, and adds automated safety monitoring that creates cases for review. Read the terms for your own situation. The hosting details describe one vendor\'s service.',
+ line:'Hosted or self-run is a question about who operates it, where the data sits and who holds the credentials. Get those three answers in writing.',
+ quiz:[
+  {q:'What does a vendor-hosted agent service take off your hands?',options:['Writing the instructions','Running and repairing the loop, sandboxes and session records','Choosing your customers'],right:1,why:'The vendor operates the machinery. You still supply instructions, tools and credentials.'},
+  {q:'What does zero data retention mean in Anthropic\'s December 2026 offer?',options:['Data is deleted after a year','Neither Anthropic nor the cloud provider keeps a copy of inputs and outputs','The model forgets how to work'],right:1,why:'The data sits in storage the customer or the offering company controls.'},
+  {q:'Which is a reason to run agents in your own cloud?',options:['You need to reach systems not accessible from outside your network','You want less work','You dislike sandboxes'],right:0,why:'Private network access and data control are the usual reasons. The trade is more operational work.'}
+ ],
+ sources:['managed','ccbest','zdr','mistral'],terms:['Harness','Sandbox','Session','Zero data retention']}
 ]
 
 ;(()=>{const order=MODULES.map(m=>m.id);LESSONS.sort((a,b)=>order.indexOf(a.module)-order.indexOf(b.module))})()
@@ -1319,7 +1392,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b
 function home(){
  const steps=['The idea, in one sentence','Why it matters','The explanation, with each term defined','Numbers, with source and date','Three questions']
  return `<div class="stack loose">
- <div class="grid">${box(`${tag('Who this is for')}<h3>Operators, founders, chiefs of staff and anyone who has to make calls about AI without being an engineer.</h3>
+ <div class="grid">${box(`${tag('Who this is for')}<p class="statement">Operators, founders, chiefs of staff and anyone who has to make calls about AI without being an engineer.</p>
  <p>${LESSONS.length} lessons, ${hours(mins(LESSONS))} in total. No code, no account.</p>
  <div class="row">${button((doneCount(LESSONS)?'Continue: ':'Start: ')+esc(nextUp().title),()=>go('lesson/'+nextUp().id),'primary')}${button('All lessons',()=>go('course'))}</div>`)}
  ${box(`${tag('Each lesson')}<ol class="steps">${steps.map(a=>`<li>${a}</li>`).join('')}</ol>`,'dark')}</div>
@@ -1334,7 +1407,7 @@ function course(){
  const n=doneCount(LESSONS)
  return head('Course')+
  `<div class="four">${[['Lessons done',n+' / '+LESSONS.length],['Time left',hours(minutesLeft())],['Notes written',Object.values(db.notes).filter(x=>x&&x.trim()).length],['Sources cited',Object.keys(SRC).length]].map(([a,b])=>`<div class="box" style="text-align:center"><span class="small">${a}</span><strong class="metric">${b}</strong></div>`).join('')}</div>
- <div class="two" style="margin-top:20px">${MODULES.map((m,i)=>box(`${line(tag('Module '+(i+1)),`<span class="small">${hours(mins(inModule(m.id)))}</span>`)}<h3>${esc(m.title)}</h3><p class="small">${esc(m.blurb)}</p>
+ <div class="two" style="margin-top:20px">${MODULES.map((m,i)=>box(`${line(tag('Module '+(i+1)),`<span class="small">${hours(mins(inModule(m.id)))}</span>`)}<h4>${esc(m.title)}</h4><p class="small">${esc(m.blurb)}</p>
  <div class="stack tight list">${inModule(m.id).map(l=>button(`<span>${LESSONS.indexOf(l)+1}. ${esc(l.title)}</span><span class="small">${db.done[l.id]?'Done':l.minutes+' min'}</span>`,()=>go('lesson/'+l.id),'lessonrow'+(db.done[l.id]?' donerow':''))).join('')}</div>
  ${m.deeper?`<details><summary>Go deeper</summary><ul class="plain">${m.deeper.map(d=>{const k=d.lastIndexOf(': http');return `<li>${ext(d.slice(k+2),d.slice(0,k))}</li>`}).join('')}</ul></details>`:''}`)).join('')}</div>`
 }
@@ -1458,7 +1531,7 @@ function orbit(){
   const curve=(fn,bold=false)=>{let a=project(fn(0));for(let i=1;i<=100;i++){const b=project(fn(tau*i/100));stroke(a,b,b[2]>=0?(bold?'#daff65':'#84dbb887'):(bold?'#b7df7670':'#588f813e'),bold?1.65:.8);a=b}}
   for(let i=0;i<12;i++)curve(t=>[C(t)*C(i*tau/24),C(t)*S(i*tau/24),S(t)])
   for(let i=-5;i<=5;i++){const v=i*tau/24;curve(t=>[C(v)*C(t),C(v)*S(t),S(v)],!i)}
-  ctx.font='600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';ctx.textAlign='center';ctx.textBaseline='middle'
+  ctx.font='14px Menlo, monospace';ctx.textAlign='center';ctx.textBaseline='middle'
   ;[[0,0,1],[0,0,-1]].forEach((v,i)=>{const a=project(v.map(x=>1.12*x));ctx.setLineDash([4,4]);stroke([0,0],a,'#bde6d1a6');ctx.setLineDash([]);ctx.fillStyle='#e3ffcd';ctx.fillText(['reads 0','reads 1'][i],a[0]*1.12,a[1]*1.14)})
   const v=vector(q.stage,q.phase),a=project(v)
   stroke([0,0],a,'#ff9362',3.5)

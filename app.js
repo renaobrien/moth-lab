@@ -71,7 +71,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b
 function home(){
  const steps=['The idea, in one sentence','Why it matters','The explanation, with each term defined','Numbers, with source and date','Three questions']
  return `<div class="stack loose">
- <div class="grid">${box(`${tag('Who this is for')}<h3>Operators, founders, chiefs of staff and anyone who has to make calls about AI without being an engineer.</h3>
+ <div class="grid">${box(`${tag('Who this is for')}<p class="statement">Operators, founders, chiefs of staff and anyone who has to make calls about AI without being an engineer.</p>
  <p>${LESSONS.length} lessons, ${hours(mins(LESSONS))} in total. No code, no account.</p>
  <div class="row">${button((doneCount(LESSONS)?'Continue: ':'Start: ')+esc(nextUp().title),()=>go('lesson/'+nextUp().id),'primary')}${button('All lessons',()=>go('course'))}</div>`)}
  ${box(`${tag('Each lesson')}<ol class="steps">${steps.map(a=>`<li>${a}</li>`).join('')}</ol>`,'dark')}</div>
@@ -86,7 +86,7 @@ function course(){
  const n=doneCount(LESSONS)
  return head('Course')+
  `<div class="four">${[['Lessons done',n+' / '+LESSONS.length],['Time left',hours(minutesLeft())],['Notes written',Object.values(db.notes).filter(x=>x&&x.trim()).length],['Sources cited',Object.keys(SRC).length]].map(([a,b])=>`<div class="box" style="text-align:center"><span class="small">${a}</span><strong class="metric">${b}</strong></div>`).join('')}</div>
- <div class="two" style="margin-top:20px">${MODULES.map((m,i)=>box(`${line(tag('Module '+(i+1)),`<span class="small">${hours(mins(inModule(m.id)))}</span>`)}<h3>${esc(m.title)}</h3><p class="small">${esc(m.blurb)}</p>
+ <div class="two" style="margin-top:20px">${MODULES.map((m,i)=>box(`${line(tag('Module '+(i+1)),`<span class="small">${hours(mins(inModule(m.id)))}</span>`)}<h4>${esc(m.title)}</h4><p class="small">${esc(m.blurb)}</p>
  <div class="stack tight list">${inModule(m.id).map(l=>button(`<span>${LESSONS.indexOf(l)+1}. ${esc(l.title)}</span><span class="small">${db.done[l.id]?'Done':l.minutes+' min'}</span>`,()=>go('lesson/'+l.id),'lessonrow'+(db.done[l.id]?' donerow':''))).join('')}</div>
  ${m.deeper?`<details><summary>Go deeper</summary><ul class="plain">${m.deeper.map(d=>{const k=d.lastIndexOf(': http');return `<li>${ext(d.slice(k+2),d.slice(0,k))}</li>`}).join('')}</ul></details>`:''}`)).join('')}</div>`
 }
@@ -210,7 +210,7 @@ function orbit(){
   const curve=(fn,bold=false)=>{let a=project(fn(0));for(let i=1;i<=100;i++){const b=project(fn(tau*i/100));stroke(a,b,b[2]>=0?(bold?'#daff65':'#84dbb887'):(bold?'#b7df7670':'#588f813e'),bold?1.65:.8);a=b}}
   for(let i=0;i<12;i++)curve(t=>[C(t)*C(i*tau/24),C(t)*S(i*tau/24),S(t)])
   for(let i=-5;i<=5;i++){const v=i*tau/24;curve(t=>[C(v)*C(t),C(v)*S(t),S(v)],!i)}
-  ctx.font='600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';ctx.textAlign='center';ctx.textBaseline='middle'
+  ctx.font='14px Menlo, monospace';ctx.textAlign='center';ctx.textBaseline='middle'
   ;[[0,0,1],[0,0,-1]].forEach((v,i)=>{const a=project(v.map(x=>1.12*x));ctx.setLineDash([4,4]);stroke([0,0],a,'#bde6d1a6');ctx.setLineDash([]);ctx.fillStyle='#e3ffcd';ctx.fillText(['reads 0','reads 1'][i],a[0]*1.12,a[1]*1.14)})
   const v=vector(q.stage,q.phase),a=project(v)
   stroke([0,0],a,'#ff9362',3.5)

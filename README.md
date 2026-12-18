@@ -2,7 +2,7 @@
 
 A free course on AI agents, data and quantum computing, written for people who run things and are not engineers.
 
-38 lessons, about seven and a half hours. A five-qubit quantum computer simulator is built in. No account, and no code unless you want it.
+42 lessons, about eight hours. A five-qubit quantum computer simulator is built in. No account, and no code unless you want it.
 
 **Open it:** https://renaobrien.github.io/moth-lab/
 
@@ -30,7 +30,7 @@ Progress and notes are saved in your own browser. Nothing is sent anywhere.
 | --- | --- |
 | **How agents are built** | What an agent is · One loop first · Skills · Tools and MCP · Pick the model per step · The harness · Brain and hands · Approval gates |
 | **Executive agents and decisions** | Always-on assistants · Decision models · Evals · Is this job agent-shaped? · Open models and where they run |
-| **Advanced agents** | From prompts to setup · Agents that run for hours · Testing a new model · Grade the outcome · Agents calling agents · When several agents help |
+| **Advanced agents** | From prompts to setup · Agents that run for hours · Testing a new model · Grade the outcome · Agents calling agents · When several agents help · Context engineering · Agent memory · GraphRAG · Where agents run |
 | **Systems and data** | Who can see which row · Search by meaning · From RAG to agentic retrieval |
 | **Run a quantum computer** | Read a qubit · Interference · Entanglement · Two bits through one qubit · Teleportation · A first algorithm · Search · Why Shor matters · Noise and error correction · The machines · Run it on a real machine |
 | **Quantum for the room** | What a qubit buys a business · What breaks · The new standards and the dates · Reading a quantum headline · A first exposure inventory |
