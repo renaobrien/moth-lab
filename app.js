@@ -75,7 +75,7 @@ function home(){
  <p>${LESSONS.length} lessons, ${hours(mins(LESSONS))} in total. No code, no account.</p>
  <div class="row">${button((doneCount(LESSONS)?'Continue: ':'Start: ')+esc(nextUp().title),()=>go('lesson/'+nextUp().id),'primary')}${button('All lessons',()=>go('course'))}</div>`)}
  ${box(`${tag('Each lesson')}<ol class="steps">${steps.map(a=>`<li>${a}</li>`).join('')}</ol>`,'dark')}</div>
- <div class="two">${MODULES.map((m,i)=>{const ls=inModule(m.id),d=doneCount(ls);return box(`${line(tag('Module '+(i+1)),`<span class="small">${d} of ${ls.length} done · ${hours(mins(ls))}</span>`)}<h3>${esc(m.title)}</h3><p>${esc(m.blurb)}</p>${bar(d/ls.length)}
+ <div class="two">${MODULES.map((m,i)=>{const ls=inModule(m.id),d=doneCount(ls);return box(`${line(tag('Module '+(i+1)),`<span class="num">${d} of ${ls.length} done · ${hours(mins(ls))}</span>`)}<h3>${esc(m.title)}</h3><p>${esc(m.blurb)}</p>${bar(d/ls.length)}
   <div class="row">${button('Open',()=>go('lesson/'+(ls.find(l=>!db.done[l.id])||ls[0]).id))}</div>`)}).join('')}</div>
  ${box(`${tag('Sources')}<p>Primary sources only, each opened on ${niceDate(CHECKED)} and shown with its publish date. Anything over a year old is marked. Prices and product names change monthly, so follow the link before quoting one.</p>`)}
  </div>`
@@ -85,9 +85,9 @@ function home(){
 function course(){
  const n=doneCount(LESSONS)
  return head('Course')+
- `<div class="four">${[['Lessons done',n+' / '+LESSONS.length],['Time left',hours(minutesLeft())],['Notes written',Object.values(db.notes).filter(x=>x&&x.trim()).length],['Sources cited',Object.keys(SRC).length]].map(([a,b])=>`<div class="box" style="text-align:center"><span class="small">${a}</span><strong class="metric">${b}</strong></div>`).join('')}</div>
- <div class="two" style="margin-top:20px">${MODULES.map((m,i)=>box(`${line(tag('Module '+(i+1)),`<span class="small">${hours(mins(inModule(m.id)))}</span>`)}<h4>${esc(m.title)}</h4><p class="small">${esc(m.blurb)}</p>
- <div class="stack tight list">${inModule(m.id).map(l=>button(`<span>${LESSONS.indexOf(l)+1}. ${esc(l.title)}</span><span class="small">${db.done[l.id]?'Done':l.minutes+' min'}</span>`,()=>go('lesson/'+l.id),'lessonrow'+(db.done[l.id]?' donerow':''))).join('')}</div>
+ `<div class="four">${[['Lessons done',n+' / '+LESSONS.length],['Time left',hours(minutesLeft())],['Notes written',Object.values(db.notes).filter(x=>x&&x.trim()).length],['Sources cited',Object.keys(SRC).length]].map(([a,b])=>`<div class="box" style="text-align:center"><span class="tag">${a}</span><strong class="metric">${b}</strong></div>`).join('')}</div>
+ <div class="two" style="margin-top:20px">${MODULES.map((m,i)=>box(`${line(tag('Module '+(i+1)),`<span class="num">${hours(mins(inModule(m.id)))}</span>`)}<h3>${esc(m.title)}</h3><p class="small">${esc(m.blurb)}</p>
+ <div class="stack tight list">${inModule(m.id).map(l=>button(`<span>${LESSONS.indexOf(l)+1}. ${esc(l.title)}</span><span class="num">${db.done[l.id]?'Done':l.minutes+' min'}</span>`,()=>go('lesson/'+l.id),'lessonrow'+(db.done[l.id]?' donerow':''))).join('')}</div>
  ${m.deeper?`<details><summary>Go deeper</summary><ul class="plain">${m.deeper.map(d=>{const k=d.lastIndexOf(': http');return `<li>${ext(d.slice(k+2),d.slice(0,k))}</li>`}).join('')}</ul></details>`:''}`)).join('')}</div>`
 }
 
@@ -115,7 +115,7 @@ function lesson(){
  const right=l.quiz.filter((q,qi)=>picks[qi]===q.right).length,answered=l.quiz.filter((q,qi)=>picks[qi]!=null).length
  const quiz=l.quiz.map((q,qi)=>{
   const pick=picks[qi]
-  return `<div class="stack tight quiz"><h4>${qi+1}. ${esc(q.q)}</h4>${shuffled(l,qi).map(oi=>{
+  return `<div class="stack tight quiz"><p><strong>${qi+1}. ${esc(q.q)}</strong></p>${shuffled(l,qi).map(oi=>{
    const cls=pick==null?'':oi===q.right?'correct':oi===pick?'wrong':''
    return button(esc(q.options[oi]),()=>{(db.quiz[l.id]??={})[qi]=oi;save();render()},cls,pick!=null)}).join('')}
    ${pick!=null?`<div class="hint"><strong>${pick===q.right?'Yes.':'Close. The answer is "'+esc(q.options[q.right])+'".'}</strong> ${esc(q.why)}</div>`:''}</div>`}).join('<hr>')
@@ -129,11 +129,11 @@ function lesson(){
  ${l.example?box(`${tag('Example')}<div class="prose"><p>${esc(l.example)}</p></div>`,'soft'):''}
  ${box(`${tag('Limits')}<div class="prose"><p>${esc(l.limits)}</p></div>`)}
  ${box(`${tag('Say it in a room')}<p class="sayit">${esc(l.line)}</p>`,'dark')}
- ${box(`<h3>Terms in this lesson</h3><dl class="terms">${l.terms.map(t=>`<dt>${esc(t)}</dt><dd>${esc(GLOSSARY[t])}</dd>`).join('')}</dl><a href="#glossary">Full glossary</a>`)}
- ${box(`${line('<h3>Check yourself</h3>',`<span class="small">${answered?right+' of '+l.quiz.length+' right':''}</span>`)}${quiz}
+ ${box(`<h4>Terms in this lesson</h4><dl class="terms">${l.terms.map(t=>`<dt>${esc(t)}</dt><dd>${esc(GLOSSARY[t])}</dd>`).join('')}</dl><a href="#glossary">Full glossary</a>`)}
+ ${box(`${line('<h4>Check yourself</h4>',`<span class="small">${answered?right+' of '+l.quiz.length+' right':''}</span>`)}${quiz}
  ${answered?`<div class="row">${button('Try again',()=>{delete db.quiz[l.id];l.quiz.forEach((_,qi)=>delete order[l.id+qi]);save();render()})}</div>`:''}`)}
- ${box(`<h3>Your note</h3><textarea id="note" placeholder="In my own words...">${esc(db.notes[l.id]||'')}</textarea>`)}
- ${box(`<h3>Sources</h3><ul class="plain sources">${l.sources.map(sourceLine).join('')}</ul>${l.sourceNote?`<p class="small">${esc(l.sourceNote)}</p>`:''}<p class="small">Opened and checked ${niceDate(CHECKED)}.</p>`)}
+ ${box(`<h4>Your note</h4><textarea id="note" placeholder="In my own words...">${esc(db.notes[l.id]||'')}</textarea>`)}
+ ${box(`<h4>Sources</h4><ul class="plain sources">${l.sources.map(sourceLine).join('')}</ul>${l.sourceNote?`<p class="small">${esc(l.sourceNote)}</p>`:''}<p class="small">Opened and checked ${niceDate(CHECKED)}.</p>`)}
  <div class="line">${prev?button('Back: '+esc(prev.title),()=>go('lesson/'+prev.id)):'<span></span>'}
  <div class="row">${db.done[l.id]?button('Mark not done',()=>{delete db.done[l.id];save();render()}):button('Mark done',()=>{db.done[l.id]=today();save();toast('Lesson marked done');next?go('lesson/'+next.id):go('course')},'primary')}
  ${next?button('Next: '+esc(next.title),()=>go('lesson/'+next.id)):button('Back to course',()=>go('course'))}</div></div>

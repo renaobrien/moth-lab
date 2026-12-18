@@ -189,6 +189,36 @@ table th,table td{overflow-wrap:normal;word-break:normal}
 .qrow .amp{color:var(--mint)}
 
 
-/* Long statements are body text, not headings */
-.statement{font-size:1.24rem;line-height:1.42;letter-spacing:-.012em;max-width:38ch}
-.steps li{font-size:1.02rem}
+
+/* ── Type system. Three families, one scale. Do not add sizes or weights outside this block.
+   Display  Georgia 400      hero, page titles, editorial headings, large numbers
+   Body     system sans      400 text, 600 emphasis and controls. Sizes: 14, 16, 18
+   Mono     Menlo            13 uppercase labels, 14 data and code */
+:root{--font-display:Georgia,serif;--font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--font-mono:ui-monospace,Menlo,monospace;--mono:var(--font-mono)}
+body{font:400 1rem/1.5 var(--font-body)}
+b,strong,th{font-weight:600}
+#hero h1{font:400 clamp(4.2rem,7.4vw,6.4rem)/1 var(--font-display);letter-spacing:-.055em}
+main h2{font-family:var(--font-display);font-weight:400}
+main h3{font:400 1.5rem/1.2 var(--font-display);letter-spacing:-.03em}
+main .weekintro h3{font:400 clamp(2rem,3vw,2.65rem)/1.1 var(--font-display);letter-spacing:-.035em}
+main h4{font:600 1.125rem/1.35 var(--font-body);letter-spacing:-.01em}
+main p,main li,main dd,main dt,main td,main tbody th,main label,main summary,main textarea,main input,
+.prose,.steps li,.answer-list button,.quiz button,.weekintro p,#weekly h4{font-size:1rem;line-height:1.55;letter-spacing:0}
+.prose{max-width:66ch}
+.idea,.lead,.statement,main .weekintro p.idea{font-size:1.125rem;line-height:1.5;letter-spacing:-.005em}
+.statement{max-width:40ch}
+main .small,main small,main p.small,main .help,.crumbs,footer,footer a,main .hint,.sources li .small{font-size:.875rem;line-height:1.5}
+main .hint{font-size:1rem}
+main button,main .btn{font:600 .875rem/1.35 var(--font-body)}
+main .quiz button,main .lessonrow{font-weight:400;font-size:1rem}
+.tag,main thead th,.stale{font:600 .8125rem/1.45 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.num,main .lessonrow .num,main p.num{font:400 .875rem/1.4 var(--font-mono);letter-spacing:0}
+.metric{font:400 1.75rem/1.1 var(--font-display);letter-spacing:-.03em}
+.sayit{font:400 1.75rem/1.25 var(--font-display);letter-spacing:-.025em}
+pre{font:400 .875rem/1.55 var(--font-mono)}
+.gates button{font:600 1rem var(--font-mono)}
+.gates small{font:400 .875rem var(--font-body)}
+.circuit .gate{font:600 16px var(--font-mono)}
+.circuit .qlabel{font:400 14px var(--font-mono)}
+.circuit .steplabel{font:400 10px var(--font-mono)}
+.qrow b,.qrow span{font:400 .875rem var(--font-mono)}
