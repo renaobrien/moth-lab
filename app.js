@@ -66,26 +66,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b
 
 // ── Start page
 function home(){
- const steps=[['The idea in one sentence','Each lesson opens with the whole point, stated plainly. If you read nothing else, you have it.'],
-  ['Why it matters','The question a client, a boss or a board member will ask you.'],
-  ['The explanation','Short sections. Every new term is defined the first time it appears.'],
-  ['Numbers and sources','Figures you can repeat, each with its source and publish date.'],
-  ['Check yourself','Three questions. Answer from memory, then read why.']]
+ const steps=['The idea, in one sentence','Why it matters','The explanation, with each term defined','Numbers, with source and date','Three questions']
  return `<div class="stack loose">
  <div class="grid">${box(`${tag('Who this is for')}<h3>Operators, founders, chiefs of staff and anyone who has to make calls about AI without being an engineer.</h3>
- <p>${LESSONS.length} short lessons across four subjects. Each takes about ten minutes. No code, no math, no account. Your progress stays in this browser.</p>
- <div class="row">${button((doneCount(LESSONS)?'Continue: ':'Start: ')+esc(nextUp().title),()=>go('lesson/'+nextUp().id),'primary')}${button('See all lessons',()=>go('course'))}</div>`)}
- ${box(`${tag('How a lesson works')}<ol class="steps">${steps.map(([a,b])=>`<li><strong>${a}.</strong> ${b}</li>`).join('')}</ol>`,'dark')}</div>
+ <p>${LESSONS.length} lessons, about ten minutes each. No code, no math, no account.</p>
+ <div class="row">${button((doneCount(LESSONS)?'Continue: ':'Start: ')+esc(nextUp().title),()=>go('lesson/'+nextUp().id),'primary')}${button('All lessons',()=>go('course'))}</div>`)}
+ ${box(`${tag('Each lesson')}<ol class="steps">${steps.map(a=>`<li>${a}</li>`).join('')}</ol>`,'dark')}</div>
  <div class="two">${MODULES.map((m,i)=>{const ls=inModule(m.id),d=doneCount(ls);return box(`${line(tag('Module '+(i+1)),`<span class="small">${d} of ${ls.length} done</span>`)}<h3>${esc(m.title)}</h3><p>${esc(m.blurb)}</p>${bar(d/ls.length)}
   <div class="row">${button('Open',()=>go('lesson/'+(ls.find(l=>!db.done[l.id])||ls[0]).id))}</div>`)}).join('')}</div>
- ${box(`<h4>Where the material comes from</h4><p>Every lesson is built on primary sources: the vendor's own post, the standards body, or the paper. Each source was opened and read on ${niceDate(CHECKED)}, and its publish date is shown. Anything older than a year is marked. This field moves monthly, so treat prices, product names and availability as a snapshot and follow the link before you quote one.</p>`)}
+ ${box(`${tag('Sources')}<p>Primary sources only, each opened on ${niceDate(CHECKED)} and shown with its publish date. Anything over a year old is marked. Prices and product names change monthly, so follow the link before quoting one.</p>`)}
  </div>`
 }
 
 // ── Course list
 function course(){
  const n=doneCount(LESSONS)
- return head('Your course','Go in order or jump to what you need. Each lesson stands alone.')+
+ return head('Course')+
  `<div class="four">${[['Lessons done',n+' / '+LESSONS.length],['Minutes left',minutesLeft()],['Notes written',Object.values(db.notes).filter(x=>x&&x.trim()).length],['Sources cited',Object.keys(SRC).length]].map(([a,b])=>`<div class="box" style="text-align:center"><span class="small">${a}</span><strong class="metric">${b}</strong></div>`).join('')}</div>
  <div class="two" style="margin-top:20px">${MODULES.map((m,i)=>box(`${tag('Module '+(i+1))}<h4>${esc(m.title)}</h4><p class="small">${esc(m.blurb)}</p>
  <div class="stack tight list">${inModule(m.id).map(l=>button(`<span>${LESSONS.indexOf(l)+1}. ${esc(l.title)}</span><span class="small">${db.done[l.id]?'Done':l.minutes+' min'}</span>`,()=>go('lesson/'+l.id),'lessonrow'+(db.done[l.id]?' donerow':''))).join('')}</div>
@@ -130,9 +126,9 @@ function lesson(){
  ${box(`${tag('Limits')}<div class="prose"><p>${esc(l.limits)}</p></div>`)}
  ${box(`${tag('Say it in a room')}<p class="sayit">${esc(l.line)}</p>`,'dark')}
  ${box(`<h3>Terms in this lesson</h3><dl class="terms">${l.terms.map(t=>`<dt>${esc(t)}</dt><dd>${esc(GLOSSARY[t])}</dd>`).join('')}</dl><a href="#glossary">Full glossary</a>`)}
- ${box(`${line('<h3>Check yourself</h3>',`<span class="small">${answered?right+' of '+l.quiz.length+' right':'Answer from memory before scrolling back up'}</span>`)}${quiz}
+ ${box(`${line('<h3>Check yourself</h3>',`<span class="small">${answered?right+' of '+l.quiz.length+' right':''}</span>`)}${quiz}
  ${answered?`<div class="row">${button('Try again',()=>{delete db.quiz[l.id];l.quiz.forEach((_,qi)=>delete order[l.id+qi]);save();render()})}</div>`:''}`)}
- ${box(`<h3>Your note</h3><p class="small">Write the idea in your own words, or where it applies in your work. Notes are collected in Notebook.</p><textarea id="note" placeholder="In my own words...">${esc(db.notes[l.id]||'')}</textarea>`)}
+ ${box(`<h3>Your note</h3><textarea id="note" placeholder="In my own words...">${esc(db.notes[l.id]||'')}</textarea>`)}
  ${box(`<h3>Sources</h3><ul class="plain sources">${l.sources.map(sourceLine).join('')}</ul>${l.sourceNote?`<p class="small">${esc(l.sourceNote)}</p>`:''}<p class="small">Opened and checked ${niceDate(CHECKED)}.</p>`)}
  <div class="line">${prev?button('Back: '+esc(prev.title),()=>go('lesson/'+prev.id)):'<span></span>'}
  <div class="row">${db.done[l.id]?button('Mark not done',()=>{delete db.done[l.id];save();render()}):button('Mark done',()=>{db.done[l.id]=today();save();toast('Lesson marked done');next?go('lesson/'+next.id):go('course')},'primary')}
@@ -147,7 +143,7 @@ document.addEventListener('input',e=>{
 // ── Glossary
 function glossary(){
  const where=t=>LESSONS.filter(l=>l.terms.includes(t))
- return head('Glossary',Object.keys(GLOSSARY).length+' terms, each in one or two plain sentences.')+
+ return head('Glossary')+
  `<div class="study stack">${box(`<label for="find"><strong>Find a term</strong></label><input id="find" type="search" placeholder="Type to filter" autocomplete="off">`)}
  <div id="gloss" class="stack tight">${Object.keys(GLOSSARY).sort((a,b)=>a.localeCompare(b)).map(t=>`<div class="box"><h4>${esc(t)}</h4><p>${esc(GLOSSARY[t])}</p>${where(t).length?`<p class="small">Used in: ${where(t).map(l=>`<a href="#lesson/${l.id}">${esc(l.title)}</a>`).join(', ')}</p>`:''}</div>`).join('')}</div></div>`
 }
@@ -158,7 +154,7 @@ function notesMarkdown(){
 }
 function notes(){
  const written=LESSONS.filter(l=>(db.notes[l.id]||'').trim())
- return head('Notebook','Your notes and progress live in this browser only. Export them to keep a copy.')+
+ return head('Notebook','Notes and progress are stored in this browser only.')+
  `<div class="study stack">${box(`<div class="row">${button('Download notes as Markdown',()=>download('moth-lab-notes.md',notesMarkdown(),'text/markdown'),'primary')}
  ${button('Download backup',()=>download('moth-lab-backup.json',JSON.stringify(db,null,2),'application/json'))}
  <label class="btn" for="restore">Restore backup</label><input id="restore" type="file" accept="application/json" hidden>
@@ -182,7 +178,7 @@ const stages=[['Start','A fresh qubit. Read it and you get 0 every time.'],['Spl
 function qubit(){
  const f=chance(q.phase,q.flip,q.stage)
  const opt=(name,k,vals,fmt=String)=>line(`<strong>${name}</strong>`,`<div class="controls">${vals.map(v=>button(fmt(v),()=>{q[k]=v;last=null;render()},q[k]===v?'on':'')).join('')}</div>`)
- return head('Qubit sandbox','One simulated qubit. Prepare it, read it many times, and see how random single reads add up to an exact pattern. It goes with the lesson <a href="#lesson/what-a-qubit-buys">What a qubit buys a business</a>.')+
+ return head('Qubit sandbox','One simulated qubit. Goes with <a href="#lesson/what-a-qubit-buys">What a qubit buys a business</a>.')+
  `<div class="stack"><div class="grid">${box(`<canvas id="sphere" aria-label="A sphere with an arrow showing how the qubit is prepared. Drag or use arrow keys to turn the view." tabindex="0"></canvas>
  ${line(tag('The qubit'),'<span class="small">Top means 0. Bottom means 1.</span>')}${line('<span class="small">Drag to turn the view</span>',button('Reset view',()=>{yaw=-.65;tilt=.33;draw()}))}`,'dark orbit')}
  ${box(`${line(tag('Prepare'),'<span class="small">Pick how far along to stop</span>')}<div class="gates">${stages.map(([s],i)=>button(`${i+1}<small>${s}</small>`,()=>{q.stage=i;last=null;render()},i===q.stage?'on':'')).join('')}</div>

@@ -10,21 +10,19 @@ A free course on AI agents, data and quantum computing, written for people who r
 
 ## Who it is for
 
-Operators, founders, chiefs of staff, consultants and anyone who has to make calls about AI without building it. If you have sat in a meeting where someone said "subagents", "RAG" or "post-quantum" and you nodded, this is for you.
+Operators, founders, chiefs of staff, consultants and anyone who has to make calls about AI without building it.
 
-## How a lesson works
+## Each lesson
 
-Every lesson has the same shape:
+1. The idea, in one sentence
+2. Why it matters
+3. The explanation, with each term defined
+4. Numbers, with source and date
+5. Limits
+6. A line to say in a room
+7. Three questions
 
-1. **The idea in one sentence.** The whole point, stated plainly.
-2. **Why it matters.** The question a client, a boss or a board member will ask you.
-3. **The explanation.** Short sections. Every new term is defined the first time it appears.
-4. **Numbers and sources.** Figures you can repeat, each with its source and publish date.
-5. **Limits.** What the idea does not cover, and where the numbers come from a vendor.
-6. **Say it in a room.** One line you can use out loud.
-7. **Check yourself.** Three questions, with the reasoning for each answer.
-
-Your progress and notes are saved in your own browser. Nothing is sent anywhere.
+Progress and notes are saved in your own browser. Nothing is sent anywhere.
 
 ## What it covers
 

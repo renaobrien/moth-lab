@@ -92,7 +92,7 @@ const LESSONS=[
 {id:'what-an-agent-is',module:'agents',minutes:8,
  title:'What an agent is',
  idea:'An agent is a model working in a loop: it chooses an action, sees what happened, and chooses the next one until the job is done.',
- why:'Every agent conversation with a client starts here. If you can draw the loop, you can ask the useful questions about any product: what can it see, what can it do, and what stops it.',
+ why:'Every agent conversation with a client starts here.',
  sections:[
   {h:'Chat versus agent',html:`<p>A chat answers once. You ask, it replies, and you decide what to do next.</p><p>An <b>agent</b> keeps going. It reads the request, decides on a step, takes it, looks at the result, and decides again. That repeat is called the <b>loop</b>.</p>`},
   {h:'The four parts',html:`<ul><li><b>Model.</b> The AI system doing the thinking.</li><li><b>Tools.</b> The actions it can ask for: search the inbox, read a file, create an invoice.</li><li><b>Context window.</b> Everything the model can see right now. It has a size limit, and answers get worse as it fills with clutter.</li><li><b>Harness.</b> The software around the model. It runs the loop, carries out each tool call, and enforces limits such as a maximum number of steps, a spending cap, or an approval before anything is written.</li></ul><p>Anthropic's current guide describes the default design as one model and one context window running an open-ended tool loop, with the limits set in the harness.</p>`},
@@ -149,7 +149,7 @@ const LESSONS=[
 {id:'tools-and-mcp',module:'agents',minutes:8,
  title:'Tools and MCP',
  idea:'Tools are the actions an agent can take, and MCP is the shared plug that lets one connector work with many AI apps.',
- why:'"Can it connect to our systems?" is the first practical question in any agent project. The answer in 2026 is usually MCP, and you should be able to say what that is in a sentence.',
+ why:'"Can it connect to our systems?" is the first practical question in any agent project. The answer in 2026 is usually MCP.',
  sections:[
   {h:'What a tool is',html:`<p>A <b>tool</b> is a named action with a short description and a list of inputs. "create_invoice: makes a draft invoice. Needs customer ID, amount, due date."</p><p>The model never runs the tool itself. It writes a <b>tool call</b>, a request with the inputs filled in. The harness runs it and hands back the result.</p>`},
   {h:'What MCP is',html:`<p><b>MCP</b>, the Model Context Protocol, is an open standard for connecting AI apps to outside systems. The project's own comparison is a USB-C port: one standard shape, so any device fits any socket.</p><p>Before MCP, every AI app needed its own custom connector for every system. With MCP, someone builds one <b>MCP server</b> for, say, your accounting system, and Claude, ChatGPT and other apps that support the standard can all use it.</p>`},
@@ -189,7 +189,7 @@ const LESSONS=[
 {id:'harness',module:'agents',minutes:10,
  title:'The harness',
  idea:'The setup around the model, meaning its documents, checks and limits, decides whether an agent does reliable work.',
- why:'Teams keep asking which model to buy. The larger gains in 2026 are coming from the environment the model works in. This is also where an operator adds the most value, because it is process design.',
+ why:'Teams keep asking which model to buy. The larger gains in 2026 are coming from the environment the model works in.',
  sections:[
   {h:'What counts as harness',html:`<p>The <b>harness</b> is everything around the model: the loop that runs it, the tools, the instructions and documents it can read, the automatic checks on its work, and the limits.</p><p>OpenAI published a case study in February 2026 of a team that built a product with agents writing all the code. Their conclusion was that the engineers' job moved from doing the work to building the environment that lets agents do it well.</p>`},
   {h:'Three lessons that travel',html:`<ul><li><b>A short map beats a long manual.</b> One giant instructions file failed for them: it ate context, went stale, and nobody could verify it. They cut it to about 100 lines that act as a table of contents pointing to organized documents.</li><li><b>If the agent can't read it, it doesn't exist.</b> A decision made in a chat thread is invisible to the agent. They wrote decisions down where the agent works.</li><li><b>Enforce rules with checks.</b> Rules that mattered became automatic tests. When a check fails, the error message tells the agent how to fix it.</li></ul><p>They also ran <b>cleanup agents</b> on a schedule to catch drift and stale documents, replacing a manual cleanup that had been eating every Friday.</p>`},
@@ -295,7 +295,7 @@ const LESSONS=[
 {id:'evals',module:'exec',minutes:10,
  title:'Evals: how you know it works',
  idea:'An eval is a test that shows whether an AI system does what you want, and it starts with reading real examples of what the system did.',
- why:'Without evals, every change to an agent is a guess. With them, "is the new version better?" has an answer. This is the single most transferable skill in the course, and it needs no engineering.',
+ why:'Without evals, every change to an agent is a guess. With them, "is the new version better?" has an answer.',
  sections:[
   {h:'Start by reading',html:`<p>A <b>trace</b> is the full record of one run: what the agent saw, each step, and the result. Hamel Husain and Shreya Shankar, authors of the AI Evals FAQ, call reading traces the most important activity in evals. They call it error analysis:</p><ol><li>Collect about 100 varied traces from real use.</li><li>Read them. Write a short note on anything that went wrong.</li><li>Group your notes into types of failure.</li><li>Keep going until new traces stop showing new types.</li></ol><p>Now you know what actually breaks, which is rarely what you expected.</p>`},
   {h:'Pass or fail',html:`<p>Their advice is to grade each check as pass or fail, and to skip 1-to-5 ratings. With a scale, two people score the same answer differently and everyone drifts to the middle. If you need to track gradual progress, use several pass or fail checks.</p>`},
@@ -315,7 +315,7 @@ const LESSONS=[
 {id:'agent-shaped',module:'exec',minutes:9,
  title:'Is this job agent-shaped?',
  idea:'Before building an agent, check two things in order: whether the work suits an agent at all, and whether the organization is ready to build one.',
- why:'Most stalled agent projects were the wrong use case or started before the groundwork existed. A clear intake saves months. This is advisory work an operator can lead.',
+ why:'Most stalled agent projects were the wrong use case or started before the groundwork existed. A clear intake saves months.',
  sections:[
   {h:'Checkpoint one: does the work fit?',html:`<p>Anthropic published the process its own deployment engineers use, in December 2026. First rule out simpler answers: an existing product, a standard machine learning model, or plain code.</p><p><b>Technical fit</b></p><ul><li>Does the work cross several steps and systems?</li><li>Does it need judgment?</li><li>Is there a written procedure to steer the agent?</li><li>Can the output be checked?</li><li>Can you name the trigger, the inputs, and what "done" means?</li></ul><p><b>Commercial fit</b></p><ul><li>Is there measurable business value?</li><li>Is the volume high enough to pay back?</li><li>Can the workflow tolerate the agent's error rate?</li><li>Are there controls to catch mistakes?</li><li>Will the use case still matter in a year?</li></ul>`},
   {h:'Checkpoint two: is the organization ready?',html:`<p>Are these in place, or do they have firm dates: the systems, the process knowledge, access to the data, the people, and security and compliance review?</p>`},
@@ -356,7 +356,7 @@ const LESSONS=[
 {id:'row-level-security',module:'data',minutes:9,
  title:'Who can see which row',
  idea:'Row Level Security is a set of rules inside the database that decides which rows each user can read or change.',
- why:'Apps built quickly with AI tools often ship with this switched off, which can leave every row readable by anyone on the internet. It is the first thing to check in any data review, and you can check it without writing code.',
+ why:'Apps built quickly with AI tools often ship with this switched off, which can leave every row readable by anyone on the internet. It is the first thing to check in any data review.',
  sections:[
   {h:'Tables, rows and the open door',html:`<p>A database stores information in <b>tables</b>, like spreadsheets. Each line is a <b>row</b>: one customer, one order, one message.</p><p>Modern app platforms let the app in a user's browser talk to the database directly, using a key that ships with the app and is visible to anyone who looks. That is by design. It is safe only if the database itself decides what each visitor may see.</p>`},
   {h:'What RLS does',html:`<p><b>Row Level Security</b>, or RLS, is that decision. Each rule, called a <b>policy</b>, is attached to a table and runs on every request. Supabase's documentation compares it to an automatic filter added to every query: "show orders" quietly becomes "show orders where the owner is the person asking".</p>`},
@@ -376,7 +376,7 @@ const LESSONS=[
 {id:'search-by-meaning',module:'data',minutes:8,
  title:'Search by meaning',
  idea:'An embedding turns text into numbers that capture its meaning, so a system can find related passages even when the words differ.',
- why:'This is the machinery under "chat with your documents". Knowing how it works tells you why such systems miss obvious answers and what to ask when one does.',
+ why:'This is the machinery under "chat with your documents". It also explains why such systems miss obvious answers.',
  sections:[
   {h:'Keyword search and its limit',html:`<p><b>Keyword search</b> matches words. Search "refund" and you get documents containing "refund". You miss the one that says "money back".</p>`},
   {h:'Embeddings',html:`<p>An <b>embedding</b> is a long list of numbers produced by a model to stand for the meaning of a piece of text. Think of it as coordinates on a map of meaning. "Refund policy" and "how to get your money back" land close together. "Refund policy" and "office parking" land far apart.</p><p><b>Vector search</b> uses that map. It turns your question into coordinates and returns the stored passages sitting closest. Supabase's documentation calls this <b>semantic search</b>: searching by meaning in place of exact words.</p>`},
@@ -396,7 +396,7 @@ const LESSONS=[
 {id:'retrieval',module:'data',minutes:10,
  title:'From RAG to agentic retrieval',
  idea:'Retrieval moved from a single fixed lookup before each answer to an agent that chooses how and where to search, and searches again if needed.',
- why:'"We tried RAG and it wasn\'t good" is a common client story. Usually they built the 2023 version. You should be able to say what changed and what new risks came with it.',
+ why:'"We tried RAG and it wasn\'t good" is a common client story. Usually they built the 2023 version.',
  sections:[
   {h:'Plain RAG',html:`<p><b>RAG</b> stands for retrieval-augmented generation: look things up first, then answer. The basic recipe:</p><ol><li>Cut documents into chunks of a few paragraphs.</li><li>Store an embedding for each chunk.</li><li>For each question, fetch the handful of closest chunks.</li><li>Hand those chunks and the question to the model.</li></ol><p>It is one lookup, done the same way every time.</p>`},
   {h:'Where it breaks',html:`<p>One fixed lookup fails on ordinary questions. "Summarize the Q3 board deck" needs the whole file, and chunks give fragments. "Compare our two vendor contracts" needs two specific documents. "What changed since last month?" needs dates.</p>`},
@@ -417,7 +417,7 @@ const LESSONS=[
 {id:'what-a-qubit-buys',module:'quantum',minutes:10,
  title:'What a qubit buys a business',
  idea:'A quantum computer is a specialist machine that could solve a few kinds of problem far faster than any normal computer, and it will not replace the computers you have.',
- why:'Executives hear "quantum" in board meetings and vendor pitches. You need a calm, accurate picture: what it is, what it is for, and where the real near-term impact sits.',
+ why:'Executives hear "quantum" in board meetings and vendor pitches.',
  sections:[
   {h:'Bits and qubits',html:`<p>A normal computer stores information in <b>bits</b>. Each bit is a switch: 0 or 1.</p><p>A <b>qubit</b> is the quantum version. When you read it, you still get 0 or 1. Before you read it, it can be prepared so that either result is possible, with odds you control. That in-between condition is called <b>superposition</b>.</p><p>Qubits can also be linked so that their results are tied together however far apart they are. That is <b>entanglement</b>.</p>`},
   {h:'Where the speed comes from',html:`<p>A quantum program arranges things so that wrong answers cancel out and right answers reinforce, a bit like waves in water. When you finally read the qubits, the right answer is the likely one.</p><p>That trick only exists for certain problems. For email, spreadsheets, video and most AI, a quantum computer offers nothing.</p>`},
@@ -477,7 +477,7 @@ const LESSONS=[
 {id:'reading-a-headline',module:'quantum',minutes:9,
  title:'Reading a quantum headline',
  idea:'To judge a quantum announcement, ask three things: was it physical or logical qubits, what was the error rate, and did the task matter to anyone.',
- why:'Quantum news arrives weekly, each item described as a breakthrough. The fluency buyers want is someone who can say what a result means and what it does not.',
+ why:'Quantum news arrives weekly, each item described as a breakthrough.',
  sections:[
   {h:'Physical versus logical',html:`<p>A <b>physical qubit</b> is one actual device on the chip. Physical qubits are fragile and make errors often.</p><p><b>Error correction</b> groups many physical qubits to act as one reliable <b>logical qubit</b>. The group catches and fixes its own mistakes.</p><p>Useful quantum computing needs logical qubits, and many of them. So a headline about a chip with many physical qubits tells you little until you know how many logical qubits it yields and how good they are.</p>`},
   {h:'Fidelity',html:`<p><b>Fidelity</b> is how often an operation does what it should. 99.9% sounds high. A useful program runs millions of operations, so one error per thousand ruins it. Each extra nine matters.</p>`},
@@ -496,7 +496,7 @@ const LESSONS=[
 {id:'exposure-inventory',module:'quantum',minutes:9,
  title:'A first exposure inventory',
  idea:'The first step in any post-quantum plan is a list: where the organization uses public-key cryptography, who owns each use, and how long the protected data must stay secret.',
- why:'Nobody can migrate what they have not listed. This inventory is the deliverable boards and auditors are starting to ask for, and it is operations work more than engineering.',
+ why:'Nobody can migrate what they have not listed. This inventory is the deliverable boards and auditors are starting to ask for.',
  sections:[
   {h:'Why most organizations are at zero',html:`<p>In 2026 the firm NowSecure scanned more than 136,000 mobile apps and found that 97% contained no detectable post-quantum cryptography. The starting point for nearly everyone is "nothing yet".</p>`},
   {h:'What goes on the list',html:`<p>One row per use of public-key cryptography. Columns:</p><ul><li><b>What it protects.</b> Web traffic, stored files, signatures on payments, software updates, wallets.</li><li><b>Which method.</b> RSA, elliptic curve, or already post-quantum. If nobody knows, write "unknown". That is a finding.</li><li><b>Who owns it.</b> A named person or vendor.</li><li><b>How long the data stays sensitive.</b> Under 5 years, 5 to 10, over 10.</li><li><b>Who has to act.</b> You, or a supplier whose roadmap you need to ask for.</li></ul>`},
