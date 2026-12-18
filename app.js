@@ -39,14 +39,17 @@ const inModule=id=>LESSONS.filter(l=>l.module===id)
 const moduleOf=l=>MODULES.find(m=>m.id===l.module)
 const doneCount=list=>list.filter(l=>db.done[l.id]).length
 const nextUp=()=>LESSONS.find(l=>!db.done[l.id])||LESSONS[0]
-const minutesLeft=()=>LESSONS.filter(l=>!db.done[l.id]).reduce((s,l)=>s+l.minutes,0)
+const mins=list=>list.reduce((s,l)=>s+l.minutes,0)
+const hours=m=>m<90?m+' min':(m/60).toFixed(1).replace('.0','')+' hours'
+const minutesLeft=()=>mins(LESSONS.filter(l=>!db.done[l.id]))
 
 // ── Routing
-const TABS={home:'Start',course:'Course',glossary:'Glossary',qubit:'Qubit sandbox',notes:'Notebook'}
+const TABS={home:'Start',course:'Course',quantum:'Quantum computer',glossary:'Glossary',notes:'Notebook'}
 let page='home',current=null
 function route(){
  const h=location.hash.slice(1)
  if(h.startsWith('lesson/')&&byId[h.slice(7)]){page='lesson';current=byId[h.slice(7)]}
+ else if(h==='qubit'){page='quantum';qc.view='sphere';current=null}
  else{page=Object.hasOwn(TABS,h)?h:'home';current=null}
  render();window.scrollTo(0,0)
 }
@@ -58,8 +61,8 @@ function render(){
  $('#hero').hidden=page!=='home'
  const n=doneCount(LESSONS),up=nextUp()
  $('#continue').innerHTML=`<i><b style="width:${n/LESSONS.length*100}%"></b></i><a href="#lesson/${up.id}">${n?'Continue':'Start'}: ${esc(up.title)} &nbsp; · &nbsp; ${n} of ${LESSONS.length} lessons done</a>`
- $('#main').innerHTML=({home,course,lesson,glossary,qubit,notes})[page]()
- if(page==='qubit')orbit()
+ $('#main').innerHTML=({home,course,lesson,glossary,quantum,notes})[page]()
+ if(page==='quantum'&&qc.view==='sphere')orbit()
  document.title=(current?current.title+' · ':'')+BRAND.name
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b){e.preventDefault();handlers[+b.dataset.do]?.()}})
@@ -69,10 +72,10 @@ function home(){
  const steps=['The idea, in one sentence','Why it matters','The explanation, with each term defined','Numbers, with source and date','Three questions']
  return `<div class="stack loose">
  <div class="grid">${box(`${tag('Who this is for')}<h3>Operators, founders, chiefs of staff and anyone who has to make calls about AI without being an engineer.</h3>
- <p>${LESSONS.length} lessons, about ten minutes each. No code, no math, no account.</p>
+ <p>${LESSONS.length} lessons, ${hours(mins(LESSONS))} in total. No code, no account.</p>
  <div class="row">${button((doneCount(LESSONS)?'Continue: ':'Start: ')+esc(nextUp().title),()=>go('lesson/'+nextUp().id),'primary')}${button('All lessons',()=>go('course'))}</div>`)}
  ${box(`${tag('Each lesson')}<ol class="steps">${steps.map(a=>`<li>${a}</li>`).join('')}</ol>`,'dark')}</div>
- <div class="two">${MODULES.map((m,i)=>{const ls=inModule(m.id),d=doneCount(ls);return box(`${line(tag('Module '+(i+1)),`<span class="small">${d} of ${ls.length} done</span>`)}<h3>${esc(m.title)}</h3><p>${esc(m.blurb)}</p>${bar(d/ls.length)}
+ <div class="two">${MODULES.map((m,i)=>{const ls=inModule(m.id),d=doneCount(ls);return box(`${line(tag('Module '+(i+1)),`<span class="small">${d} of ${ls.length} done · ${hours(mins(ls))}</span>`)}<h3>${esc(m.title)}</h3><p>${esc(m.blurb)}</p>${bar(d/ls.length)}
   <div class="row">${button('Open',()=>go('lesson/'+(ls.find(l=>!db.done[l.id])||ls[0]).id))}</div>`)}).join('')}</div>
  ${box(`${tag('Sources')}<p>Primary sources only, each opened on ${niceDate(CHECKED)} and shown with its publish date. Anything over a year old is marked. Prices and product names change monthly, so follow the link before quoting one.</p>`)}
  </div>`
@@ -82,7 +85,7 @@ function home(){
 function course(){
  const n=doneCount(LESSONS)
  return head('Course')+
- `<div class="four">${[['Lessons done',n+' / '+LESSONS.length],['Minutes left',minutesLeft()],['Notes written',Object.values(db.notes).filter(x=>x&&x.trim()).length],['Sources cited',Object.keys(SRC).length]].map(([a,b])=>`<div class="box" style="text-align:center"><span class="small">${a}</span><strong class="metric">${b}</strong></div>`).join('')}</div>
+ `<div class="four">${[['Lessons done',n+' / '+LESSONS.length],['Time left',hours(minutesLeft())],['Notes written',Object.values(db.notes).filter(x=>x&&x.trim()).length],['Sources cited',Object.keys(SRC).length]].map(([a,b])=>`<div class="box" style="text-align:center"><span class="small">${a}</span><strong class="metric">${b}</strong></div>`).join('')}</div>
  <div class="two" style="margin-top:20px">${MODULES.map((m,i)=>box(`${tag('Module '+(i+1))}<h4>${esc(m.title)}</h4><p class="small">${esc(m.blurb)}</p>
  <div class="stack tight list">${inModule(m.id).map(l=>button(`<span>${LESSONS.indexOf(l)+1}. ${esc(l.title)}</span><span class="small">${db.done[l.id]?'Done':l.minutes+' min'}</span>`,()=>go('lesson/'+l.id),'lessonrow'+(db.done[l.id]?' donerow':''))).join('')}</div>
  ${m.deeper?`<details><summary>Go deeper</summary><ul class="plain">${m.deeper.map(d=>{const k=d.lastIndexOf(': http');return `<li>${ext(d.slice(k+2),d.slice(0,k))}</li>`}).join('')}</ul></details>`:''}`)).join('')}</div>`
@@ -117,11 +120,12 @@ function lesson(){
    return button(esc(q.options[oi]),()=>{(db.quiz[l.id]??={})[qi]=oi;save();render()},cls,pick!=null)}).join('')}
    ${pick!=null?`<div class="hint"><strong>${pick===q.right?'Yes.':'Close. The answer is "'+esc(q.options[q.right])+'".'}</strong> ${esc(q.why)}</div>`:''}</div>`}).join('<hr>')
  return `<p class="crumbs"><a href="#course">Course</a> / ${esc(m.title)} / Lesson ${i+1} of ${LESSONS.length}</p>
- <div class="grid lessonhead">${box(`${tag(esc(m.title))}<h3 class="serif">${esc(l.title)}</h3><p class="idea">${esc(l.idea)}</p><span class="small">About ${l.minutes} minutes${db.done[l.id]?' · Done '+niceDate(db.done[l.id]):''}</span>`,'dark weekintro')}
+ <div class="grid lessonhead">${box(`${tag(esc(m.title))}<h3 class="serif">${esc(l.title)}</h3><p class="idea">${esc(l.idea)}</p><span class="small">About ${l.minutes} minutes${l.lab?', including the lab':''}${db.done[l.id]?' · Done '+niceDate(db.done[l.id]):''}</span>`,'dark weekintro')}
  ${box(`${tag('Why it matters')}<p class="lead">${esc(l.why)}</p>`)}</div>
  <article class="study stack loose">
  ${l.sections.map((s,si)=>box(`<h3>${esc(s.h)}</h3><div class="prose">${s.html}</div>${l.numbers&&l.id==='standards-and-dates'&&si===1?table(l.numbers):''}`)).join('')}
  ${l.numbers&&l.id!=='standards-and-dates'?box(`<h3>${l.numbers.head&&l.numbers.head[0]===''?'Side by side':'Numbers to carry into a room'}</h3>${table(l.numbers)}`):''}
+ ${l.lab?box(`${tag('In the lab')}<ol class="steps">${l.lab.steps.map(x=>`<li>${x}</li>`).join('')}</ol><div class="row">${button('Open this circuit',()=>{loadPreset(l.lab.preset);go('quantum')},'primary')}</div>`,'soft'):''}
  ${l.example?box(`${tag('Example')}<div class="prose"><p>${esc(l.example)}</p></div>`,'soft'):''}
  ${box(`${tag('Limits')}<div class="prose"><p>${esc(l.limits)}</p></div>`)}
  ${box(`${tag('Say it in a room')}<p class="sayit">${esc(l.line)}</p>`,'dark')}
@@ -175,11 +179,10 @@ document.addEventListener('change',async e=>{
 const q={stage:1,phase:60,flip:0,shots:256}
 let seed=17,last=null,yaw=-.65,tilt=.33,draw=()=>{}
 const stages=[['Start','A fresh qubit. Read it and you get 0 every time.'],['Split','The qubit is set so 0 and 1 are equally likely. Each read is a coin flip.'],['Turn','The arrow swings around the middle of the sphere. The odds stay 50/50, so reading it now shows no change.'],['Mix','A second step turns that hidden swing into a change in the odds. Move the slider and watch.']]
-function qubit(){
+function sphereView(){
  const f=chance(q.phase,q.flip,q.stage)
  const opt=(name,k,vals,fmt=String)=>line(`<strong>${name}</strong>`,`<div class="controls">${vals.map(v=>button(fmt(v),()=>{q[k]=v;last=null;render()},q[k]===v?'on':'')).join('')}</div>`)
- return head('Qubit sandbox','One simulated qubit. Goes with <a href="#lesson/what-a-qubit-buys">What a qubit buys a business</a>.')+
- `<div class="stack"><div class="grid">${box(`<canvas id="sphere" aria-label="A sphere with an arrow showing how the qubit is prepared. Drag or use arrow keys to turn the view." tabindex="0"></canvas>
+ return `<div class="stack"><div class="grid">${box(`<canvas id="sphere" aria-label="A sphere with an arrow showing how the qubit is prepared. Drag or use arrow keys to turn the view." tabindex="0"></canvas>
  ${line(tag('The qubit'),'<span class="small">Top means 0. Bottom means 1.</span>')}${line('<span class="small">Drag to turn the view</span>',button('Reset view',()=>{yaw=-.65;tilt=.33;draw()}))}`,'dark orbit')}
  ${box(`${line(tag('Prepare'),'<span class="small">Pick how far along to stop</span>')}<div class="gates">${stages.map(([s],i)=>button(`${i+1}<small>${s}</small>`,()=>{q.stage=i;last=null;render()},i===q.stage?'on':'')).join('')}</div>
  <div><label class="line" for="phase"><strong>Turn angle</strong><span class="num" id="angle">${q.phase}°</span></label><input type="range" min="0" max="360" step="1" id="phase" value="${q.phase}">${line('<small>0°</small>','<small>360°</small>')}</div>

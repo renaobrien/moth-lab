@@ -179,3 +179,15 @@ table th,table td{overflow-wrap:normal;word-break:normal}
 /* Headings follow the original serif treatment */
 h3{font:normal 1.72rem/1.16 Georgia,serif;letter-spacing:-.032em}
 .steps li{font-size:1.06rem}
+
+/* Quantum computer */
+.circuit{display:block;max-width:none}
+.circuit .cell{cursor:pointer}
+.circuit .cell:hover{fill:#daff6555}
+.circuit .gate{font:600 17px var(--mono);text-anchor:middle;fill:#132723;pointer-events:none}
+.circuit .qlabel{font:600 15px var(--mono);fill:#293f39}
+.circuit .steplabel{font:500 10px var(--mono);text-anchor:middle;fill:#6b7f76}
+.gap{display:inline-block;width:10px}
+.qrow{display:grid;grid-template-columns:56px 1fr 62px 108px auto;gap:12px;align-items:center}
+.qrow .bar{height:16px}
+.qrow .amp{color:var(--mint)}

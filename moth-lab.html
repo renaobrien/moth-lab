@@ -182,6 +182,18 @@ table th,table td{overflow-wrap:normal;word-break:normal}
 /* Headings follow the original serif treatment */
 h3{font:normal 1.72rem/1.16 Georgia,serif;letter-spacing:-.032em}
 .steps li{font-size:1.06rem}
+
+/* Quantum computer */
+.circuit{display:block;max-width:none}
+.circuit .cell{cursor:pointer}
+.circuit .cell:hover{fill:#daff6555}
+.circuit .gate{font:600 17px var(--mono);text-anchor:middle;fill:#132723;pointer-events:none}
+.circuit .qlabel{font:600 15px var(--mono);fill:#293f39}
+.circuit .steplabel{font:500 10px var(--mono);text-anchor:middle;fill:#6b7f76}
+.gap{display:inline-block;width:10px}
+.qrow{display:grid;grid-template-columns:56px 1fr 62px 108px auto;gap:12px;align-items:center}
+.qrow .bar{height:16px}
+.qrow .amp{color:var(--mint)}
 </style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBpZD0ibCI+PHBhdGggZmlsbD0iI2RhZmY2NSIgZD0iTTUwIDQ1UTM1IDE4IDQgMjBRNiA1NSAzNCA1N1ExOSA2NyAyNSA5M1E0MyA4MSA1MCA1MiIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMzgiIHI9IjYiIGZpbGw9IiMwYjIxMWYiLz48cGF0aCBkPSJNNTAgNDRRNDggMTYgMzUgMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RhZmY2NSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PC9nPjx1c2UgaHJlZj0iI2wiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMCkgc2NhbGUoLTEgMSkiLz48ZWxsaXBzZSBjeD0iNTAiIGN5PSI1NSIgcng9IjUiIHJ5PSIxOCIgZmlsbD0iI2ZmOGI1NiIvPjwvc3ZnPgo="></head>
 <body>
 <header><nav class="wrap" aria-label="Sections"><a href="#home" aria-label="Home"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBpZD0ibCI+PHBhdGggZmlsbD0iI2RhZmY2NSIgZD0iTTUwIDQ1UTM1IDE4IDQgMjBRNiA1NSAzNCA1N1ExOSA2NyAyNSA5M1E0MyA4MSA1MCA1MiIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMzgiIHI9IjYiIGZpbGw9IiMwYjIxMWYiLz48cGF0aCBkPSJNNTAgNDRRNDggMTYgMzUgMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RhZmY2NSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PC9nPjx1c2UgaHJlZj0iI2wiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMCkgc2NhbGUoLTEgMSkiLz48ZWxsaXBzZSBjeD0iNTAiIGN5PSI1NSIgcng9IjUiIHJ5PSIxOCIgZmlsbD0iI2ZmOGI1NiIvPjwvc3ZnPgo=" width="40" height="40" alt=""></a><div id="tabs"></div><span id="saved" role="status"></span></nav>
@@ -202,6 +214,64 @@ function vector(stage,a){let y=Math.sin(a*Math.PI/180);return [[0,0,1],[1,0,0],[
 // Chance of reading 1. e is the share of readings the detector reports wrongly.
 function chance(a,e=0,k=3){return e+(1-2*e)*(1-vector(k,a)[2])/2}
 function sample(seed,shots,p){const rand=stream(seed);let k=0;for(let i=0;i<shots;i++)k+=+(rand()<p);return k}
+
+// ── Multi-qubit simulator for the Quantum computer page.
+// A circuit is {n, cols}. Each column is a list of gates:
+//   {g:'H',q:0}   {g:'CX',c:0,t:1}   {g:'CZ',c:0,t:1}   {g:'SWAP',c:0,t:1}   {g:'CCX',c:0,c2:1,t:2}
+// Qubit 0 is the top wire and the leftmost digit of every result.
+const R2=Math.SQRT1_2
+const GATES1={H:[R2,0,R2,0,R2,0,-R2,0],X:[0,0,1,0,1,0,0,0],Y:[0,0,0,-1,0,1,0,0],Z:[1,0,0,0,0,0,-1,0],S:[1,0,0,0,0,0,0,1],T:[1,0,0,0,0,0,R2,R2]}
+function qstate(n){const s={n,re:new Float64Array(1<<n),im:new Float64Array(1<<n)};s.re[0]=1;return s}
+function qapply(s,op){
+ const n=s.n,N=1<<n,bit=q=>1<<(n-1-q),{re,im}=s
+ if(GATES1[op.g]){
+  const m=GATES1[op.g],k=bit(op.q)
+  for(let i=0;i<N;i++){
+   if(i&k)continue
+   const j=i|k,ar=re[i],ai=im[i],br=re[j],bi=im[j]
+   re[i]=m[0]*ar-m[1]*ai+m[2]*br-m[3]*bi;im[i]=m[0]*ai+m[1]*ar+m[2]*bi+m[3]*br
+   re[j]=m[4]*ar-m[5]*ai+m[6]*br-m[7]*bi;im[j]=m[4]*ai+m[5]*ar+m[6]*bi+m[7]*br
+  }
+  return
+ }
+ const c=bit(op.c),t=bit(op.t),c2=op.g==='CCX'?bit(op.c2):0
+ for(let i=0;i<N;i++){
+  if(op.g==='CZ'){if((i&c)&&(i&t)){re[i]=-re[i];im[i]=-im[i]}}
+  else if(op.g==='SWAP'){if((i&c)&&!(i&t)){const j=i^c^t;[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+  else if((i&c)&&(!c2||(i&c2))&&!(i&t)){const j=i|t;[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}
+ }
+}
+const qubitsOf=op=>op.q!=null?[op.q]:op.g==='CCX'?[op.c,op.c2,op.t]:[op.c,op.t]
+// Run the first `upto` columns. With noise>0, each gate is followed by a random bit flip on the qubits it touched.
+function qrun(circ,upto=circ.cols.length,noise=0,rnd=Math.random){
+ const s=qstate(circ.n)
+ for(let k=0;k<upto;k++)for(const op of circ.cols[k]||[]){
+  qapply(s,op)
+  if(noise)for(const q of qubitsOf(op))if(rnd()<noise)qapply(s,{g:'X',q})
+ }
+ return s
+}
+const qprobs=s=>Array.from(s.re,(r,i)=>r*r+s.im[i]*s.im[i])
+function qsample(circ,shots,noise,seed){
+ const rnd=stream(seed),N=1<<circ.n,counts=new Array(N).fill(0)
+ const draw=p=>{let t=rnd(),j=0;while(j<N-1&&t>=p[j])t-=p[j++];return j}
+ if(!noise){const p=qprobs(qrun(circ));for(let i=0;i<shots;i++)counts[draw(p)]++}
+ else for(let i=0;i<shots;i++)counts[draw(qprobs(qrun(circ,circ.cols.length,noise,rnd)))]++
+ return counts
+}
+const g=(name,...q)=>q.length===1?{g:name,q:q[0]}:q.length===2?{g:name,c:q[0],t:q[1]}:{g:name,c:q[0],c2:q[1],t:q[2]}
+const PRESETS={
+ blank:{title:'Blank circuit',n:2,cols:[]},
+ coin:{title:'Coin flip',n:1,cols:[[g('H',0)]],note:'One H gate. Each read gives 0 or 1 with equal odds.'},
+ interfere:{title:'Interference',n:1,cols:[[g('H',0)],[],[g('H',0)]],note:'Two H gates in a row cancel. Put a Z in the gap and the answer flips to 1.'},
+ bell:{title:'Entangled pair',n:2,cols:[[g('H',0)],[g('CX',0,1)]],note:'The two qubits always agree, and neither is decided until read.'},
+ ghz:{title:'Three-way entanglement',n:3,cols:[[g('H',0)],[g('CX',0,1)],[g('CX',1,2)]],note:'All three read 000 or all three read 111.'},
+ superdense:{title:'Two bits through one qubit',n:2,cols:[[g('H',0)],[g('CX',0,1)],[g('X',0)],[g('Z',0)],[g('CX',0,1)],[g('H',0)]],note:'Steps 3 and 4 are the message. X alone sends 01, Z alone sends 10, both send 11, neither sends 00.'},
+ teleport:{title:'Teleportation',n:3,cols:[[g('X',0)],[g('H',1)],[g('CX',1,2)],[g('CX',0,1)],[g('H',0)],[g('CX',1,2)],[g('CZ',0,2)]],note:'Qubit 0 starts as 1. At the end the bottom qubit reads 1 every time, whatever the other two read.'},
+ deutsch:{title:'One question, not two',n:2,cols:[[g('X',1)],[g('H',0),g('H',1)],[g('CX',0,1)],[g('H',0)]],note:'Step 3 is the hidden rule. With the CX in place the top qubit reads 1 (the rule depends on the input). Erase it and the top qubit reads 0.'},
+ grover:{title:'Search',n:2,cols:[[g('H',0),g('H',1)],[g('CZ',0,1)],[g('H',0),g('H',1)],[g('X',0),g('X',1)],[g('CZ',0,1)],[g('X',0),g('X',1)],[g('H',0),g('H',1)]],note:'Step 2 marks the answer 11. The rest boosts it. One pass finds it every time.'},
+ repeat:{title:'Error correction',n:3,cols:[[g('X',0)],[g('CX',0,1)],[g('CX',0,2)],[g('X',1)],[g('CX',0,1)],[g('CX',0,2)],[g('CCX',1,2,0)]],note:'The top qubit holds a 1, copied across three. Step 4 is a deliberate error. The last three steps fix it: the top qubit still reads 1.'}
+}
 
 </script><script>
 'use strict'
@@ -238,6 +308,7 @@ const SRC={
  quantinuum:{label:'Quantinuum breaks error-correction world record by 10x',org:'Quantinuum',date:'2026-10-19',url:'https://www.quantinuum.com/press-releases/quantinuum-breaks-error-correction-world-record-by-10x-validating-its-leading-path-to-fault-tolerant-quantum-computing-by-2029'},
  echoes:{label:'Our Quantum Echoes algorithm is a big step toward real-world applications for quantum computing',org:'Google',date:'2025-10-22',url:'https://blog.google/innovation-and-ai/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/'},
  qubitreport:{label:'Quantum computing weekly round-up, week ending October 24, 2026',org:'The Qubit Report',date:'2026-10-23',url:'https://thequbitreport.com/quantum-computing-weekly-round-up/2026/10/23/quantum-computing-weekly-round-up-week-ending-october-24-2026/'},
+ ibmplans:{label:'Overview of plans (IBM Quantum Platform docs)',org:'IBM',date:'',url:'https://quantum.cloud.ibm.com/docs/en/guides/plans-overview',note:'Living page. It refers to changes made in November 2026.'},
  ibm:{label:'Quantum Business Foundations (free course)',org:'IBM Quantum Learning',date:'',url:'https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations'}
 }
 
@@ -271,6 +342,13 @@ const GLOSSARY={
  'Embedding':'A list of numbers that stands for the meaning of a piece of text, so similar meanings land close together.',
  'Vector search':'Finding the stored items whose embeddings sit closest to the embedding of a question.',
  'RAG':'Retrieval-augmented generation. The system looks up relevant passages first and hands them to the model with the question.',
+ 'Shot':'One run of a circuit with a read at the end. Results are reported as counts over many shots.',
+ 'Superposition':'A qubit prepared so that more than one result is possible when it is read.',
+ 'Amplitude':'The number attached to each possible result. Its square is the chance of that result, and it can be negative.',
+ 'Interference':'Amplitudes adding together or cancelling out. Quantum algorithms use it to suppress wrong answers.',
+ 'Entanglement':'A link between qubits where their results are correlated and the group can only be described as a whole.',
+ 'No-cloning theorem':'The proven result that an unknown qubit cannot be copied.',
+ 'Threshold':'The physical error rate below which adding more qubits to an error-correcting code improves the logical qubit.',
  'Qubit':'The basic unit of a quantum computer. When read it gives 0 or 1, and before that it can be set so either result is possible.',
  'Physical qubit':'One actual device on the chip. Physical qubits make errors often.',
  'Logical qubit':'A group of physical qubits working together to act as one reliable qubit.',
@@ -289,6 +367,8 @@ const MODULES=[
   deeper:['Neo4j and Generative AI certification (free): https://graphacademy.neo4j.com/certifications/']},
  {id:'data',title:'Systems and data',blurb:'The data layer every agent depends on: who can see which row, search by meaning, and how retrieval changed.',
   deeper:['Kleppmann and Riccomini, Designing Data-Intensive Applications, 2nd edition (book): https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/']},
+ {id:'qc',title:'Run a quantum computer',blurb:'Hands-on. Eleven lessons, each with a circuit to run on the built-in quantum computer: interference, entanglement, teleportation, two algorithms, error correction, and real hardware.',
+  deeper:['IBM Quantum Learning (free courses): https://quantum.cloud.ibm.com/learning/en/courses','IBM Quantum Platform, free Open Plan: https://quantum.cloud.ibm.com/docs/en/guides/plans-overview']},
  {id:'quantum',title:'Quantum for the room',blurb:'What a quantum computer is good for, what it breaks, the dates that are now official, and how to read a headline.',
   deeper:['IBM Quantum Business Foundations (free course): https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations','Sutor, Dancing with Qubits (book): https://www.packtpub.com/en-us/product/dancing-with-qubits-9781837636754']}
 ]
@@ -628,7 +708,7 @@ const LESSONS=[
   {h:'Bits and qubits',html:`<p>A normal computer stores information in <b>bits</b>. Each bit is a switch: 0 or 1.</p><p>A <b>qubit</b> is the quantum version. When you read it, you still get 0 or 1. Before you read it, it can be prepared so that either result is possible, with odds you control. That in-between condition is called <b>superposition</b>.</p><p>Qubits can also be linked so that their results are tied together however far apart they are. That is <b>entanglement</b>.</p>`},
   {h:'Where the speed comes from',html:`<p>A quantum program arranges things so that wrong answers cancel out and right answers reinforce, a bit like waves in water. When you finally read the qubits, the right answer is the likely one.</p><p>That trick only exists for certain problems. For email, spreadsheets, video and most AI, a quantum computer offers nothing.</p>`},
   {h:'The problems that fit',html:`<ul><li><b>Simulating nature.</b> Molecules and materials follow quantum rules, so a quantum machine models them directly. Drug discovery, batteries, fertilizer chemistry.</li><li><b>Some optimization.</b> Finding good arrangements among huge numbers of options, such as routes or portfolios. The size of the advantage here is still debated.</li><li><b>Breaking today's public-key cryptography.</b> This one is proven mathematics waiting for a large enough machine. The next lesson covers it.</li></ul>`},
-  {h:'Try it',html:`<p>The <a href="#qubit">Qubit sandbox</a> lets you prepare one simulated qubit and read it many times. Set it to "Split" and measure 16 times, then 4,096 times. You will see the core fact of quantum computing: each read is random, and the pattern over many reads is exact.</p>`}
+  {h:'Try it',html:`<p>The <a href="#qubit">one-qubit view of the Quantum computer</a> lets you prepare one simulated qubit and read it many times. Set it to "Split" and measure 16 times, then 4,096 times. You will see the core fact of quantum computing: each read is random, and the pattern over many reads is exact.</p>`}
  ],
  limits:'Today\'s machines are small and make frequent errors. Useful work on the problems above needs error-corrected machines. Quantinuum, one of the leading builders, is targeting 2029 for its first. Dates in this field slip.',
  line:'Quantum is a specialist tool for chemistry, some optimization, and code-breaking. For most companies the first real impact is on encryption, and that work starts now.',
@@ -717,8 +797,309 @@ const LESSONS=[
   {q:'Which item ranks highest?',options:['Yesterday\'s lunch order','Client legal files sent over networks that stay sensitive for 15 years','A marketing page'],right:1,why:'Long-lived secrets in transit are exposed to harvest now, decrypt later today.'},
   {q:'Most of your cryptography sits inside vendor products. What is your action?',options:['Nothing, it is their problem','Ask each vendor for a written post-quantum roadmap with dates','Cancel every contract'],right:1,why:'You inherit your suppliers\' timelines. A written roadmap is how you find out what they are.'}
  ],
- sources:['qubitreport','ir8547','csa'],terms:['PQC','Public-key cryptography','Harvest now, decrypt later','Digital signature']}
+ sources:['qubitreport','ir8547','csa'],terms:['PQC','Public-key cryptography','Harvest now, decrypt later','Digital signature']},
+// ───────────────────────── Module 5: hands-on quantum
+{id:'qc-read-a-qubit',module:'qc',minutes:15,
+ title:'Read a qubit',
+ idea:'A qubit gives 0 or 1 when read, a single read tells you almost nothing, and the answer to a quantum program is the pattern across many reads.',
+ why:'Every result a quantum computer has ever produced is a table of counts. Until that is familiar, nothing else about the machines makes sense.',
+ sections:[
+  {h:'What a read does',html:`<p>A qubit starts at 0. Gates change how it is prepared. A <b>read</b>, also called a measurement, forces it to give a plain 0 or 1, and the preparation is used up. To read again you start over from 0 and rebuild.</p><p>One run of the circuit with one read at the end is called a <b>shot</b>.</p>`},
+  {h:'Odds, then counts',html:`<p>A prepared qubit has a definite chance of reading 1. The machine never shows you that chance. It shows you what happened in each shot, and you estimate the chance from the counts.</p><p>With 16 shots of a 50/50 qubit you might get 11 ones. With 1,024 shots you will land close to 512. More shots give a steadier estimate, and each shot costs machine time.</p>`},
+  {h:'The H gate',html:`<p>The gate that makes a 50/50 qubit is called <b>H</b>, short for Hadamard. It takes a qubit that would surely read 0 and prepares it so that 0 and 1 are equally likely. This even split is the standard example of <b>superposition</b>.</p>`}
+ ],
+ lab:{preset:'coin',steps:['The circuit has one qubit and one H gate. The panel on the left predicts 50% for each result.','Set Reads to 16 and run it five times. Write down the highest and lowest number of ones.','Set Reads to 1,024 and run it five times. Compare the spread.','Erase the H gate and run again. Every read is 0.']},
+ limits:'A simulator can show the exact odds. Real hardware cannot. On a real machine the counts are all you get, and they include the machine\'s own errors.',
+ line:'A quantum computer answers in counts. One run means nothing, so every result comes with a number of shots.',
+ quiz:[
+  {q:'What is a shot?',options:['One run of the circuit with a read at the end','A type of gate','A hardware fault'],right:0,why:'Each shot prepares the qubits from scratch, runs the gates, and reads once.'},
+  {q:'A 50/50 qubit is read 16 times and gives 11 ones. What does that show?',options:['The qubit is broken','Small samples swing widely','The chance of 1 is exactly 69%'],right:1,why:'With 16 shots, 11 ones is ordinary for a fair split. More shots narrow the estimate.'},
+  {q:'After a qubit is read, what is left of its preparation?',options:['Everything','Nothing. You start over from 0','Half of it'],right:1,why:'Reading uses up the preparation. That is why programs are run many times.'}
+ ],
+ sources:['ibm'],sourceNote:'Textbook material. The IBM course covers the same ground at more length.',terms:['Qubit','Shot','Superposition']},
+
+{id:'qc-interference',module:'qc',minutes:18,
+ title:'Interference',
+ idea:'A qubit carries a sign that a read cannot see, and a quantum program works by making those hidden signs cancel the wrong answers.',
+ why:'This is the difference between a qubit and a coin. Without it a quantum computer would be an expensive random number generator.',
+ sections:[
+  {h:'Two H gates',html:`<p>One H gate gives a 50/50 qubit. If the qubit were a coin, a second H would shuffle it again and it would stay 50/50.</p><p>It does not. Two H gates in a row give 0 every time. The second gate undoes the first. Something more than odds must be stored in the qubit for that to be possible.</p>`},
+  {h:'Amplitudes',html:`<p>That something is the <b>amplitude</b>: a number attached to each possible result. Its square is the chance of that result. Unlike a chance, an amplitude can be negative.</p><p>After one H, the amplitudes for 0 and 1 are both +0.71, and 0.71 squared is 0.5. At the second H, the two routes to the result 1 arrive with opposite signs and cancel. The two routes to 0 arrive with the same sign and add. This adding and cancelling is <b>interference</b>.</p>`},
+  {h:'The Z gate',html:`<p><b>Z</b> flips the sign on the 1 part and does nothing else. Read the qubit straight after a Z and you see no change: still 50/50.</p><p>Put Z between the two H gates and the cancelling swaps over. Now the routes to 0 cancel and the qubit reads 1 every time. A change no read could detect has decided the final answer.</p>`}
+ ],
+ lab:{preset:'interfere',steps:['The circuit is H, a gap, then H. Use the Stop after step arrows to walk through it. After step 1 the amplitudes are +0.71 and +0.71. At the end the result is 0.','Select Z and click the gap in step 2. Walk through again. After step 2 the amplitude on 1 is −0.71, and the chances have not moved.','Go to the end. The qubit now reads 1 every time.','Replace Z with X in step 2. Predict the result before you look.']},
+ limits:'"The qubit is 0 and 1 at once" is a loose description. The accurate one is that each result has an amplitude, and amplitudes combine with signs.',
+ line:'Quantum speedups come from interference: arrange the calculation so wrong answers cancel and right ones add up.',
+ quiz:[
+  {q:'What do two H gates in a row do to a qubit starting at 0?',options:['Leave it 50/50','Return it to 0 every time','Make it read 1 every time'],right:1,why:'The routes to 1 cancel and the routes to 0 add. A coin could not do this.'},
+  {q:'How does an amplitude differ from a chance?',options:['It can be negative','It is always larger','It only exists on real hardware'],right:0,why:'The square of the amplitude is the chance. The sign is what lets results cancel.'},
+  {q:'You apply Z to a 50/50 qubit and read it straight away. What changes in the counts?',options:['It reads 1 every time','Nothing','It reads 0 every time'],right:1,why:'Z changes only the sign. It takes another gate, such as H, to turn that into a change you can read.'}
+ ],
+ sources:['ibm'],sourceNote:'Textbook material.',terms:['Qubit','Amplitude','Interference','Superposition']},
+
+{id:'qc-entanglement',module:'qc',minutes:18,
+ title:'Entanglement',
+ idea:'Two entangled qubits give results that always match, even though neither result is decided until the moment of reading.',
+ why:'Entanglement is the resource every quantum algorithm and every quantum network uses. It is also the most misdescribed idea in the field.',
+ sections:[
+  {h:'Two qubits, four results',html:`<p>Two qubits can read 00, 01, 10 or 11. Each of the four has its own amplitude. Three qubits have eight results, ten qubits have 1,024, and 50 qubits have about a million billion. This doubling is why ordinary computers cannot simulate large quantum machines.</p>`},
+  {h:'The CX gate',html:`<p><b>CX</b>, the controlled-X, acts on two qubits. It flips the second, the <b>target</b>, only when the first, the <b>control</b>, is 1.</p><p>Put the control in an even split with H first. Now "flip the target if the control is 1" applies to both halves of the split at once. The result is a pair with amplitude on 00 and 11 and none on 01 or 10. This is called a <b>Bell pair</b>.</p>`},
+  {h:'What is strange about it',html:`<p>Read either qubit alone and you see a fair coin. Read both and they always agree. Nothing in the circuit decided in advance whether the pair would come up 00 or 11.</p><p>You could fake matching results with two coins glued together in advance. The difference shows when you apply more gates before reading: an entangled pair keeps its sign relationship, and the faked pair has none. The lab shows this.</p>`},
+  {h:'What it does not do',html:`<p>Entanglement cannot send a message. Each side sees random results. The match only appears when the two sides compare notes over an ordinary channel.</p>`}
+ ],
+ lab:{preset:'bell',steps:['Run the circuit 1,024 times. Only 00 and 11 appear, in roughly equal numbers.','Add an H to both qubits in step 3 and look at the prediction. The results still match: 00 and 11 only. A pair of pre-glued coins would give all four results here.','Erase those two H gates. Put a Z on q0 in step 3, then H on both qubits in step 4. Now only 01 and 10 appear. A sign you could not see has turned agreement into disagreement.','Load "Three-way entanglement" and run it.']},
+ limits:'Entangled states are fragile. Stray heat or stray fields in the hardware disturb them, which is the main reason quantum computers are hard to build.',
+ line:'Entangled qubits share one description. Their results line up without any signal passing between them, and you cannot use that to send information.',
+ quiz:[
+  {q:'What does CX do?',options:['Flips the target only when the control is 1','Swaps two qubits','Reads both qubits'],right:0,why:'It is a conditional flip. Combined with H on the control, it creates entanglement.'},
+  {q:'You read only one qubit of a Bell pair, many times. What do you see?',options:['Always 0','A fair coin','Always 1'],right:1,why:'Each qubit alone looks random. The structure is only in how the two compare.'},
+  {q:'Can entanglement be used to send a message faster than light?',options:['Yes','No. Each side sees random results until they compare over a normal channel','Only with more than two qubits'],right:1,why:'The correlation is real and it carries no usable signal by itself.'}
+ ],
+ sources:['ibm'],sourceNote:'Textbook material.',terms:['Qubit','Entanglement','Amplitude']},
+
+{id:'qc-superdense',module:'qc',minutes:15,
+ title:'Two bits through one qubit',
+ idea:'If two parties already share an entangled pair, one of them can send two ordinary bits by transmitting a single qubit.',
+ why:'It is the smallest example of entanglement doing a job, and the first circuit where every gate has a clear purpose you can test.',
+ sections:[
+  {h:'The setup',html:`<p>Two people share a Bell pair. One holds q0, the other holds q1. They made the pair earlier and carried their halves apart.</p>`},
+  {h:'The message',html:`<p>The sender wants to send two bits. She acts only on her own qubit:</p><ul><li>To send 00, she does nothing.</li><li>To send 01, she applies X.</li><li>To send 10, she applies Z.</li><li>To send 11, she applies both.</li></ul><p>Then she sends her one qubit to the receiver.</p>`},
+  {h:'The decoding',html:`<p>The receiver now holds both qubits. He applies CX and then H, the same two gates that made the pair, in reverse order. Reading both qubits gives the two-bit message with certainty.</p><p>One qubit travelled and two bits arrived. The second bit rode on the entanglement they shared in advance.</p>`}
+ ],
+ lab:{preset:'superdense',steps:['Steps 1 and 2 make the pair. Steps 3 and 4 are the message, here X and Z, so the result is 11.','Erase the Z in step 4. The result becomes 01.','Erase the X as well. The result is 00.','Put the Z back alone. The result is 10. All four messages, each read with certainty.']},
+ limits:'The pair has to be shared beforehand and is used up. Counting the earlier delivery, two qubits moved in total. The gain is in when they move.',
+ line:'Shared entanglement is a resource you can stock in advance and spend later to move information.',
+ quiz:[
+  {q:'What must the two parties share before the message is sent?',options:['A password','An entangled pair','Nothing'],right:1,why:'The pair is what lets one transmitted qubit carry two bits.'},
+  {q:'The sender applies only X to her qubit. What does the receiver read?',options:['00','01','11'],right:1,why:'X alone encodes 01 in this circuit.'},
+  {q:'How does the receiver decode?',options:['By reading his qubit immediately','By applying CX and H, then reading both','By sending a qubit back'],right:1,why:'He undoes the gates that created the pair, which turns the hidden sign and flip into readable bits.'}
+ ],
+ sources:['ibm'],sourceNote:'Textbook material.',terms:['Entanglement','Qubit']},
+
+{id:'qc-teleportation',module:'qc',minutes:18,
+ title:'Teleportation',
+ idea:'Teleportation moves the exact preparation of one qubit onto another qubit somewhere else, using an entangled pair and two ordinary bits.',
+ why:'It is how quantum networks and most error-corrected designs move information around. The name oversells it, so it is worth knowing what actually happens.',
+ sections:[
+  {h:'The problem',html:`<p>You cannot copy a qubit. Reading it destroys the preparation, and there is no gate that duplicates an unknown qubit. This is a proven result called the <b>no-cloning theorem</b>. So how do you move one?</p>`},
+  {h:'The protocol',html:`<ol><li>Sender and receiver share a Bell pair: q1 with the sender, q2 with the receiver.</li><li>The sender has a third qubit, q0, in some preparation she wants to send.</li><li>She applies CX from q0 to q1, then H on q0, and reads both of her qubits. She gets two ordinary bits.</li><li>She sends those two bits by any normal channel.</li><li>The receiver applies X if the first bit says so and Z if the second says so. His qubit is now in the preparation q0 started with.</li></ol>`},
+  {h:'What moved',html:`<p>No matter travelled. The sender's original was destroyed by her reads, so there is still only one copy. And nothing happened faster than light: the receiver's qubit is useless until the two ordinary bits arrive.</p><p>In the lab circuit, the receiver's corrections are written as controlled gates in place of read-then-decide. The outcome is the same.</p>`}
+ ],
+ lab:{preset:'teleport',steps:['Step 1 puts q0 into the state 1. Steps 2 and 3 make the pair on q1 and q2. The rest is the protocol.','Look at the results. The first two digits are random. The last digit, q2, is 1 every time.','Erase the X in step 1, so q0 starts as 0. Now q2 reads 0 every time.','Put an H on q0 in step 1 in place of the X, and add an H on q2 in step 8. q2 reads 0 every time, which shows the even split arrived with its sign intact.']},
+ limits:'Each teleport uses up one entangled pair. Supplying good pairs over distance is the hard engineering problem in quantum networking.',
+ line:'Teleportation transfers a qubit\'s state using shared entanglement plus two classical bits. Nothing is copied and nothing outruns light.',
+ quiz:[
+  {q:'Why can\'t you simply copy a qubit and send the copy?',options:['It is too expensive','Copying an unknown qubit is impossible in principle','Copies are illegal'],right:1,why:'The no-cloning theorem rules it out. Teleportation moves the state and destroys the original.'},
+  {q:'What does the sender transmit?',options:['Her qubit','Two ordinary bits','Nothing'],right:1,why:'She reads her two qubits and sends the two results over a normal channel.'},
+  {q:'Before the two bits arrive, what does the receiver hold?',options:['The finished state','A qubit that looks random','An empty register'],right:1,why:'Without the corrections his qubit is useless. That is why teleportation cannot beat light speed.'}
+ ],
+ sources:['ibm'],sourceNote:'Textbook material.',terms:['Entanglement','Qubit','No-cloning theorem']},
+
+{id:'qc-first-algorithm',module:'qc',minutes:18,
+ title:'A first algorithm',
+ idea:'A quantum computer can learn a property of a hidden rule with one question where an ordinary computer needs two.',
+ why:'The saving here is tiny. The method is the same one behind the algorithms that matter: ask about all inputs at once, then use interference to read out one global fact.',
+ sections:[
+  {h:'The puzzle',html:`<p>Someone gives you a sealed box containing a rule. You feed it one bit and it returns one bit. There are four possible rules:</p><ul><li>Always answer 0.</li><li>Always answer 1.</li><li>Answer the same as the input.</li><li>Answer the opposite of the input.</li></ul><p>The first two are <b>constant</b>. The last two are <b>balanced</b>. Your job: say which kind is in the box.</p><p>An ordinary computer must try input 0 and input 1. Two questions, no way round it.</p>`},
+  {h:'The quantum version',html:`<p>David Deutsch showed in 1985 that one question is enough.</p><ol><li>Prepare the input qubit in an even split, so it holds 0 and 1 together.</li><li>Prepare a second qubit so that the box's answer shows up as a sign change on the input.</li><li>Run the box once.</li><li>Apply H to the input qubit and read it.</li></ol><p>If the rule is constant, both halves of the split pick up the same sign, and the final H returns 0. If the rule is balanced, the halves pick up opposite signs, and the final H returns 1.</p>`},
+  {h:'What to take from it',html:`<p>The computer did not learn both answers. It learned one fact about how the two answers relate. That is the general shape: a quantum algorithm does not read out many results in parallel. It arranges for a single property of the whole set to appear in the final read.</p>`}
+ ],
+ lab:{preset:'deutsch',steps:['Step 3 is the box. The CX there is the rule "answer the same as the input", which is balanced. The first digit of the result, q0, is 1.','Erase the CX. The box is now "always answer 0", which is constant. q0 reads 0.','Put an X on q1 in step 4. The box is now "always answer 1". Still constant, and q0 still reads 0.','Put the CX back in step 3, leaving the X in step 4. The box is "answer the opposite". Balanced, and q0 reads 1.']},
+ limits:'One question in place of two is no practical gain. Useful speedups are known only for a limited set of problems.',
+ line:'A quantum algorithm asks one question about all inputs at once and uses interference to extract a single fact about the answers.',
+ quiz:[
+  {q:'How many times does the quantum circuit run the hidden rule?',options:['Once','Twice','Four times'],right:0,why:'One query. The input qubit is in an even split, so the rule acts on both inputs together.'},
+  {q:'What does the final read tell you?',options:['The rule\'s answer for input 0 and for input 1','Whether the two answers are the same or different','Nothing'],right:1,why:'You learn one relationship between the answers and neither answer individually.'},
+  {q:'Which statement is accurate?',options:['Quantum computers try every answer and print them all','Quantum algorithms make one global property show up in the final read','Quantum computers are faster at everything'],right:1,why:'You only ever get one read. The skill is arranging for that read to carry the fact you want.'}
+ ],
+ sources:['ibm'],sourceNote:'Textbook material.',terms:['Interference','Amplitude','Qubit']},
+
+{id:'qc-grover',module:'qc',minutes:18,
+ title:'Search',
+ idea:'Grover\'s algorithm finds a marked item among N by repeatedly boosting its amplitude, in about the square root of N steps.',
+ why:'It is the second of the two famous algorithms, and the reason symmetric encryption needs longer keys and is otherwise safe.',
+ sections:[
+  {h:'The problem',html:`<p>You have N possibilities and a test that recognizes the right one. With no other structure, an ordinary computer checks them one at a time: about N/2 tries on average.</p>`},
+  {h:'Mark, then boost',html:`<p>Lov Grover's method, from 1996, repeats two moves:</p><ol><li><b>Mark.</b> A circuit flips the sign of the right answer's amplitude. The chances do not change, so a read would still be a blind guess.</li><li><b>Boost.</b> A second circuit reflects every amplitude around the average. Because the marked one is negative, it ends up larger and the rest shrink.</li></ol><p>Each round moves more amplitude onto the answer. After about the square root of N rounds, a read gives the answer with high probability.</p>`},
+  {h:'How much faster',html:`<p>For a million possibilities, that is about 1,000 rounds in place of 500,000 checks. For a 128-bit key, the work drops from 2 to the power 128 to roughly 2 to the power 64.</p><p>This is a real gain and a modest one. Doubling the key length cancels it, which is why the guidance for symmetric encryption is to use longer keys. It is nothing like the collapse Shor's algorithm causes for public-key methods.</p>`}
+ ],
+ lab:{preset:'grover',steps:['Two qubits make four possibilities. Step 1 spreads the amplitude evenly: walk to step 1 and see four results at 25%.','Step 2 marks 11. Walk to step 2. The chances are unchanged and the amplitude on 11 is now negative.','Go to the end. 11 comes up 100% of the time, after one round.','Run it with Errors per gate at 5%. The answer still wins, and wrong results now appear. Longer searches need many more rounds, and the errors pile up with each one.']},
+ limits:'Each round runs the marking circuit once, so the test itself must be something a quantum computer can run. On today\'s noisy machines only toy sizes work.',
+ line:'Grover gives a square-root speedup for search. It halves the effective key length of symmetric encryption, and longer keys answer it.',
+ quiz:[
+  {q:'What does the marking step change?',options:['The chance of reading the right answer','The sign of the right answer\'s amplitude','The number of qubits'],right:1,why:'Marking is invisible to a read. The boosting step is what converts the sign into a higher chance.'},
+  {q:'Roughly how many rounds does Grover need for a million possibilities?',options:['About 1,000','About 500,000','One'],right:0,why:'About the square root of N.'},
+  {q:'What is the defense for symmetric encryption?',options:['Abandon it','Use longer keys','Nothing can be done'],right:1,why:'A square-root speedup halves the effective key length. Doubling the key restores the margin.'}
+ ],
+ sources:['ibm','nist'],sourceNote:'Textbook material.',terms:['Amplitude','Interference','Qubit']},
+
+{id:'qc-shor',module:'qc',minutes:15,
+ title:'Why Shor matters',
+ idea:'Shor\'s algorithm turns code-breaking into the problem of finding a repeating pattern, which is the one thing interference does extremely well.',
+ why:'This algorithm is the entire reason for post-quantum cryptography. It is worth being able to say how it works in three sentences.',
+ sections:[
+  {h:'What protects a key today',html:`<p>RSA encryption rests on a simple fact: multiplying two large prime numbers is easy, and working backward from the product to the primes is impractically slow for an ordinary computer. Elliptic-curve methods rest on a related hard problem.</p>`},
+  {h:'The trick',html:`<p>Mathematicians knew long before quantum computing that factoring can be converted into a different task: take a number, keep multiplying it by itself with wraparound, and find how many steps pass before the results repeat. That count is called the <b>period</b>. Know the period and the factors follow with ordinary arithmetic.</p><p>Finding the period is slow on an ordinary computer because the sequence is astronomically long.</p>`},
+  {h:'What the quantum part does',html:`<p>Peter Shor showed in 1994 how to do it:</p><ol><li>Put a register of qubits into an even split over every step number at once.</li><li>Compute the sequence value for all of them together.</li><li>Apply a circuit called the <b>quantum Fourier transform</b>. It makes amplitudes interfere so that only results related to the period survive.</li><li>Read, and work out the period from a few runs.</li></ol><p>It is the same pattern as the last two lessons: spread over all inputs, then use interference to read out one global property. Here the property is the period, and the period breaks the key.</p>`},
+  {h:'Why it has not happened',html:`<p>The circuit is long and needs thousands of reliable qubits. Today's qubits are too error-prone to run it at a useful size. Error correction is the missing piece, which is why progress on error correction is the number to watch.</p>`}
+ ],
+ limits:'Nobody knows when a machine able to run Shor at full scale will exist. Published resource estimates have fallen over the years and vary widely by assumption, so check the date on any figure you see.',
+ line:'Shor\'s algorithm finds the hidden repeat that RSA and elliptic-curve security depend on. It needs an error-corrected machine that has not been built.',
+ quiz:[
+  {q:'What does Shor\'s algorithm find directly?',options:['The private key, by guessing','The period of a repeating sequence','A faster prime-number test'],right:1,why:'The quantum part finds the period. Ordinary arithmetic then gives the factors.'},
+  {q:'Which step uses interference?',options:['The quantum Fourier transform','Multiplying two primes','Reading the result twice'],right:0,why:'It makes amplitudes cancel except at values tied to the period.'},
+  {q:'Why can today\'s quantum computers not run it at useful size?',options:['The algorithm is secret','It needs thousands of reliable qubits, and current qubits make too many errors','It only works on paper'],right:1,why:'The circuit is long. Without error correction the errors swamp the answer.'}
+ ],
+ sources:['nist','ir8547'],sourceNote:'The algorithm is textbook material from 1994. The sources cover the response to it.',terms:['Public-key cryptography','Interference','Amplitude','Error correction','PQC']},
+
+{id:'qc-error-correction',module:'qc',minutes:18,
+ title:'Noise and error correction',
+ idea:'Error correction spreads one qubit of information across several physical qubits so that a single fault can be detected and undone.',
+ why:'This is the gap between today\'s machines and useful ones. Nearly every serious hardware announcement is a claim about error correction.',
+ sections:[
+  {h:'Why qubits fail',html:`<p>A qubit is a delicate physical thing: a tiny circuit near absolute zero, or a single atom held by lasers. Heat, stray fields and imperfect control pulses all disturb it. Every gate has a small chance of going wrong, and a long program has thousands of gates.</p>`},
+  {h:'The repetition idea',html:`<p>Ordinary computers protect data by keeping copies and taking a majority vote. You cannot copy a qubit, so quantum error correction does something related: it uses CX gates to spread one qubit's information across three, so the three always agree.</p><p>If one of them is flipped by an error, it now disagrees with the other two. A short circuit compares them, finds the odd one out, and flips it back, without ever reading the protected information itself.</p>`},
+  {h:'Logical and physical',html:`<p>The three real qubits are <b>physical qubits</b>. The one protected qubit they carry is a <b>logical qubit</b>.</p><p>The code in the lab handles one kind of error, a flip. Real codes also handle sign errors and need more qubits per logical qubit. In October 2026 Quantinuum reported a code using up to 37 physical qubits per logical qubit, reaching about five errors per million operations, with each step up in code size cutting errors by a factor of 12.</p>`},
+  {h:'The threshold',html:`<p>Error correction only helps if the physical qubits are already good enough. Below a certain error rate, called the <b>threshold</b>, adding more qubits makes the logical qubit better. Above it, adding more makes things worse. The big results of the last two years are demonstrations of being below threshold.</p>`}
+ ],
+ lab:{preset:'repeat',steps:['Step 1 sets q0 to 1. Steps 2 and 3 spread it across all three qubits. Step 4 is a deliberate error on q1. Steps 5 to 7 find and fix it.','Look at the result: the first digit, q0, is 1. The other two digits show which qubit had the error.','Move the error: erase the X in step 4 and put one on q0 there. q0 still ends as 1.','Now put X on two qubits in step 4. q0 ends as 0. The code was outvoted. One error is correctable and two are too many.','Clear step 4, set Errors per gate to 5%, and run 1,024 times. Count how often q0 comes out wrong.']},
+ limits:'The lab code is the simplest one there is and protects against flips only. It shows the principle and would be useless on real hardware by itself.',
+ line:'A logical qubit is many physical qubits checking each other. The numbers to ask for are physical qubits per logical qubit and the logical error rate.',
+ quiz:[
+  {q:'How does the three-qubit code detect an error?',options:['By reading the protected value','By comparing the qubits and finding the one that disagrees','By running the program twice'],right:1,why:'The comparison reveals where the error is without revealing the stored information.'},
+  {q:'Two of the three qubits are flipped. What happens?',options:['The code still fixes it','The majority is now wrong and the correction fails','The qubits reset'],right:1,why:'This code tolerates one error. Larger codes tolerate more at the cost of more qubits.'},
+  {q:'What does "below threshold" mean?',options:['The machine is too cold','Physical error rates are low enough that adding qubits improves the logical qubit','The code has no errors'],right:1,why:'Below threshold, bigger codes give better logical qubits. That is the condition for scaling up.'}
+ ],
+ sources:['quantinuum','ibm'],terms:['Physical qubit','Logical qubit','Error correction','Fidelity','Threshold']},
+
+{id:'qc-hardware',module:'qc',minutes:12,
+ title:'The machines',
+ idea:'There are several competing ways to build a qubit, each with a different balance of speed, accuracy and ease of scaling, and no winner yet.',
+ why:'Vendors pitch their own approach as the obvious one. Knowing the families lets you place any announcement and ask what it trades away.',
+ sections:[
+  {h:'Superconducting circuits',html:`<p>Tiny electrical loops on a chip, cooled to a fraction of a degree above absolute zero. Gates are fast. Each qubit talks mainly to its neighbors, and the chips need large refrigerators. Google and IBM build this kind. Google's Willow chip, used for its 2025 Quantum Echoes result, has 105 qubits.</p>`},
+  {h:'Trapped ions',html:`<p>Single charged atoms held in place by electric fields and controlled with lasers. Every atom of a kind is identical, accuracy is very high, and any qubit can interact with any other. Gates are slower. Quantinuum builds this kind, and its Helios machine produced the October 2026 error-correction record.</p>`},
+  {h:'Neutral atoms',html:`<p>Uncharged atoms held in a grid by focused laser beams. Arrays of hundreds or thousands of atoms are practical, and the atoms can be moved around during a program. Gate accuracy has been catching up.</p>`},
+  {h:'Photons',html:`<p>Particles of light travelling through chips and fiber. They work at room temperature and suit networking. Getting two photons to interact reliably is the hard part.</p>`},
+  {h:'How to compare them',html:`<ul><li><b>Qubit count.</b> Meaningless without the next two.</li><li><b>Gate fidelity.</b> How often a two-qubit gate works.</li><li><b>Connectivity.</b> Which qubits can interact directly.</li><li><b>Speed.</b> How long a gate takes, which sets how long a program runs.</li><li><b>Logical qubits demonstrated.</b> The measure that matters most from here on.</li></ul>`}
+ ],
+ limits:'The descriptions are deliberately general and the field moves quickly. The named results come from the companies\' own announcements.',
+ line:'Ask what kind of qubit, how accurate the two-qubit gate is, and how many logical qubits they have shown. The raw qubit count comes last.',
+ quiz:[
+  {q:'Which approach uses single charged atoms held by electric fields?',options:['Superconducting circuits','Trapped ions','Photons'],right:1,why:'Trapped-ion machines trade slower gates for high accuracy and full connectivity.'},
+  {q:'Why is qubit count alone a poor measure?',options:['It ignores accuracy and connectivity','Counts are always secret','Larger counts are always worse'],right:0,why:'A thousand error-prone qubits can do less than a few dozen accurate ones.'},
+  {q:'What is the main challenge for photon-based machines?',options:['Cooling','Getting two photons to interact reliably','Finding photons'],right:1,why:'Light is easy to move and hard to make interact, and two-qubit gates need interaction.'}
+ ],
+ sources:['quantinuum','echoes'],sourceNote:'The four families are standard background. The two named results are from the sources below.',terms:['Qubit','Fidelity','Logical qubit','Physical qubit']},
+
+{id:'qc-real-hardware',module:'qc',minutes:15,
+ title:'Run it on a real machine',
+ idea:'Anyone can run a small circuit on a real quantum computer over the internet for free, and comparing its counts with the simulator shows what noise looks like.',
+ why:'Having sent a circuit to real hardware and read the result changes how you hear every claim about the field. It takes an account and a few lines of pasted code.',
+ sections:[
+  {h:'What is on offer',html:`<p>IBM runs quantum computers that anyone can use through the cloud. Its documentation lists five plans. The free one, the <b>Open Plan</b>, gives up to 10 minutes of machine time in each rolling 28-day window. That is plenty: a small circuit with a thousand shots takes seconds.</p><p>The paid plans are Pay-As-You-Go, Flex (machine time bought in advance), Premium (an enterprise subscription), and On-Prem (a dedicated machine at your own site).</p>`},
+  {h:'How a job works',html:`<ol><li>You describe the circuit in code. IBM's library for this is <b>Qiskit</b>, written in Python.</li><li>The service rewrites your circuit into the gates that particular chip supports. This is called <b>transpiling</b>.</li><li>Your job waits in a queue.</li><li>The machine runs your shots and returns the counts.</li></ol>`},
+  {h:'From this app to the machine',html:`<p>On the Quantum computer page, open "Take this circuit to real hardware". It gives the Qiskit code for whatever circuit you have built. IBM's platform has a guided setup for running Qiskit code, and the code from here drops into it.</p><p>One difference to expect: Qiskit prints each result with qubit 0 as the last digit, the reverse of this app.</p>`},
+  {h:'What you will see',html:`<p>Run a Bell pair. The simulator gives only 00 and 11. The real machine gives mostly 00 and 11, with a few percent of 01 and 10. Those stray results are the hardware's errors, visible in your own data.</p><p>You can preview this here by setting Errors per gate to 1% or 5% before running.</p>`}
+ ],
+ lab:{preset:'bell',steps:['Run the Bell pair 1,024 times with errors at 0%. Only 00 and 11 appear.','Set Errors per gate to 1% and run again. Note how many 01 and 10 results appear.','Set it to 5% and run again.','Open "Take this circuit to real hardware" and copy the code. That is the job you would submit.']},
+ limits:'Plan terms change. The figures here are from IBM\'s plans page as read on the date below. Queues on free machines can be long.',
+ line:'I have run circuits on a real quantum computer. The free tier gives 10 minutes a month, and a Bell pair comes back a few percent wrong.',
+ quiz:[
+  {q:'What does IBM\'s free Open Plan include?',options:['Unlimited time','Up to 10 minutes of machine time per rolling 28-day window','One job per year'],right:1,why:'Ten minutes is enough for many small circuits, since each takes seconds.'},
+  {q:'What is transpiling?',options:['Translating results into English','Rewriting a circuit into the gates a particular chip supports','Deleting a job'],right:1,why:'Each chip has its own native gates and wiring. The service converts your circuit to fit.'},
+  {q:'A Bell pair on real hardware returns a few 01 and 10 results. Why?',options:['The circuit is wrong','Hardware errors','Entanglement failed completely'],right:1,why:'Ideal results are 00 and 11 only. The strays are noise from imperfect gates and reads.'}
+ ],
+ sources:['ibmplans'],terms:['Shot','Qubit','Fidelity']}
 ]
+
+;(()=>{const order=MODULES.map(m=>m.id);LESSONS.sort((a,b)=>order.indexOf(a.module)-order.indexOf(b.module))})()
+
+</script><script>
+'use strict'
+// Quantum computer page: a circuit builder on top of the simulator in engine.js.
+const COLS=12,TOOLS1=['H','X','Y','Z','S','T'],TOOLS2=['CX','CZ','SWAP']
+const TOOLHELP={H:'H: makes an even split between 0 and 1. Twice in a row undoes itself.',X:'X: flips 0 to 1 and 1 to 0.',Y:'Y: a flip plus a sign change.',Z:'Z: flips the sign of the 1 part. Invisible until another gate mixes it in.',S:'S: a quarter turn of phase.',T:'T: an eighth turn of phase.',
+ CX:'CX: flips the second qubit only when the first reads 1. Click the control qubit, then the target in the same step.',CZ:'CZ: flips the sign only when both qubits are 1. Click one qubit, then the other in the same step.',SWAP:'SWAP: exchanges two qubits. Click one, then the other in the same step.',erase:'Erase: click a gate to remove it.'}
+const qc={n:2,cols:Array.from({length:COLS},()=>[]),tool:'H',pending:null,step:null,shots:1024,noise:0,counts:null,seed:40,preset:'blank',view:'circuit'}
+function loadPreset(k){
+ const p=PRESETS[k];if(!p)return
+ qc.n=p.n;qc.cols=Array.from({length:COLS},(_,i)=>(p.cols[i]||[]).map(o=>({...o})));qc.preset=k;qc.pending=null;qc.step=null;qc.counts=null;qc.view='circuit'
+}
+const used=()=>{let k=0;qc.cols.forEach((c,i)=>{if(c.length)k=i+1});return k}
+function place(q,col){
+ const ops=qc.cols[col],clear=qs=>{qc.cols[col]=qc.cols[col].filter(o=>!qubitsOf(o).some(x=>qs.includes(x)))}
+ qc.counts=null;qc.step=null;qc.preset=''
+ if(qc.tool==='erase'){clear([q]);qc.pending=null}
+ else if(TOOLS1.includes(qc.tool)){clear([q]);qc.cols[col].push({g:qc.tool,q});qc.pending=null}
+ else if(qc.pending&&qc.pending.col===col&&qc.pending.q!==q){clear([qc.pending.q,q]);qc.cols[col].push({g:qc.tool,c:qc.pending.q,t:q});qc.pending=null}
+ else qc.pending={q,col}
+ render()
+}
+function circuitSVG(){
+ const W=54,H=56,L=64,w=L+COLS*W+10,h=qc.n*H,y=q=>q*H+H/2,x=c=>L+c*W+W/2,shown=qc.step??used()
+ let s=`<svg class="circuit" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Circuit with ${qc.n} qubits">`
+ if(shown<COLS)s+=`<rect x="${L+shown*W}" y="0" width="${(COLS-shown)*W+10}" height="${h}" fill="#0b211f" opacity=".06"/>`
+ for(let q=0;q<qc.n;q++)s+=`<text x="6" y="${y(q)+5}" class="qlabel">q${q}</text><line x1="${L-22}" x2="${w-6}" y1="${y(q)}" y2="${y(q)}" stroke="#9fb3a8" stroke-width="1.5"/>`
+ for(let c=0;c<COLS;c++){
+  s+=`<text x="${x(c)}" y="11" class="steplabel">${c+1}</text>`
+  for(const o of qc.cols[c]){
+   if(o.q!=null){s+=`<rect x="${x(c)-19}" y="${y(o.q)-19}" width="38" height="38" rx="7" fill="#daff65" stroke="#abcc43"/><text x="${x(c)}" y="${y(o.q)+6}" class="gate">${o.g}</text>`;continue}
+   const qs=qubitsOf(o),a=Math.min(...qs),b=Math.max(...qs)
+   s+=`<line x1="${x(c)}" x2="${x(c)}" y1="${y(a)}" y2="${y(b)}" stroke="#132723" stroke-width="2"/>`
+   for(const q of qs){
+    const target=q===o.t
+    if(o.g==='SWAP')s+=`<path d="M${x(c)-8} ${y(q)-8}l16 16m0-16l-16 16" stroke="#132723" stroke-width="2.4"/>`
+    else if(target&&o.g!=='CZ')s+=`<circle cx="${x(c)}" cy="${y(q)}" r="13" fill="#f4f3eb" stroke="#132723" stroke-width="2"/><path d="M${x(c)-13} ${y(q)}h26M${x(c)} ${y(q)-13}v26" stroke="#132723" stroke-width="2"/>`
+    else s+=`<circle cx="${x(c)}" cy="${y(q)}" r="6.5" fill="#132723"/>`
+   }
+  }
+  for(let q=0;q<qc.n;q++){
+   const pend=qc.pending&&qc.pending.col===c&&qc.pending.q===q
+   s+=`<rect x="${L+c*W}" y="${q*H}" width="${W}" height="${H}" fill="${pend?'#ff8b5655':'transparent'}" class="cell" data-do="${handlers.push(()=>place(q,c))-1}"><title>q${q}, step ${c+1}</title></rect>`
+  }
+ }
+ return s+'</svg>'
+}
+function fmtAmp(re,im){
+ const z=v=>Math.abs(v)<1e-9,f=v=>Math.abs(v).toFixed(2)
+ if(z(im))return (re<0?'−':'+')+f(re)
+ if(z(re))return (im<0?'−':'+')+f(im)+'i'
+ return (re<0?'−':'+')+f(re)+(im<0?'−':'+')+f(im)+'i'
+}
+function qiskit(){
+ const name={H:'h',X:'x',Y:'y',Z:'z',S:'s',T:'t',CX:'cx',CZ:'cz',SWAP:'swap',CCX:'ccx'}
+ const lines=qc.cols.slice(0,used()).flatMap(c=>c.map(o=>`qc.${name[o.g]}(${qubitsOf(o).join(', ')})`))
+ return `from qiskit import QuantumCircuit\n\nqc = QuantumCircuit(${qc.n}, ${qc.n})\n${lines.join('\n')}\nqc.measure(range(${qc.n}), range(${qc.n}))\nprint(qc.draw())`
+}
+function quantum(){
+ const tabs=`<div class="switch">${[['circuit','Circuit'],['sphere','One qubit, up close']].map(([k,v])=>button(v,()=>{qc.view=k;render()},qc.view===k?'on':'')).join('')}</div>`
+ if(qc.view==='sphere')return head('Quantum computer','',tabs)+sphereView()
+ const last=used(),shown=qc.step??last,st=qrun(qc,shown),p=qprobs(st),N=1<<qc.n
+ const label=i=>i.toString(2).padStart(qc.n,'0')
+ let rows=p.map((v,i)=>[i,v]).filter(([i,v])=>v>1e-9||(qc.counts&&qc.counts[i]))
+ const hidden=rows.length>16;if(hidden)rows=rows.sort((a,b)=>b[1]-a[1]).slice(0,16)
+ const tool=(t,lab=t)=>button(lab,()=>{qc.tool=t;qc.pending=null;render()},qc.tool===t?'on':'')
+ const P=PRESETS[qc.preset]
+ return head('Quantum computer','A simulated quantum computer with up to five qubits. Build a circuit, see what it should give, then run it.',tabs)+
+ `<div class="stack">
+ ${box(`${line(tag('Start from'),`<div class="controls">${Object.entries(PRESETS).map(([k,v])=>button(v.title,()=>{loadPreset(k);render()},qc.preset===k?'on':'')).join('')}</div>`)}
+ ${P&&P.note?`<div class="hint"><strong>${esc(P.title)}.</strong> ${esc(P.note)}</div>`:''}`)}
+ ${box(`${line(`<div class="controls">${TOOLS1.map(t=>tool(t)).join('')}<span class="gap"></span>${TOOLS2.map(t=>tool(t)).join('')}<span class="gap"></span>${tool('erase','Erase')}</div>`,
+  `<div class="controls"><span class="small">Qubits</span>${[1,2,3,4,5].map(k=>button(k,()=>{qc.n=k;qc.cols=qc.cols.map(c=>c.filter(o=>qubitsOf(o).every(q=>q<k)));qc.pending=null;qc.counts=null;qc.preset='';render()},qc.n===k?'on':'')).join('')}${button('Clear',()=>{loadPreset('blank');qc.preset='';render()})}</div>`)}
+ <p class="small">${esc(TOOLHELP[qc.tool])}${qc.pending?' <strong>Now click the second qubit in step '+(qc.pending.col+1)+'.</strong>':''}</p>
+ <div class="tablewrap">${circuitSVG()}</div>
+ <p class="small">Every qubit starts at 0. Time runs left to right. q0 is the top wire and the first digit of each result.</p>`)}
+ <div class="grid">${box(`${line(tag(shown===last?'What it should give':'State after step '+shown),`<div class="controls"><span class="small">Stop after step</span>${button('‹',()=>{qc.step=Math.max(0,shown-1);render()},'',shown===0)}<strong class="num">${shown}</strong>${button('›',()=>{qc.step=shown+1>=last?null:shown+1;render()},'',shown>=last)}</div>`)}
+ <div class="stack tight">${rows.sort((a,b)=>a[0]-b[0]).map(([i,v])=>`<div class="qrow"><b class="num">${label(i)}</b>${bar(v)}<span class="num">${pct(v)}</span><span class="num amp">${fmtAmp(st.re[i],st.im[i])}</span>${qc.counts?`<span class="num">${qc.counts[i]}</span>`:''}</div>`).join('')}</div>
+ <p class="small">${hidden?'Showing the 16 most likely results. ':''}The last number in each row is the amplitude. Its square is the chance. Its sign is the part a read cannot see until another gate mixes it in.${qc.counts?' The final column is how many times each result came up.':''}</p>`,'dark')}
+ ${box(`${tag('Run it')}
+ ${line('<strong>Reads</strong>',`<div class="controls">${[16,256,1024].map(v=>button(v.toLocaleString('en-US'),()=>{qc.shots=v;qc.counts=null;render()},qc.shots===v?'on':'')).join('')}</div>`)}
+ ${line('<strong>Errors per gate</strong>',`<div class="controls">${[0,.01,.05].map(v=>button(Math.round(v*100)+'%',()=>{qc.noise=v;qc.counts=null;render()},qc.noise===v?'on':'')).join('')}</div>`)}
+ <div class="row">${button('Run '+qc.shots.toLocaleString('en-US')+' times',()=>{qc.step=null;qc.counts=qsample({n:qc.n,cols:qc.cols.slice(0,last)},qc.shots,qc.noise,++qc.seed);render()},'action primary')}</div>
+ ${qc.counts?`<div class="hint">${qc.noise?'With errors switched on, results that should never appear start showing up. Real machines behave this way.':'Each run reads every qubit once. The counts land near the predicted share and rarely match it exactly.'}</div>`:'<p class="small">A real quantum computer only ever gives you the counts. The predicted shares on the left are something a simulator can show and hardware cannot.</p>'}
+ <details><summary>Take this circuit to real hardware</summary><p class="small">This is the same circuit in Qiskit, the Python library IBM's machines accept. Qiskit prints results with qubit 0 as the last digit.</p><pre>${esc(qiskit())}</pre>${button('Copy',()=>{navigator.clipboard?.writeText(qiskit());toast('Copied')})}</details>`)}</div></div>`
+}
 
 </script><script>
 'use strict'
@@ -762,14 +1143,17 @@ const inModule=id=>LESSONS.filter(l=>l.module===id)
 const moduleOf=l=>MODULES.find(m=>m.id===l.module)
 const doneCount=list=>list.filter(l=>db.done[l.id]).length
 const nextUp=()=>LESSONS.find(l=>!db.done[l.id])||LESSONS[0]
-const minutesLeft=()=>LESSONS.filter(l=>!db.done[l.id]).reduce((s,l)=>s+l.minutes,0)
+const mins=list=>list.reduce((s,l)=>s+l.minutes,0)
+const hours=m=>m<90?m+' min':(m/60).toFixed(1).replace('.0','')+' hours'
+const minutesLeft=()=>mins(LESSONS.filter(l=>!db.done[l.id]))
 
 // ── Routing
-const TABS={home:'Start',course:'Course',glossary:'Glossary',qubit:'Qubit sandbox',notes:'Notebook'}
+const TABS={home:'Start',course:'Course',quantum:'Quantum computer',glossary:'Glossary',notes:'Notebook'}
 let page='home',current=null
 function route(){
  const h=location.hash.slice(1)
  if(h.startsWith('lesson/')&&byId[h.slice(7)]){page='lesson';current=byId[h.slice(7)]}
+ else if(h==='qubit'){page='quantum';qc.view='sphere';current=null}
  else{page=Object.hasOwn(TABS,h)?h:'home';current=null}
  render();window.scrollTo(0,0)
 }
@@ -781,8 +1165,8 @@ function render(){
  $('#hero').hidden=page!=='home'
  const n=doneCount(LESSONS),up=nextUp()
  $('#continue').innerHTML=`<i><b style="width:${n/LESSONS.length*100}%"></b></i><a href="#lesson/${up.id}">${n?'Continue':'Start'}: ${esc(up.title)} &nbsp; · &nbsp; ${n} of ${LESSONS.length} lessons done</a>`
- $('#main').innerHTML=({home,course,lesson,glossary,qubit,notes})[page]()
- if(page==='qubit')orbit()
+ $('#main').innerHTML=({home,course,lesson,glossary,quantum,notes})[page]()
+ if(page==='quantum'&&qc.view==='sphere')orbit()
  document.title=(current?current.title+' · ':'')+BRAND.name
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b){e.preventDefault();handlers[+b.dataset.do]?.()}})
@@ -792,10 +1176,10 @@ function home(){
  const steps=['The idea, in one sentence','Why it matters','The explanation, with each term defined','Numbers, with source and date','Three questions']
  return `<div class="stack loose">
  <div class="grid">${box(`${tag('Who this is for')}<h3>Operators, founders, chiefs of staff and anyone who has to make calls about AI without being an engineer.</h3>
- <p>${LESSONS.length} lessons, about ten minutes each. No code, no math, no account.</p>
+ <p>${LESSONS.length} lessons, ${hours(mins(LESSONS))} in total. No code, no account.</p>
  <div class="row">${button((doneCount(LESSONS)?'Continue: ':'Start: ')+esc(nextUp().title),()=>go('lesson/'+nextUp().id),'primary')}${button('All lessons',()=>go('course'))}</div>`)}
  ${box(`${tag('Each lesson')}<ol class="steps">${steps.map(a=>`<li>${a}</li>`).join('')}</ol>`,'dark')}</div>
- <div class="two">${MODULES.map((m,i)=>{const ls=inModule(m.id),d=doneCount(ls);return box(`${line(tag('Module '+(i+1)),`<span class="small">${d} of ${ls.length} done</span>`)}<h3>${esc(m.title)}</h3><p>${esc(m.blurb)}</p>${bar(d/ls.length)}
+ <div class="two">${MODULES.map((m,i)=>{const ls=inModule(m.id),d=doneCount(ls);return box(`${line(tag('Module '+(i+1)),`<span class="small">${d} of ${ls.length} done · ${hours(mins(ls))}</span>`)}<h3>${esc(m.title)}</h3><p>${esc(m.blurb)}</p>${bar(d/ls.length)}
   <div class="row">${button('Open',()=>go('lesson/'+(ls.find(l=>!db.done[l.id])||ls[0]).id))}</div>`)}).join('')}</div>
  ${box(`${tag('Sources')}<p>Primary sources only, each opened on ${niceDate(CHECKED)} and shown with its publish date. Anything over a year old is marked. Prices and product names change monthly, so follow the link before quoting one.</p>`)}
  </div>`
@@ -805,7 +1189,7 @@ function home(){
 function course(){
  const n=doneCount(LESSONS)
  return head('Course')+
- `<div class="four">${[['Lessons done',n+' / '+LESSONS.length],['Minutes left',minutesLeft()],['Notes written',Object.values(db.notes).filter(x=>x&&x.trim()).length],['Sources cited',Object.keys(SRC).length]].map(([a,b])=>`<div class="box" style="text-align:center"><span class="small">${a}</span><strong class="metric">${b}</strong></div>`).join('')}</div>
+ `<div class="four">${[['Lessons done',n+' / '+LESSONS.length],['Time left',hours(minutesLeft())],['Notes written',Object.values(db.notes).filter(x=>x&&x.trim()).length],['Sources cited',Object.keys(SRC).length]].map(([a,b])=>`<div class="box" style="text-align:center"><span class="small">${a}</span><strong class="metric">${b}</strong></div>`).join('')}</div>
  <div class="two" style="margin-top:20px">${MODULES.map((m,i)=>box(`${tag('Module '+(i+1))}<h4>${esc(m.title)}</h4><p class="small">${esc(m.blurb)}</p>
  <div class="stack tight list">${inModule(m.id).map(l=>button(`<span>${LESSONS.indexOf(l)+1}. ${esc(l.title)}</span><span class="small">${db.done[l.id]?'Done':l.minutes+' min'}</span>`,()=>go('lesson/'+l.id),'lessonrow'+(db.done[l.id]?' donerow':''))).join('')}</div>
  ${m.deeper?`<details><summary>Go deeper</summary><ul class="plain">${m.deeper.map(d=>{const k=d.lastIndexOf(': http');return `<li>${ext(d.slice(k+2),d.slice(0,k))}</li>`}).join('')}</ul></details>`:''}`)).join('')}</div>`
@@ -840,11 +1224,12 @@ function lesson(){
    return button(esc(q.options[oi]),()=>{(db.quiz[l.id]??={})[qi]=oi;save();render()},cls,pick!=null)}).join('')}
    ${pick!=null?`<div class="hint"><strong>${pick===q.right?'Yes.':'Close. The answer is "'+esc(q.options[q.right])+'".'}</strong> ${esc(q.why)}</div>`:''}</div>`}).join('<hr>')
  return `<p class="crumbs"><a href="#course">Course</a> / ${esc(m.title)} / Lesson ${i+1} of ${LESSONS.length}</p>
- <div class="grid lessonhead">${box(`${tag(esc(m.title))}<h3 class="serif">${esc(l.title)}</h3><p class="idea">${esc(l.idea)}</p><span class="small">About ${l.minutes} minutes${db.done[l.id]?' · Done '+niceDate(db.done[l.id]):''}</span>`,'dark weekintro')}
+ <div class="grid lessonhead">${box(`${tag(esc(m.title))}<h3 class="serif">${esc(l.title)}</h3><p class="idea">${esc(l.idea)}</p><span class="small">About ${l.minutes} minutes${l.lab?', including the lab':''}${db.done[l.id]?' · Done '+niceDate(db.done[l.id]):''}</span>`,'dark weekintro')}
  ${box(`${tag('Why it matters')}<p class="lead">${esc(l.why)}</p>`)}</div>
  <article class="study stack loose">
  ${l.sections.map((s,si)=>box(`<h3>${esc(s.h)}</h3><div class="prose">${s.html}</div>${l.numbers&&l.id==='standards-and-dates'&&si===1?table(l.numbers):''}`)).join('')}
  ${l.numbers&&l.id!=='standards-and-dates'?box(`<h3>${l.numbers.head&&l.numbers.head[0]===''?'Side by side':'Numbers to carry into a room'}</h3>${table(l.numbers)}`):''}
+ ${l.lab?box(`${tag('In the lab')}<ol class="steps">${l.lab.steps.map(x=>`<li>${x}</li>`).join('')}</ol><div class="row">${button('Open this circuit',()=>{loadPreset(l.lab.preset);go('quantum')},'primary')}</div>`,'soft'):''}
  ${l.example?box(`${tag('Example')}<div class="prose"><p>${esc(l.example)}</p></div>`,'soft'):''}
  ${box(`${tag('Limits')}<div class="prose"><p>${esc(l.limits)}</p></div>`)}
  ${box(`${tag('Say it in a room')}<p class="sayit">${esc(l.line)}</p>`,'dark')}
@@ -898,11 +1283,10 @@ document.addEventListener('change',async e=>{
 const q={stage:1,phase:60,flip:0,shots:256}
 let seed=17,last=null,yaw=-.65,tilt=.33,draw=()=>{}
 const stages=[['Start','A fresh qubit. Read it and you get 0 every time.'],['Split','The qubit is set so 0 and 1 are equally likely. Each read is a coin flip.'],['Turn','The arrow swings around the middle of the sphere. The odds stay 50/50, so reading it now shows no change.'],['Mix','A second step turns that hidden swing into a change in the odds. Move the slider and watch.']]
-function qubit(){
+function sphereView(){
  const f=chance(q.phase,q.flip,q.stage)
  const opt=(name,k,vals,fmt=String)=>line(`<strong>${name}</strong>`,`<div class="controls">${vals.map(v=>button(fmt(v),()=>{q[k]=v;last=null;render()},q[k]===v?'on':'')).join('')}</div>`)
- return head('Qubit sandbox','One simulated qubit. Goes with <a href="#lesson/what-a-qubit-buys">What a qubit buys a business</a>.')+
- `<div class="stack"><div class="grid">${box(`<canvas id="sphere" aria-label="A sphere with an arrow showing how the qubit is prepared. Drag or use arrow keys to turn the view." tabindex="0"></canvas>
+ return `<div class="stack"><div class="grid">${box(`<canvas id="sphere" aria-label="A sphere with an arrow showing how the qubit is prepared. Drag or use arrow keys to turn the view." tabindex="0"></canvas>
  ${line(tag('The qubit'),'<span class="small">Top means 0. Bottom means 1.</span>')}${line('<span class="small">Drag to turn the view</span>',button('Reset view',()=>{yaw=-.65;tilt=.33;draw()}))}`,'dark orbit')}
  ${box(`${line(tag('Prepare'),'<span class="small">Pick how far along to stop</span>')}<div class="gates">${stages.map(([s],i)=>button(`${i+1}<small>${s}</small>`,()=>{q.stage=i;last=null;render()},i===q.stage?'on':'')).join('')}</div>
  <div><label class="line" for="phase"><strong>Turn angle</strong><span class="num" id="angle">${q.phase}°</span></label><input type="range" min="0" max="360" step="1" id="phase" value="${q.phase}">${line('<small>0°</small>','<small>360°</small>')}</div>
