@@ -2,7 +2,7 @@
 
 A free course on AI agents, data and quantum computing, written for people who run things and are not engineers.
 
-42 lessons, about eight hours. A five-qubit quantum computer simulator is built in. No account, and no code unless you want it.
+55 lessons, about twelve hours. A five-qubit quantum computer simulator is built in. No account, and no code unless you want it.
 
 **Open it:** https://renaobrien.github.io/moth-lab/
 
@@ -10,7 +10,7 @@ A free course on AI agents, data and quantum computing, written for people who r
 
 ## Who it is for
 
-Operators, founders, chiefs of staff, consultants and anyone who has to make calls about AI without building it.
+Operators, founders, consultants and anyone who has to make calls about AI without building it.
 
 ## Each lesson
 
@@ -28,9 +28,11 @@ Progress and notes are saved in your own browser. Nothing is sent anywhere.
 
 | Module | Lessons |
 | --- | --- |
-| **How agents are built** | What an agent is · One loop first · Skills · Tools and MCP · Pick the model per step · The harness · Brain and hands · Approval gates |
+| **How agents are built** | One loop first · Skills · Tools and MCP · Pick the model per step · The harness · Brain and hands · Approval gates |
 | **Executive agents and decisions** | Always-on assistants · Decision models · Evals · Is this job agent-shaped? · Open models and where they run |
 | **Advanced agents** | From prompts to setup · Agents that run for hours · Testing a new model · Grade the outcome · Agents calling agents · When several agents help · Context engineering · Agent memory · GraphRAG · Where agents run |
+| **Inside the models** | What a transformer computes · Training, fine-tuning, LoRA and distillation · Reasoning models and effort settings · Sampling, structured output and constrained decoding · Interpretability · Quantization · Benchmarks, contamination and reading a launch claim |
+| **Running AI in production** | Inference cost · Retrieval internals · Prompt injection and agent security · Evals with statistics · Traces · Confidential computing and attested inference · Safety evaluations and release policies |
 | **Systems and data** | Who can see which row · Search by meaning · From RAG to agentic retrieval |
 | **Run a quantum computer** | Read a qubit · Interference · Entanglement · Two bits through one qubit · Teleportation · A first algorithm · Search · Why Shor matters · Noise and error correction · The machines · Run it on a real machine |
 | **Quantum for the room** | What a qubit buys a business · What breaks · The new standards and the dates · Reading a quantum headline · A first exposure inventory |

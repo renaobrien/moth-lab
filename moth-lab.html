@@ -311,6 +311,30 @@ const PRESETS={
 const CHECKED='2026-12-18'
 
 const SRC={
+ attn:{label:'Attention Is All You Need',org:'Vaswani et al., arXiv',date:'2017-06-12',url:'https://arxiv.org/abs/1706.03762',note:'The paper that introduced the transformer, so the age is expected.'},
+ ftune:{label:'Fine-Tuning Large Language Models, Part 2',org:'Wei-Meng Lee, CODE Magazine',date:'2026-11-05',url:'https://www.codemag.com/Article/2612041/Fine-Tuning-Large-Language-Models-Part-2',note:'November/December 2026 issue. Date is the page\'s "Updated" line.'},
+ effort:{label:'Controlling Reasoning Effort in LLMs',org:'Sebastian Raschka',date:'2026-07-18',url:'https://magazine.sebastianraschka.com/p/controlling-reasoning-effort-in-llms'},
+ jsb:{label:'JSONSchemaBench: A Rigorous Benchmark of Structured Outputs for Language Models',org:'Geng et al., arXiv',date:'2025-01-18',url:'https://arxiv.org/abs/2501.10868'},
+ cdgap:{label:'Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap',org:'Chavan, arXiv',date:'2026-09-20',url:'https://arxiv.org/abs/2609.23742'},
+ interp:{label:'Interpretability team priorities update',org:'Anthropic, Transformer Circuits Thread',date:'2026-12-03',url:'https://transformer-circuits.pub/2026/priorities-update/index.html'},
+ circuits:{label:'Circuits Updates, December 2026',org:'Anthropic, Transformer Circuits Thread',date:'',url:'https://transformer-circuits.pub/2026/december-update/index.html',note:'Dated December 2026 with no day given. The authors call the results preliminary.'},
+ quant:{label:'Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct',org:'Kurt, arXiv',date:'2026-01-11',url:'https://arxiv.org/abs/2601.14277'},
+ earshot:{label:'Earshot: speech to text that stays on your device',org:'Simon Willison',date:'2026-12-08',url:'https://simonwillison.net/2026/Dec/8/earshot/'},
+ softc:{label:'Soft Contamination Means Benchmarks Test Shallow Generalization',org:'Spiesberger et al., arXiv',date:'2026-02-16',url:'https://arxiv.org/abs/2602.12413',note:'Revised Nov 10, 2026.'},
+ astrasw:{label:'GPT-6.3 Astra',org:'Simon Willison',date:'2026-12-11',url:'https://simonwillison.net/2026/Dec/11/gpt-63-astra/'},
+ errbars:{label:'A statistical approach to model evaluations',org:'Anthropic',date:'2024-11-19',url:'https://www.anthropic.com/research/statistical-approach-to-model-evals',note:'The standard reference on error bars for evals. The statistics have not changed.'},
+ infer:{label:'Chip Huyen explains how to cut inference costs without new hardware',org:'The New Stack',date:'2026-09-13',url:'https://thenewstack.io/pg-99-conf-2026-inference-costs/',note:'Sponsored article reporting a conference talk.'},
+ rerank:{label:'Top reranking models to boost RAG accuracy in 2026',org:'Redis',date:'2026-07-26',url:'https://redis.io/blog/top-reranking-models-rag-accuracy/',note:'Vendor blog. Its product figures are vendor claims.'},
+ trifecta:{label:'The lethal trifecta for AI agents: private data, untrusted content, and external communication',org:'Simon Willison',date:'2025-06-16',url:'https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/',note:'The post that named the pattern.'},
+ owasp:{label:'OWASP 2026 LLM Top 10: "The model will be fooled"',org:'Help Net Security',date:'2026-08-06',url:'https://www.helpnetsecurity.com/2026/08/06/owasp-2026-llm-top-10-released/',note:'News report on the OWASP list published Aug 4, 2026.'},
+ fmf:{label:'Emerging Security Practices for AI Agents',org:'Frontier Model Forum',date:'2026-06-03',url:'https://www.frontiermodelforum.org/?p=6694'},
+ otel:{label:'OpenTelemetry GenAI Semantic Conventions Explained',org:'Dash0',date:'2026-09-14',url:'https://www.dash0.com/knowledge/opentelemetry-genai-semantic-conventions-explained',note:'Updated Sep 15, 2026.'},
+ otelrepo:{label:'OpenTelemetry GenAI Semantic Conventions (repository)',org:'OpenTelemetry',date:'',url:'https://github.com/open-telemetry/semantic-conventions-genai'},
+ nvcc:{label:'Hardware-Rooted AI Security That Won\'t Slow You Down',org:'NVIDIA',date:'2026-07-02',url:'https://developer.nvidia.com/blog/hardware-rooted-ai-security-that-wont-slow-you-down/',note:'Updated Oct 26, 2026. The benchmark is vendor-run.'},
+ rhcc:{label:'Protect data offloaded to GPU-accelerated environments with OpenShift sandboxed containers',org:'Red Hat Developer',date:'2026-05-22',url:'https://developers.redhat.com/articles/2026/05/22/protect-data-offloaded-gpu-accelerated-environments-openshift-sandboxed'},
+ align:{label:'How we measure alignment',org:'OpenAI',date:'2026-12-03',url:'https://openai.com/index/how-we-measure-alignment'},
+ rsp:{label:'Responsible Scaling Policy',org:'Anthropic',date:'',url:'https://www.anthropic.com/responsible-scaling-policy',note:'Version 3.4, effective July 8, 2026. Page updated Dec 10, 2026.'},
+ metr:{label:'Common Elements of Frontier AI Safety Policies',org:'METR',date:'2025-12-16',url:'https://metr.org/common-elements'},
  fold:{label:'When to fold subagents into your main agent loop',org:'Anthropic',date:'2026-10-22',url:'https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop'},
  managed:{label:'Scaling Managed Agents: Decoupling the brain from the hands',org:'Anthropic',date:'2026-04-08',url:'https://www.anthropic.com/research/managed-agents'},
  gpt6:{label:'A model guide for the GPT-6 family',org:'OpenAI',date:'2026-10-02',url:'https://openai.com/index/practical-guide-building-gpt-6/'},
@@ -355,6 +379,31 @@ const SRC={
 }
 
 const GLOSSARY={
+ 'Attention':'The step inside a transformer where each token pulls in information from the other tokens in the window, weighted by how relevant each one is.',
+ 'Logit':'The raw score a model gives each possible next token before the scores are turned into probabilities.',
+ 'Temperature':'A setting that sharpens or flattens the next-token probabilities. Low values make output more repeatable, high values more varied.',
+ 'Pretraining':'The first and largest stage of training, where a model learns to predict the next token across a very large body of text.',
+ 'Fine-tuning':'Further training of an existing model on a smaller set of examples so it does one job better.',
+ 'LoRA':'Low-rank adaptation. A fine-tuning method that freezes the model and trains small added matrices, usually under 1% of the parameters.',
+ 'Distillation':'Training a small model on the outputs of a large one so the small one copies its behavior on a task.',
+ 'Constrained decoding':'Blocking, at each step, every next token that would break a required format such as a JSON schema.',
+ 'Activation':'The numbers inside a model partway through its computation. They hold whatever the model is representing at that point.',
+ 'Interpretability':'Research that works out what a model is doing internally by studying its activations and components.',
+ 'Quantization':'Storing a model\'s weights at lower numeric precision, for example 4 bits each, so it uses less memory.',
+ 'Benchmark contamination':'Test questions, or close rewordings of them, appearing in a model\'s training data, which inflates its score.',
+ 'Standard error':'How far a measured score is likely to sit from the true one because of the limited number of questions.',
+ 'Time to first token':'The delay between sending a request and the first piece of the answer arriving.',
+ 'Prefill and decode':'The two phases of answering. Prefill reads the whole prompt once. Decode writes the answer one token at a time.',
+ 'Batching':'Running several requests through the hardware together to use it more fully.',
+ 'Hybrid search':'Running keyword search and vector search together and merging the results.',
+ 'Reranker':'A slower, more accurate model that reorders a shortlist of search results before they reach the main model.',
+ 'Lethal trifecta':'An agent that has private data, reads untrusted content and can send data out. With all three, hidden instructions can steal the data.',
+ 'Span':'One timed step in a trace, such as a model call or a tool call. Spans nest to show what happened inside what.',
+ 'Trusted execution environment':'A hardware-isolated area where data stays encrypted to everything outside it, including the machine\'s operator.',
+ 'Attestation':'Signed evidence from hardware stating exactly what environment is running, checked before any secret is released to it.',
+ 'Eval awareness':'A model recognizing that it is being tested, which can change how it behaves in the test.',
+ 'Capability threshold':'A defined level of model ability that, once reached, requires stronger safeguards under a developer\'s safety policy.',
+ 'System card':'The document a developer publishes with a model release describing its capabilities and safety test results.',
  'Agent':'A model that works in a loop: it picks an action, sees the result, and picks the next one, until the job is done or a limit stops it.',
  'Model':'The trained AI system that reads text and produces text. Claude, GPT and Gemini are model families.',
  'Tool':'An action a model can ask for, such as search the inbox or create an invoice. The software around the model carries it out.',
@@ -408,6 +457,8 @@ const MODULES=[
  {id:'exec',title:'Executive agents and decisions',blurb:'Always-on assistants, the small models that make yes or no calls, how to test any of it, and how to tell whether a job suits an agent.',
   deeper:['Neo4j and Generative AI certification (free): https://graphacademy.neo4j.com/certifications/']},
  {id:'adv',title:'Advanced agents',blurb:'Setup over prompts, agents that run for a day, testing new models, grading outcomes, agents calling agents, teams of agents, context, memory, GraphRAG, and where agents run.'},
+ {id:'models',title:'Inside the models',blurb:'What a transformer computes, how models are trained and adapted, reasoning effort, sampling and structured output, interpretability, quantization, and how to read a benchmark.'},
+ {id:'prod',title:'Running AI in production',blurb:'Inference cost, retrieval internals, prompt injection, evals with statistics, traces, confidential computing, and safety evaluations.'},
  {id:'data',title:'Systems and data',blurb:'The data layer every agent depends on: who can see which row, search by meaning, and how retrieval changed.',
   deeper:['Kleppmann and Riccomini, Designing Data-Intensive Applications, 2nd edition (book): https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/']},
  {id:'qc',title:'Run a quantum computer',blurb:'Hands-on. Eleven lessons, each with a circuit to run on the built-in quantum computer: interference, entanglement, teleportation, two algorithms, error correction, and real hardware.',
@@ -418,24 +469,6 @@ const MODULES=[
 
 const LESSONS=[
 // ───────────────────────── Module 1
-{id:'what-an-agent-is',module:'agents',minutes:8,
- title:'What an agent is',
- idea:'An agent is a model working in a loop: it chooses an action, sees what happened, and chooses the next one until the job is done.',
- why:'Every agent conversation with a client starts here.',
- sections:[
-  {h:'Chat versus agent',html:`<p>A chat answers once. You ask, it replies, and you decide what to do next.</p><p>An <b>agent</b> keeps going. It reads the request, decides on a step, takes it, looks at the result, and decides again. That repeat is called the <b>loop</b>.</p>`},
-  {h:'The four parts',html:`<ul><li><b>Model.</b> The AI system doing the thinking.</li><li><b>Tools.</b> The actions it can ask for: search the inbox, read a file, create an invoice.</li><li><b>Context window.</b> Everything the model can see right now. It has a size limit, and answers get worse as it fills with clutter.</li><li><b>Harness.</b> The software around the model. It runs the loop, carries out each tool call, and enforces limits such as a maximum number of steps, a spending cap, or an approval before anything is written.</li></ul><p>Anthropic's current guide describes the default design as one model and one context window running an open-ended tool loop, with the limits set in the harness.</p>`},
-  {h:'One job, traced',html:`<p>Request: "Find the unpaid invoices over 60 days and draft a reminder for each."</p><ol><li>The model asks for the tool <i>list invoices</i>. The harness runs it and returns 14 rows.</li><li>The model filters them, then asks for <i>get customer contact</i> three times.</li><li>The model writes three drafts and asks for <i>save draft</i>.</li><li>The harness stops at <i>send</i>, because sending needs a person's approval.</li></ol><p>The model planned and revised as results came in. Nobody scripted the steps in advance.</p>`}
- ],
- limits:'An agent is only as good as what it can see and do. A strong model with the wrong tools, or with a context window full of junk, performs badly. When an agent fails, check the tools and the context before blaming the model.',
- line:'An agent is a model in a loop with tools. Tell me what it can see, what it can do, and what stops it.',
- quiz:[
-  {q:'What makes something an agent and more than a chat?',options:['It uses the largest model','It repeats: act, see the result, decide again','It has a friendly name'],right:1,why:'The loop is the difference. A chat answers once. An agent keeps choosing steps until the job is done or a limit stops it.'},
-  {q:'Where do limits such as a spending cap or an approval step live?',options:['In the harness','In the model\'s training','In the user\'s browser'],right:0,why:'The harness is the software around the model. It runs the loop and enforces the limits.'},
-  {q:'An agent gives poor answers late in a long job. What do you check first?',options:['Whether the vendor changed its logo','Whether the context window has filled with clutter','Whether the job started on a Monday'],right:1,why:'The context window has a size limit and quality drops as it fills. Check what the agent can see before blaming the model.'}
- ],
- sources:['fold','managed'],terms:['Agent','Model','Tool','Tool call','Context window','Harness']},
-
 {id:'one-loop-first',module:'agents',minutes:10,
  title:'One loop first',
  idea:'Start with a single agent that loads instructions when it needs them, and add a second agent only when a test shows the single one falling short.',
@@ -1257,7 +1290,308 @@ const LESSONS=[
   {q:'What does zero data retention mean in Anthropic\'s December 2026 offer?',options:['Data is deleted after a year','Neither Anthropic nor the cloud provider keeps a copy of inputs and outputs','The model forgets how to work'],right:1,why:'The data sits in storage the customer or the offering company controls.'},
   {q:'Which is a reason to run agents in your own cloud?',options:['You need to reach systems not accessible from outside your network','You want less work','You dislike sandboxes'],right:0,why:'Private network access and data control are the usual reasons. The trade is more operational work.'}
  ],
- sources:['managed','ccbest','zdr','mistral'],terms:['Harness','Sandbox','Session','Zero data retention']}
+ sources:['managed','ccbest','zdr','mistral'],terms:['Harness','Sandbox','Session','Zero data retention']},
+
+{id:'in-transformer',module:'models',minutes:18,
+ title:`What a transformer computes`,
+ idea:`A language model turns text into tokens, tokens into vectors, mixes those vectors through a stack of attention layers, and ends with a probability for every possible next token.`,
+ why:`Context limits, cost per token, caching, sampling settings and interpretability all follow from this one pipeline. Knowing it lets you predict how a model will behave before you test it.`,
+ sections:[
+  {h:`Text becomes tokens, tokens become vectors`,html:`<p>A model never sees letters. A <b>tokenizer</b> cuts the text into tokens, pieces that are often a word or part of a word, and replaces each with an ID number from a fixed vocabulary.</p><p>Each ID is then looked up in a table that gives it a long list of numbers, a <b>vector</b>. Tokens with related meanings get vectors that sit near each other. Position information is added so the model knows the order. From here on the model works only on these vectors.</p>`},
+  {h:`Attention: every token reads the others`,html:`<p><b>Attention</b> is the step that lets a token use its context. For each token, the layer scores every other token in the window for relevance, then blends their information in according to those scores. "Bank" next to "river" ends up with a different vector than "bank" next to "loan".</p><p>A layer runs many of these in parallel, called attention heads, each able to track a different kind of relationship. A second sub-step, a small feed-forward network, then transforms each token's vector on its own.</p>`},
+  {h:`Layers stack, and each one adds`,html:`<p>A model repeats that pair of sub-steps dozens of times. Each layer adds its result to a running vector for every token instead of replacing it, so information from early layers stays available to later ones.</p><p>The numbers held in those running vectors partway through are called <b>activations</b>. They are what interpretability research reads. Early layers tend to settle wording and grammar. Later layers carry more of the meaning and the plan for what to say.</p>`},
+  {h:`The output is a list of probabilities`,html:`<p>At the top of the stack, the final vector for the last token is turned into one score per vocabulary entry, called <b>logits</b>, and then into probabilities. The model has now said how likely each possible next token is. It has not yet chosen one.</p><p>A sampling step picks a token, the token is appended to the input, and the whole computation runs again for the next one. An answer of 500 tokens is 500 passes. This is why output is slower and priced higher than input, and why a model cannot go back and revise a token it has already produced.</p>`},
+  {h:`What the 2017 paper changed`,html:`<p>Earlier language models read text one word at a time in order, which made training slow. The transformer paper dropped that design and used attention alone, so every position in a sequence could be trained in parallel.</p><p>The eight authors reported a single model reaching 41.8 BLEU on English-to-French translation after 3.5 days of training on eight GPUs, a small fraction of the cost of the best earlier systems. Parallel training is what made it practical to scale these models to today's sizes.</p>`}
+ ],
+ example:`A 20-page contract is pasted into a prompt with one question at the end. The whole contract is tokenized and passed through every layer once. That single read is the bulk of the input cost. Each token of the answer then needs another pass, which is why a long answer takes longer than a long prompt.`,
+ limits:`This is the architecture, which is public. It says nothing about what a particular trained model has learned. Vendors do not publish the layer counts, sizes or exact variations of their closed models.`,
+ line:`A model reads the whole prompt once and writes the answer one token at a time. Ask which of those two a cost or speed problem sits in.`,
+ quiz:[
+  {q:`What does an attention layer do for a token?`,options:[`Deletes it if it is rare`,`Blends in information from other tokens according to relevance`,`Translates it to English`],right:1,why:`Attention scores the other tokens in the window and mixes their information in.`},
+  {q:`What does the model produce at the end of one pass?`,options:[`A probability for each possible next token`,`A finished paragraph`,`A list of sources`],right:0,why:`One pass yields a probability distribution. A separate sampling step picks the token.`},
+  {q:`Why is a long answer slower than a long prompt?`,options:[`Prompts are compressed`,`Answers are checked by a person`,`The prompt is read in one pass and each output token needs its own pass`],right:2,why:`Reading is parallel. Writing is one token at a time.`}
+ ],
+ sources:['attn'],terms:['Token','Embedding','Attention','Activation','Logit','Context window']},
+
+{id:'in-training',module:'models',minutes:18,
+ title:`Training, fine-tuning, LoRA and distillation`,
+ idea:`A model gets its abilities in stages: pretraining on a huge body of text, post-training by its maker, and optional fine-tuning by you, which today usually means training a small add-on instead of the model itself.`,
+ why:`"Should we fine-tune?" comes up in every serious AI project. The answer depends on which method, what it costs, and how you will prove it helped.`,
+ sections:[
+  {h:`The stages`,html:`<p><b>Pretraining</b> teaches a model to predict the next token across a very large body of text. This is where its general knowledge and language ability come from, and it is the expensive part.</p><p><b>Post-training</b> is what the maker does next: supervised fine-tuning on example conversations and reinforcement learning against rewards, to make the model follow instructions, use tools and reason before answering. <b>Fine-tuning</b> in the everyday sense is a third stage that you run on an open-weight model with your own examples.</p>`},
+  {h:`LoRA: train a small add-on`,html:`<p>Full fine-tuning updates every weight in the model. <b>LoRA</b> freezes the model and trains small added matrices attached to its attention layers. The trainable part is typically under 1% of the parameters, so it needs far less memory and produces a small file you can swap in and out.</p><p>A common starting setup is rank 16 with a learning rate between 1e-4 and 3e-4. Rank sets how much the add-on can express. Higher rank learns more and costs more.</p>`},
+  {h:`QLoRA and prompt tuning`,html:`<p><b>QLoRA</b> loads the frozen model at 4-bit precision and keeps the LoRA matrices at full precision. Because the base weights are not being trained, the rougher storage does little harm, and a 7-billion-parameter model fits on a single consumer GPU.</p><p><b>Prompt tuning</b> goes further. It freezes the entire model and learns only a short run of virtual tokens placed in front of the input, 20 in one worked example, which comes to tens of thousands of parameters. It is the cheapest method and has the lowest ceiling on task quality.</p>`},
+  {h:`Distillation`,html:`<p><b>Distillation</b> uses a large model to generate training data for a small one. The small model learns to copy the large one's behavior on your task and then serves that task at a fraction of the cost.</p><p>Check the license first. Some providers forbid using their model's outputs to train a competing model.</p>`},
+  {h:`Proving it worked`,html:`<p>Always run the untouched base model on the same test set. In one worked example on 200 reviews, a fine-tuned classifier scored 0.615 against 0.235 for the base. The author notes the base model's output layer was randomly initialized, so its score was near chance and the gap overstates what fine-tuning added.</p><p>Then check for <b>catastrophic forgetting</b>: run a fixed set of general prompts before and after, and compare. For open-ended output, a model acting as judge gives a direction, and judges can favor longer answers, so pair it with human review when the stakes justify it.</p>`}
+ ],
+ numbers:{head:['Method','What gets trained','Size of the trained part'],rows:[['Full fine-tuning','Every weight','The whole model'],['LoRA','Small matrices on the attention layers','Typically under 1% of parameters'],['QLoRA','The same matrices, on a 4-bit base','Same add-on, base uses about a quarter of the memory'],['Prompt tuning','A short run of virtual tokens','Tens of thousands of parameters']],note:'From a November 2026 tutorial using open models. Figures are typical values from its examples.',src:'ftune'},
+ example:`A support team wants replies in a strict house format. They collect 2,000 approved replies, train a LoRA add-on on an open 7B model, and test it against the base model on 200 held-out tickets. They also rerun 50 general prompts to confirm it can still do ordinary tasks.`,
+ limits:`Fine-tuning changes behavior and style more reliably than it adds facts. For knowledge that changes, retrieval is the usual tool. The numbers here come from one tutorial's examples on small open models and will differ on other models and tasks.`,
+ line:`Before fine-tuning, name the test set and the base-model score you have to beat.`,
+ quiz:[
+  {q:`What does LoRA train?`,options:[`Every weight in the model`,`Small added matrices while the model stays frozen`,`Only the tokenizer`],right:1,why:`The base model is frozen. The add-on is typically under 1% of the parameters.`},
+  {q:`Why does a 4-bit base model work for QLoRA?`,options:[`The base weights are frozen, so rough storage does little harm`,`4-bit models are more accurate`,`It removes the need for data`],right:0,why:`Only the full-precision add-on is trained.`},
+  {q:`What is the first comparison to run after fine-tuning?`,options:[`Against a larger closed model`,`Against last year's score`,`Against the untouched base model on the same test set`],right:2,why:`Without the base score you cannot say what the fine-tuning added.`}
+ ],
+ sources:['ftune','infer'],terms:['Pretraining','Fine-tuning','LoRA','Distillation','Quantization','Open-weight model']},
+
+{id:'in-reasoning',module:'models',minutes:16,
+ title:`Reasoning models and effort settings`,
+ idea:`A reasoning model writes working tokens before its answer, and the effort setting controls how many. More effort costs more and helps up to a point that depends on the task.`,
+ why:`Effort is now a dial on nearly every model release. Setting it by habit wastes money on easy tasks and under-serves hard ones.`,
+ sections:[
+  {h:`What reasoning is, mechanically`,html:`<p>A reasoning model generates a stretch of working text before it starts the answer you see. Those are ordinary output tokens produced by the same one-at-a-time process, so they take time and cost money like any others.</p><p>The <b>effort</b> setting tells the model how long that stretch may run. One July 2026 review of public model documentation found that effort appears to track token use, and token use appears to track accuracy.</p>`},
+  {h:`How effort levels are made`,html:`<p>Makers build the dial in during post-training, and the methods differ. OpenAI's open model gpt-oss takes a line in the system prompt reading "Reasoning effort: low", "medium" or "high". DeepSeek V4 ships three modes, each with its own length penalty. One model, Inkling, accepts a continuous value from 0.0 to 1.0. Kimi K3 was trained as nine specialists, one per domain and effort level, then distilled into a single model.</p><p>For closed models the method is usually undisclosed. The practical point is that effort is a learned behavior, so the same label means different things on different models.</p>`},
+  {h:`Where more effort stops paying`,html:`<p>Returns shrink at the top. The same review reports diminishing or uneven gains at the highest settings and notes that large budgets can become uneconomical. It also found that a smaller model at high effort can match a larger model at lower effort.</p><p>A December 2026 hands-on test of GPT-6.3 Astra ran one drawing task at every level. The second-highest setting gave a good result and the maximum gave a slightly worse one, with a layering mistake. Maximum effort is a setting to test, never a default.</p>`},
+  {h:`Longer horizons`,html:`<p>Reasoning is also stretching across time. The GPT-6.3 Astra API accepts a deadline of up to 24 hours, letting the model keep working across many tool calls before it answers.</p>`},
+  {h:`Reasoning you can read, and reasoning you cannot`,html:`<p>Visible reasoning has been a main way to check what a model is doing. Anthropic's interpretability team wrote in December 2026 that this is weakening: Claude Mythos 5.2 solves problems with less written-out reasoning than earlier Claude models, and OpenAI reported that GPT-6 Astra's reasoning is less monitorable than its predecessor's.</p><p>When more of the work happens inside the model without being written down, reading the reasoning catches less.</p>`}
+ ],
+ example:`A team runs invoice extraction at high effort because it is the default. They test 300 invoices at low, medium and high. Accuracy is the same at medium and high, and medium uses about half the output tokens. They move to medium and keep high for the contracts queue, where it does score better.`,
+ limits:`Vendors publish little about how effort is trained, and the review cited here infers some of it. Its per-level figures are in charts, so treat the direction as established and get the numbers from your own tests.`,
+ line:`Effort is a cost dial. Pick the level per task from a test, and expect the top setting to be the worst value.`,
+ quiz:[
+  {q:`What are reasoning tokens?`,options:[`Free tokens that do not count`,`Ordinary output tokens written before the visible answer`,`Tokens stored on your device`],right:1,why:`They are generated the same way as the answer and take time and money.`},
+  {q:`What did the December 2026 test of the maximum setting find?`,options:[`It was slightly worse than the level below on that task`,`It was always best`,`It was free`],right:0,why:`The top level produced a small regression, which is why it needs testing.`},
+  {q:`Why is visible reasoning becoming a weaker check?`,options:[`Models refuse to answer`,`Reasoning is now encrypted by law`,`More of the work happens internally without being written out`],right:2,why:`Both Anthropic and OpenAI reported newer models verbalizing less of their reasoning.`}
+ ],
+ sources:['effort','astrasw','interp'],terms:['Reasoning effort','Token','Distillation']},
+
+{id:'in-sampling',module:'models',minutes:16,
+ title:`Sampling, structured output and constrained decoding`,
+ idea:`A model outputs probabilities and a separate step picks the token. Constrained decoding edits those probabilities so the output is guaranteed to fit a format, which fixes the shape of an answer and leaves its meaning untested.`,
+ why:`Every agent tool call depends on the model emitting valid structured output. Knowing what the guarantee covers tells you which checks you still have to write.`,
+ sections:[
+  {h:`From probabilities to one token`,html:`<p>Each pass ends with a probability for every token in the vocabulary. <b>Sampling</b> picks one. <b>Temperature</b> reshapes the probabilities first: a low value concentrates them on the top choices and makes output repeatable, a high value spreads them out and makes output varied.</p><p>A second common control, top-p, discards the unlikely tail and samples only from the smallest set of tokens that together hold a chosen share of the probability. Because a random draw is involved, the same prompt can give different answers on different runs.</p>`},
+  {h:`Asking for a format versus enforcing one`,html:`<p>You can ask a model for JSON in the prompt. Most of the time it complies, and sometimes it adds a stray comma or an extra sentence. For software that parses the output, "most of the time" means failures in production.</p><p><b>Constrained decoding</b> enforces the format. At every step a grammar engine works out which tokens are still legal given the schema and what has been written so far, and the probability of every other token is forced to zero before sampling. The output cannot break the format.</p>`},
+  {h:`JSON Schema became the standard`,html:`<p>A 2025 benchmark of the field, JSONSchemaBench, tested six engines on 10,000 real-world schemas: the open-source Guidance, Outlines, llama.cpp and XGrammar, plus the built-in structured output of OpenAI and Gemini. It found the industry had standardized on JSON Schema as the way to describe the required shape.</p><p>Engines differ in speed, in which schema features they support, and in output quality, so "supports structured output" is worth testing against your actual schemas.</p>`},
+  {h:`What the guarantee covers`,html:`<p>A September 2026 study ran five small models, from 0.6 to 4 billion parameters, on 14 structured tasks. Without constraints, 78.6% to 92.9% of outputs were valid against the schema. With constrained decoding, 100% were.</p><p>The same study found a gap that constraints could not close. Type errors were fully fixed. Errors of meaning were not: in multi-step function calling, a model could produce a perfectly formed call to the wrong function or with the wrong value. Valid shape is necessary and does not make the content right.</p>`}
+ ],
+ numbers:{head:['Measure','Result'],rows:[['Outputs valid against the schema, no constraints','78.6% to 92.9%'],['Outputs valid with constrained decoding','100%'],['Type errors fixed by constraints','All'],['Wrong-function and wrong-value errors fixed','No']],note:'Five small open models (0.6B to 4B parameters), 14 tasks. Larger models start from a higher baseline.',src:'cdgap'},
+ example:`An agent books meeting rooms through a tool that takes a room ID, a date and a duration. With constrained decoding, every call parses. In testing it still books room 4 when the user asked for room 14. The team adds a check that the room ID appears in the user's request before the call runs.`,
+ limits:`Engines vary in speed and in which schema features they support. The validity figures come from small models. The benchmark of engines is from January 2025, which is over a year old, and the engines have moved since.`,
+ line:`Constrained decoding guarantees the shape. You still have to check the values.`,
+ quiz:[
+  {q:`What does lowering temperature do?`,options:[`Makes output more repeatable`,`Makes the model faster`,`Shortens the context window`],right:0,why:`It concentrates probability on the top choices.`},
+  {q:`How does constrained decoding enforce a format?`,options:[`It asks the model politely`,`It blocks every token that would break the schema at each step`,`It fixes the JSON afterward by hand`],right:1,why:`Illegal tokens get zero probability before sampling.`},
+  {q:`After adding constrained decoding, which error can still happen?`,options:[`A missing bracket`,`A number where text was required`,`A well-formed call with the wrong value`],right:2,why:`Shape is guaranteed. Meaning is not.`}
+ ],
+ sources:['jsb','cdgap'],terms:['Logit','Temperature','Constrained decoding','Tool call']},
+
+{id:'in-interpretability',module:'models',minutes:18,
+ title:`Interpretability: reading the inside of a model`,
+ idea:`Interpretability studies a model's internal numbers to work out what it is computing. In December 2026 its main practical use is catching problems that the model's written output does not show.`,
+ why:`As models write out less of their reasoning, checking outputs catches less. Internal inspection is the other route, and it helps to know how far along it is before trusting a claim built on it.`,
+ sections:[
+  {h:`What there is to read`,html:`<p>Between input and output a model holds long lists of numbers for every token at every layer, its <b>activations</b>. Whatever the model is representing at that moment, a fact, a plan, a guess about who it is talking to, is encoded there.</p><p>The difficulty is that the encoding is not labeled. A single concept is spread across many numbers, and a single number takes part in many concepts.</p>`},
+  {h:`The tools`,html:`<p>Researchers study the model's own parts directly: individual neurons and attention heads. They also train helper models. <b>Sparse autoencoders</b> and transcoders, used in earlier work, break activations into more readable pieces.</p><p><b>Natural language autoencoders</b>, introduced by Anthropic in 2026, generate a plain-language explanation of an activation. The team also lists several "lens" methods that decode what an activation would lead the model to say.</p>`},
+  {h:`Why the goals changed`,html:`<p>Anthropic's interpretability team published a priorities update on December 3, 2026. Its earlier aim was a complete breakdown of how a network works. It now favors work likely to affect safety within 6 to 18 months.</p><p>It gives four reasons: the need to understand cases of misaligned behavior, concern that monitoring from the outside is weakening, the need to find root causes after incidents, and evidence that alignment training often changes behavior only in narrow settings.</p>`},
+  {h:`White-box monitoring`,html:`<p><b>White-box monitoring</b> means watching a model's activations to detect reasoning it does not write down. Anthropic says it runs these methods during production training and on internal deployments.</p><p>To test them, the team trains "model organisms", models deliberately made to misbehave covertly, and checks whether the monitors catch them.</p>`},
+  {h:`How far to trust it`,html:`<p>The same update is direct about limits. White-box methods are not yet reliable enough to be a primary line of defense. A full mechanistic account of a model has proven hard, partly because one behavior can have several mechanisms.</p><p>The December 2026 research note shows the state of the craft. An improved natural language autoencoder that reads many layers at once reduced made-up explanations and beat the original on most tests, run on the open model Qwen3-8B. The authors add that measuring improvement was the hardest part and describe the results as preliminary.</p>`}
+ ],
+ example:`A vendor's release notes say internal monitors found no sign of hidden goals. Useful follow-ups: which method, was it tested on models built to misbehave, what share of those did it catch, and is it one line of evidence among several.`,
+ limits:`Both sources are from one lab describing its own research, and the December note is explicitly early-stage. An explanation generated from an activation can itself be wrong. No current method certifies that a model is safe.`,
+ line:`Interpretability is evidence, and its own authors say it is not yet a primary defense. Ask how the method was validated.`,
+ quiz:[
+  {q:`What are activations?`,options:[`The model's license terms`,`The numbers a model holds partway through its computation`,`User accounts that are switched on`],right:1,why:`They encode what the model is representing at that point.`},
+  {q:`What is white-box monitoring for?`,options:[`Detecting reasoning the model does not write down`,`Speeding up training`,`Reducing token prices`],right:0,why:`It inspects activations directly instead of reading output.`},
+  {q:`How does Anthropic's team rate these methods today?`,options:[`Proven and complete`,`Abandoned`,`Not yet reliable enough to be a primary line of defense`],right:2,why:`The December 2026 update says so directly.`}
+ ],
+ sources:['interp','circuits'],terms:['Activation','Interpretability','Attention','Eval awareness']},
+
+{id:'in-quantization',module:'models',minutes:15,
+ title:`Quantization: what a model loses when it shrinks`,
+ idea:`Quantization stores each of a model's weights with fewer bits. The model gets several times smaller and faster, and loses some accuracy that you have to measure on your own task.`,
+ why:`It is how large models run on laptops and phones, and it is one of the ways a hosting provider can cut its costs without telling you. Either way you need to know what was traded.`,
+ sections:[
+  {h:`Fewer bits per weight`,html:`<p>A model is billions of numbers. Stored at 32-bit precision, each takes 4 bytes. At 8 bits each takes 1 byte. Going from 16-bit to 4-bit makes a model roughly four times smaller in memory.</p><p>The values are rounded to fit, so the model is a slightly blurred copy of the original. Smaller memory also means faster responses, because moving weights through memory is a large part of the work.</p>`},
+  {h:`A current example`,html:`<p>In December 2026 a speech-to-text model, Cohere Transcribe 2 Nano, was quantized to 4 bits and shrank from about 933 MB to roughly 290 MB. At that size it loaded in a phone's web browser and transcribed speech live with no server.</p><p>The write-up reports that it ran. It gives no figure for accuracy after shrinking, which is the usual gap in quantization stories.</p>`},
+  {h:`Many schemes, different trade-offs`,html:`<p>"4-bit" names a family. A January 2026 study compared the schemes in llama.cpp, a widely used tool for running models locally, from 3-bit to 8-bit on one 8-billion-parameter model. It measured accuracy on reasoning, knowledge, instruction-following and truthfulness tests, along with speed and file size, and frames its results as a guide to choosing by use case.</p><p>The scheme matters as much as the bit count, and the right choice depends on what you need the model to keep.</p>`},
+  {h:`Quantization and fine-tuning`,html:`<p>Rough storage suits weights that are frozen better than weights being trained. That is why QLoRA works: the base model sits at 4 bits and only the small trained add-on stays at full precision.</p>`},
+  {h:`When someone else quantizes for you`,html:`<p>Hosting providers compete on price and speed, and quantization improves both. A September 2026 talk by Chip Huyen warned that many providers advertise only cost and latency while their optimizations change model behavior or lower quality.</p><p>The same open model served by two providers can give different results. Run your own quality test on each before choosing on price.</p>`}
+ ],
+ example:`A firm wants a 70-billion-parameter open model on its own hardware and can only fit a 4-bit version. Before committing, it runs its 200-case test set on the full-precision model through a hosted API and on the 4-bit model locally. The drop is two points on summaries and nine on table extraction, so table extraction stays on the hosted model.`,
+ limits:`The study cited covers one model, so its findings may not carry to others. Loss varies by task, and tasks needing exact output tend to suffer more. Public write-ups often report size and speed and leave out accuracy.`,
+ line:`Ask what precision the model is running at, and test quality on your task before trusting a size or price figure.`,
+ quiz:[
+  {q:`What does quantization change?`,options:[`The number of bits used to store each weight`,`The training data`,`The model's license`],right:0,why:`Weights are rounded to fit fewer bits.`},
+  {q:`What did the December 2026 speech model write-up leave out?`,options:[`The file size`,`Accuracy after quantization`,`The bit width`],right:1,why:`It reported that the model ran and gave no accuracy figure.`},
+  {q:`Why test the same open model at each provider?`,options:[`Providers use different logos`,`The weights are secret`,`Provider optimizations can change quality`],right:2,why:`Cost and speed are advertised. Quality changes often are not.`}
+ ],
+ sources:['quant','earshot','ftune','infer'],terms:['Quantization','LoRA','Open-weight model']},
+
+{id:'in-benchmarks',module:'models',minutes:16,
+ title:`Benchmarks, contamination and reading a launch claim`,
+ idea:`A benchmark score is a measurement with error, taken on questions the model may have partly seen, and usually reported by the company selling the model.`,
+ why:`Model choices get made on launch-day charts. Three checks separate a real difference from noise, leakage and marketing.`,
+ sections:[
+  {h:`A score is an estimate`,html:`<p>A benchmark is a sample of questions. A different sample of the same kind would give a slightly different score. The <b>standard error</b> says how much, and the usual 95% range is the score plus or minus 1.96 standard errors.</p><p>On 200 questions, a score of 80% carries a range of about plus or minus 5.5 points. Two models at 80% and 83% on that test have not been told apart. Launch charts rarely show error bars.</p>`},
+  {h:`Contamination, including the soft kind`,html:`<p>If test questions were in the training data, the score measures memory. Labs filter out exact copies. A 2026 paper shows that this is not enough. It looked for <b>semantic duplicates</b>, the same question in different words, in the post-training data of one open model and found them for 76% of one coding benchmark's test set and 100% of another's.</p><p>Training on such duplicates raised scores on the benchmark's unseen questions by up to 22 points in controlled runs, and by 10 to 11 points at realistic rates. The gains mostly did not carry over to related benchmarks. The model had learned the test, and the underlying skill had not moved as much.</p>`},
+  {h:`Who ran the test`,html:`<p>When GPT-6.3 Astra launched on December 11, 2026, OpenAI reported that it beat Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task. That result was self-reported. An independent tracker, Artificial Analysis, still placed Fable 5.2 at its top setting one point ahead.</p><p>Both can be true. They are different tests, settings and harnesses. A vendor chooses which benchmarks to show.</p>`},
+  {h:`Score per dollar`,html:`<p>The same independent data showed what that one point cost: Fable 5.2 used about 230,000 more output tokens per task than GPT-6.3 Astra. A lead of one point at several times the token bill is a different product decision than the ranking suggests.</p><p>A score without the effort setting and the tokens used is half a result.</p>`},
+  {h:`Five questions for any launch chart`,html:`<ul><li>How many questions, and where are the error bars?</li><li>Who ran it: the vendor or an independent party?</li><li>When was the benchmark published, relative to the model's training data?</li><li>At what effort setting, and at what token cost per task?</li><li>Does the gain show up on related benchmarks, or only on this one?</li></ul>`}
+ ],
+ numbers:{head:['Finding','Figure'],rows:[['Coding benchmark test items with a reworded duplicate in training data','76% and 100% (two benchmarks)'],['Score gain from training on duplicates, controlled','Up to 22 points'],['Score gain at realistic contamination rates','10 to 11 points'],['Carry-over to related benchmarks','Mostly none']],note:'One open model\'s post-training data. Closed models cannot be audited this way.',src:'softc'},
+ example:`A vendor deck shows its model three points ahead on a 150-question benchmark. The range on 150 questions is wider than three points, the benchmark has been public for two years, and the vendor ran it. The team treats the chart as a reason to run its own 300-case test and decides from that.`,
+ limits:`The contamination study examined one open model. The statistics reference is from November 2024, which is over a year old, and the math has not changed. Independent trackers also make choices about settings that affect rankings.`,
+ line:`Ask for the question count, who ran it, and the token cost. A gap smaller than the error bar is not a gap.`,
+ quiz:[
+  {q:`Two models score 80% and 83% on a 200-question test. What follows?`,options:[`The second is clearly better`,`The difference is inside the margin of error`,`The test is broken`],right:1,why:`The 95% range at that size is about plus or minus 5.5 points.`},
+  {q:`What is a semantic duplicate?`,options:[`The same question reworded, present in training data`,`Two models with the same name`,`A repeated token`],right:0,why:`Exact-copy filters miss rewordings, and they still inflate scores.`},
+  {q:`What did the independent data add to the GPT-6.3 Astra launch claim?`,options:[`It confirmed every vendor figure`,`It showed the model was withdrawn`,`It showed a rival one point ahead at far higher token use`],right:2,why:`Ranking and cost told different stories.`}
+ ],
+ sources:['softc','astrasw','astra63','errbars'],terms:['Benchmark contamination','Standard error','Eval','Reasoning effort']},
+
+{id:'prod-inference-cost',module:'prod',minutes:18,
+ title:`Inference cost: where the money and the milliseconds go`,
+ idea:`Serving a model has two phases with different bottlenecks, reading the prompt and writing the answer, and each cost lever works on one of them.`,
+ why:`Inference is the bill that grows with use. The levers are few and well understood, and some of them quietly change the quality of what you get.`,
+ sections:[
+  {h:`Two phases`,html:`<p><b>Prefill</b> reads the whole prompt in one pass. It is limited by raw compute, and it sets the <b>time to first token</b>. <b>Decode</b> writes the answer one token at a time. It is limited by memory speed, and it sets the time per output token.</p><p>Some services run the two phases on separate machines and shift capacity between them. More prefill machines make answers start sooner. More decode machines make them stream faster.</p>`},
+  {h:`Prompt caching`,html:`<p>If many requests begin with the same text, such as a long system prompt and tool list, the provider can process that shared start once and reuse the result. Cached input is billed at a discount and skips most of the prefill work.</p><p>Caching matches from the first token forward, so anything that varies must come after everything that does not. One talk cited cache hit rates of 90% to 97% in logs from a coding agent built this way. A timestamp at the top of the prompt would take that to zero.</p>`},
+  {h:`Batching`,html:`<p>Hardware is most efficient when it handles several requests together. <b>Static batching</b> waits for a full batch, which uses the hardware best and delays the first arrivals. <b>Dynamic batching</b> runs whatever has arrived on a short timer, for example every 15 milliseconds. <b>Continuous batching</b> returns each request the moment it finishes and gives its slot to a new one, so a short answer never waits for a long one.</p>`},
+  {h:`Changing the model itself`,html:`<p>Two levers alter the weights. <b>Quantization</b> stores them at lower precision. <b>Distillation</b> trains a smaller model on a larger one's outputs. Both cut cost substantially and both can lower quality.</p><p>The talk's closing warning was aimed at buyers: many providers advertise only price and speed, so measure quality on your own cases before comparing them.</p>`},
+  {h:`Goodput`,html:`<p>Throughput counts requests completed. <b>Goodput</b> counts requests completed within your targets. In the talk's example, a service handles 10 requests a minute against targets of 200 milliseconds to first token and 100 milliseconds per output token, and only 3 meet both. Its goodput is 3.</p><p>Over a model's life, the compute spent on serving it outweighs the compute spent training it by roughly 10 to 100 times, which is why this is where optimization effort goes.</p>`}
+ ],
+ numbers:{head:['Lever','Works on','Risk to quality'],rows:[['Prompt caching','Prefill cost and time to first token','None'],['Batching','Hardware use per request','None, may add wait'],['Splitting prefill and decode','Start time or streaming speed','None'],['Quantization','Memory and speed','Yes'],['Distillation','Model size','Yes'],['Lower reasoning effort','Output tokens','Yes, task-dependent']],note:'Summary of the techniques in a September 2026 talk by Chip Huyen, plus the effort setting covered earlier.',src:'infer'},
+ example:`An internal assistant sends a 6,000-token system prompt with every message, and the first line contains the current time. Nothing is ever cached. Moving the time to the end of the prompt lets the first 6,000 tokens match on every call, and the input bill drops by most of that share.`,
+ limits:`The main source is a sponsored article reporting a conference talk. Discounts, cache lifetimes and minimum sizes differ by provider and change often, so read the current pricing page before estimating savings.`,
+ line:`Put the stable part of the prompt first, measure goodput against your targets, and test quality before comparing providers on price.`,
+ quiz:[
+  {q:`Which phase sets the time to first token?`,options:[`Prefill`,`Decode`,`Billing`],right:0,why:`Prefill reads the whole prompt before any output begins.`},
+  {q:`What breaks prompt caching?`,options:[`A long system prompt`,`Text that changes placed before the stable part`,`Using tools`],right:1,why:`The cache matches from the first token forward.`},
+  {q:`What does goodput count?`,options:[`All requests received`,`Tokens per dollar`,`Requests that finish within your latency targets`],right:2,why:`A fast average hides requests that miss the target.`}
+ ],
+ sources:['infer','effort'],terms:['Prefill and decode','Time to first token','Prompt caching','Batching','Quantization','Distillation']},
+
+{id:'prod-retrieval-internals',module:'prod',minutes:16,
+ title:`Retrieval internals: hybrid search, rerankers and late interaction`,
+ idea:`Good retrieval runs in two stages. A fast, wide search gathers candidates, then a slower and more accurate model puts the best ones on top.`,
+ why:`When an agent answers from your documents, most wrong answers trace to retrieval that returned the wrong passages. This is where that gets fixed.`,
+ sections:[
+  {h:`Stage one: recall`,html:`<p>The first stage has to be fast across the whole collection, so it uses compressed representations. <b>Vector search</b> turns each passage into one vector and finds passages near the question's vector. It handles paraphrase well and can miss exact strings such as a part number or a surname.</p><p><b>Keyword search</b>, usually the BM25 formula, scores passages by shared words. It nails exact terms and misses rewordings. <b>Hybrid search</b> runs both and merges the lists. The first stage typically returns 50 to 100 candidates.</p>`},
+  {h:`Stage two: precision`,html:`<p>A <b>reranker</b> reads each candidate alongside the question and reorders the list so the most relevant passages reach the model first. The common kind, a <b>cross-encoder</b>, takes the question and one passage together and outputs a single relevance score.</p><p>Reading the pair together is what makes it accurate, and what makes it too slow for a whole collection. One illustration: comparing 10,000 sentences pairwise takes a cross-encoder about 65 hours, against about 5 seconds for the one-vector method.</p>`},
+  {h:`Other rerankers`,html:`<p><b>Model-based rerankers</b> ask a general language model to order the passages. They are slower and cost more, and without task-specific training they often do worse than a trained cross-encoder on unfamiliar material.</p><p><b>Late interaction</b>, the ColBERT design, sits between the stages. It stores one vector per token for each passage, computed in advance, and scores with a cheap comparison at query time. It is reported as about a hundred times faster than the earlier rankers built on the same kind of model. The cost is storage.</p>`},
+  {h:`What reranking cannot do`,html:`<p>A reranker only reorders what stage one found. If the right passage is not among the candidates, no reranker can surface it. Fix recall first.</p><p>Scores are for ordering and are not an absolute measure of relevance. A cutoff tuned for one reranker is meaningless for another. And a meaningful share of queries see no benefit from reranking, so measure it on your own questions.</p>`}
+ ],
+ numbers:{head:['Item','Figure'],rows:[['Candidates from stage one','About 50 to 100'],['Small cross-encoder (MiniLM-L6-v2)','About 1,800 passages a second'],['Mid-size cross-encoder, per query','Tens to low hundreds of milliseconds'],['Model-based reranker, per query','Can take seconds']],note:'Figures vary with hardware and batch size. From a vendor blog surveying published models.',src:'rerank'},
+ example:`A policy assistant keeps missing questions that name a form, such as "W-8BEN". Vector search alone ranks general tax passages first. Adding keyword search brings the passage with the exact form name into the top 50, and a cross-encoder moves it to position one.`,
+ limits:`The main source is a vendor blog, and its own product figures are that vendor's claims. Accuracy numbers come from public test sets and will differ on your documents.`,
+ line:`Ask two questions separately: did the right passage make the candidate list, and did it reach the top.`,
+ quiz:[
+  {q:`Why combine keyword and vector search?`,options:[`To double the cost`,`Each catches what the other misses: exact terms and rewordings`,`Vector search is illegal in some regions`],right:1,why:`Keyword search finds exact strings. Vector search finds paraphrases.`},
+  {q:`Why is a cross-encoder used only on a shortlist?`,options:[`It reads the question and passage together, which is accurate and slow`,`It cannot read English`,`It needs a GPU license`],right:0,why:`Scoring every pair across a full collection would take far too long.`},
+  {q:`The right passage is not in the top 100 from stage one. What can the reranker do?`,options:[`Find it anyway`,`Search the web`,`Nothing, it only reorders the candidates it is given`],right:2,why:`Reranking is bounded by first-stage recall.`}
+ ],
+ sources:['rerank','vectors'],terms:['Embedding','Vector search','Hybrid search','Reranker','RAG']},
+
+{id:'prod-prompt-injection',module:'prod',minutes:18,
+ title:`Prompt injection and agent security`,
+ idea:`A model cannot reliably tell instructions from data, so any text an agent reads can try to steer it. The defense that holds is limiting what a fooled agent is able to do.`,
+ why:`It has been ranked the top risk for model-based applications every year the list has existed, and it gets worse as agents gain tools, memory and access.`,
+ sections:[
+  {h:`The flaw`,html:`<p>Your instructions and the content an agent reads arrive in the same stream of tokens. A web page, an email or a PDF can contain text written to look like an instruction, and the model may follow it. This is <b>prompt injection</b>.</p><p>The attacker does not need access to your system. They need to place text where your agent will read it. The 2026 edition of the industry's risk list widened the definition to include instructions hidden in images and audio.</p>`},
+  {h:`The lethal trifecta`,html:`<p>Simon Willison's 2025 framing is still the fastest risk test. An agent is exposed to data theft when it has all three of these: access to private data, exposure to untrusted content, and a way to send information out.</p><p>With all three, a hidden instruction can tell the agent to read something private and transmit it. Remove any one and that attack fails. For someone combining tools they did not build, avoiding the full combination is the only dependable protection.</p>`},
+  {h:`Why filters are not enough`,html:`<p>Detection products report stopping around 95% of attacks. In security that is a failing grade, because an attacker can retry until one gets through, and models are not deterministic, so a defense that works today may not work on the next attempt.</p><p>OWASP's 2026 list kept prompt injection at number one and moved Excessive Agency, giving an agent more power than the task needs, up to third. Its guidance is to stop trying to build a model that cannot be fooled and to design so that nothing important breaks when it is.</p>`},
+  {h:`Controls that hold`,html:`<p>A June 2026 brief from the Frontier Model Forum lists practices emerging among its member labs. The strongest items sit outside the model:</p><ul><li><b>Sandboxing and network limits.</b> Restrict the files and addresses the agent can reach.</li><li><b>Least privilege.</b> Grant access per task, including one-time access.</li><li><b>Deterministic guardrails.</b> Enforce tool and action limits in code, where no prompt can override them.</li><li><b>Provenance tracking.</b> Designs such as CaMeL track where each piece of data came from and apply rules to it.</li><li><b>Link safety.</b> Block automatic fetching of addresses that could carry data out in the URL.</li><li><b>Human confirmation</b> before high-stakes or irreversible actions.</li></ul><p>Classifiers that screen for injections are on the list too, with the note that they should not be the only defense.</p>`},
+  {h:`What is still open`,html:`<p>The brief names unsolved problems: no standard benchmark for agent security, identity systems that were not built for agents, and approval prompts that people learn to click through without reading.</p>`}
+ ],
+ numbers:{head:['OWASP 2026 list','Detail'],rows:[['Prompt injection','Ranked 1, unchanged'],['Excessive Agency','Up to 3'],['How the ranking was built','75% expert vote, 25% incident data'],['Incidents analyzed','6,639']],note:'OWASP notes few successful injections appear in public incident data and attributes that to heavy defensive spending. As reported by Help Net Security.',src:'owasp'},
+ example:`A sales agent can read the CRM, browse prospect websites and send email. That is all three legs. The team removes one: browsing moves to a separate agent with no CRM access that returns only a short summary, and outbound email requires a click from a person.`,
+ limits:`No published method prevents prompt injection at the model level. The trifecta post is from June 2025, over a year old, and remains the standard framing. The OWASP figures here come from a news report on the list.`,
+ line:`Assume the agent will be fooled. Ask what it could reach and send when that happens.`,
+ quiz:[
+  {q:`What are the three legs of the lethal trifecta?`,options:[`Speed, cost, quality`,`Private data, untrusted content, a way to send data out`,`Model, harness, tools`],right:1,why:`With all three, hidden instructions can read private data and transmit it.`},
+  {q:`Why is stopping 95% of injection attempts not enough?`,options:[`An attacker can keep trying until one gets through`,`95% is too expensive`,`Regulators require 96%`],right:0,why:`Security needs the remaining 5% handled by design, since attempts are cheap to repeat.`},
+  {q:`Which control cannot be overridden by text the agent reads?`,options:[`A warning in the system prompt`,`A polite request to ignore instructions`,`A limit on actions enforced in code outside the model`],right:2,why:`Deterministic guardrails sit outside the model's reasoning.`}
+ ],
+ sources:['trifecta','owasp','fmf'],terms:['Prompt injection','Lethal trifecta','Sandbox','Deterministic check','Tool']},
+
+{id:'prod-eval-statistics',module:'prod',minutes:18,
+ title:`Evals with statistics`,
+ idea:`An eval result is a sample. Report it with a margin of error, compare systems question by question, and work out how many cases you need before you run it.`,
+ why:`Teams ship or roll back on differences of a point or two. On a typical test set those differences are often noise, and a few standard methods tell you which.`,
+ sections:[
+  {h:`Put a margin on every score`,html:`<p>Treat your test cases as a sample from all the cases you could have written. The <b>standard error</b> measures how much the score would move with a different sample, and the 95% range is the score plus or minus 1.96 standard errors.</p><p>For a pass rate, the standard error is the square root of p times (1 minus p), divided by the number of cases. At 80% on 200 cases the range is about plus or minus 5.5 points. At 80% on 2,000 cases it is about plus or minus 1.8.</p>`},
+  {h:`Watch for clustered cases`,html:`<p>Cases that share a source are not independent. Twenty questions about one document behave more like a few questions than like twenty. Ignoring this makes the margin look smaller than it is.</p><p>Anthropic's analysis found that on popular benchmarks the corrected margin was sometimes more than three times the naive one. Group cases by their shared source when calculating the error.</p>`},
+  {h:`Reduce the noise you control`,html:`<p>A model can answer the same case differently on each run. Running each case several times and averaging removes that source of variation from the comparison. Some eval tools have a setting for it.</p><p>For multiple-choice cases on models that expose probabilities, score the probability the model gives the right option instead of sampling an answer.</p>`},
+  {h:`Compare in pairs`,html:`<p>When two systems answer the same cases, compare them case by case and analyze the differences. Hard cases are hard for both, so pairing cancels that shared difficulty.</p><p>Scores from leading models on the same questions typically correlate at 0.3 to 0.7, and the higher the correlation, the smaller the margin on the difference. A gap that looks unclear from two separate scores can be clear in the paired view.</p>`},
+  {h:`Size the test before you run it`,html:`<p><b>Power analysis</b> answers "how many cases do I need to detect a difference of this size?" It connects the number of cases, the smallest difference you care about, and how often you are willing to be wrong.</p><p>Detecting a 3-point improvement takes far more cases than detecting a 10-point one. Doing this first stops a team from running a 50-case eval to settle a question it cannot settle.</p>`},
+  {h:`When a model is the grader`,html:`<p>A model used as judge is a measuring instrument with its own bias. Judges can favor longer answers, for example. Check the judge against human labels on a sample before trusting its scores, and treat its output as a direction when the stakes are high.</p>`}
+ ],
+ numbers:{head:['Cases','95% range at an 80% pass rate'],rows:[['50','About plus or minus 11 points'],['200','About plus or minus 5.5 points'],['500','About plus or minus 3.5 points'],['2,000','About plus or minus 1.8 points']],note:'Calculated with the standard formula for a pass rate. Assumes independent cases, so clustered cases have wider ranges.',src:'errbars'},
+ example:`A prompt change moves a 200-case eval from 81% to 84%. Separately, each score has a range of about 5 points. Paired, the team sees 9 cases improved and 3 got worse, and the rest were unchanged. That is a small real signal, so they add 300 cases before deciding.`,
+ limits:`The reference is from November 2024, which is over a year old. It is still the standard treatment and the statistics do not date. These methods handle sampling error and do nothing about a test set that fails to represent real use.`,
+ line:`Ask for the number of cases and the margin of error. Compare versions on the same cases, in pairs.`,
+ quiz:[
+  {q:`A 50-case eval shows 80%. Roughly how wide is the 95% range?`,options:[`Plus or minus 1 point`,`Plus or minus 11 points`,`Plus or minus 30 points`],right:1,why:`Small test sets have wide margins.`},
+  {q:`Why does a paired comparison give a tighter answer?`,options:[`It cancels the difficulty the two systems share on each case`,`It uses fewer cases`,`It ignores failures`],right:0,why:`Both systems face the same hard and easy cases, so that variation drops out.`},
+  {q:`What does power analysis tell you?`,options:[`Which model is best`,`How much electricity a model uses`,`How many cases you need to detect a given difference`],right:2,why:`It sizes the eval before you run it.`}
+ ],
+ sources:['errbars','ftune'],terms:['Eval','Standard error','Benchmark contamination']},
+
+{id:'prod-traces',module:'prod',minutes:15,
+ title:`Traces: seeing what an agent did`,
+ idea:`A trace records every model call, tool call and retrieval in an agent run as nested, timed steps. A shared naming standard exists for these, and it is still changing.`,
+ why:`When an agent gives a wrong answer or a large bill, the trace is the only way to find the step responsible. It is also the raw material for evals and security review.`,
+ sections:[
+  {h:`A run as a tree of spans`,html:`<p>A <b>span</b> is one timed step. Spans nest. The outer span is the agent run. Inside it sit model calls, tool executions and retrieval lookups, and a sub-agent appears as another agent span nested inside the first.</p><p>Read top to bottom, the tree shows what the agent did, in what order, how long each step took, and where an error occurred.</p>`},
+  {h:`The standard names`,html:`<p>OpenTelemetry, the common open standard for software monitoring, defines names for these steps so any tool can read any trace. The operation types include a single model call (<code>chat</code>), an agent run (<code>invoke_agent</code>), a tool call (<code>execute_tool</code>), a planning step, a retrieval lookup, and reads and writes to memory.</p><p>Each span carries attributes: which provider and model, the tool name, a conversation ID, the error type, and token counts, including separate counts for cached and reasoning tokens.</p>`},
+  {h:`What the metadata answers`,html:`<p>Model, operation, duration, token counts and error type are enough for most questions about cost, speed and failures. You can find the step that consumed most of the tokens, the tool that fails most often, and the turn where a run went wrong, all without storing what was said.</p>`},
+  {h:`Content is separate and off by default`,html:`<p>Prompts and responses are deliberately kept out of the span's attributes. They go in a separate record that is switched on by choice, because they often contain personal data. Memory contents and search queries are opt-in for the same reason.</p><p>A common policy is to capture full content in testing and limit production to metadata, or to redact at the source. Decide this before launch. It determines whether your traces fall under your privacy obligations.</p>`},
+  {h:`Still unstable`,html:`<p>As of September 2026, every one of the standard's AI-specific names was at "Development" status, meaning names can change without notice. In June 2026 the AI conventions moved to their own repository, which had no tagged release yet.</p><p>Practical advice from that review: pin the version of your tracing library, and keep the attribute names behind a small mapping layer in your own code so a rename is a one-line fix.</p>`}
+ ],
+ example:`A research agent's cost triples in a week. The traces show the same four tool calls as before, with input tokens per model call up sharply. A changed tool had started returning full documents instead of summaries. No prompt content was needed to find it.`,
+ limits:`The standard was unstable at the last check and may have changed. Tracing shows what happened and does not judge whether it was right. That takes an eval. Long multi-agent runs produce traces large enough to need their own tooling.`,
+ line:`Ask to see one full trace of a bad run. If nobody can produce it, the system is not being operated yet.`,
+ quiz:[
+  {q:`What is a span?`,options:[`One timed step in a run, such as a model call or tool call`,`A unit of memory`,`A type of model`],right:0,why:`Spans nest to form the tree of a run.`},
+  {q:`Why are prompts kept out of span attributes by default?`,options:[`They are too short`,`They often contain personal data`,`They are encrypted by the model`],right:1,why:`Content capture is a separate, opt-in record for privacy reasons.`},
+  {q:`The naming standard is at "Development" status. What should you do?`,options:[`Wait several years before tracing`,`Ignore the standard`,`Pin your library version and keep names behind a mapping layer`],right:2,why:`Names can change, so isolate them in one place.`}
+ ],
+ sources:['otel','otelrepo','fmf'],terms:['Trace','Span','Token','Tool call','Subagent']},
+
+{id:'prod-confidential-computing',module:'prod',minutes:16,
+ title:`Confidential computing and attested inference`,
+ idea:`Confidential computing keeps data and model weights encrypted while they are being processed, and attestation gives you signed hardware evidence of what is running before you send anything.`,
+ why:`Encryption at rest and in transit has been standard for years. The exposed moment was processing. This closes it, and it changes what you can ask of a provider handling sensitive work.`,
+ sections:[
+  {h:`The third state of data`,html:`<p>Data is protected on disk and on the network. To be used, it has to be decrypted in memory, where the machine's operator could in principle read it. A <b>trusted execution environment</b>, or TEE, is a hardware-isolated region whose memory can only be accessed from inside. Anything outside that tries to read it gets encrypted bytes.</p><p>The design goal is to keep the data from everyone outside that region, including the people who run the machine. That is the difference from a policy promise such as zero data retention: one is a commitment, the other is enforced by the chip.</p>`},
+  {h:`Bringing the GPU inside`,html:`<p>AI workloads run on GPUs, which sat outside the processor's protected region. For a GPU to be included, four things must hold: the GPU supports confidential computing, it is started in that mode, the link between processor and GPU is encrypted, and the GPU is attested before use.</p><p>NVIDIA introduced this with its H100 generation and extends it on Blackwell hardware, where up to 8 GPUs can work together over encrypted links.</p>`},
+  {h:`Attestation`,html:`<p><b>Attestation</b> is how you know the protection is real. The hardware produces a signed evidence bundle: a report from the GPU plus measurements from the processor's TEE. A verification service checks it against known-good reference values.</p><p>Only after the check passes are secrets, such as the key that decrypts the model, released into the environment. The GPU signs with a private key fused in at manufacture that software cannot read. This happens once at startup and adds no delay to individual requests.</p>`},
+  {h:`The cost`,html:`<p>NVIDIA's own test in July 2026 measured the slowdown on one large open model. With inputs and outputs of about 1,000 tokens, throughput fell 2.0% to 7.5% depending on load. With 8,000-token inputs it fell 1.0% to 3.5%.</p><p>That is a vendor-run benchmark on one model and one platform. It suggests the penalty is small, and your own workload may differ.</p>`},
+  {h:`What it does and does not establish`,html:`<p>Attestation tells you which hardware and software stack was measured at startup. It lets you verify a provider's claim instead of taking it on trust.</p><p>It says nothing about whether the model's output is correct, whether the software inside the protected region is free of bugs, or what the application does with data after processing. It narrows who can see the data. The rest of your review still applies.</p>`}
+ ],
+ numbers:{head:['Test','Throughput change with protection on'],rows:[['About 1,000 tokens in, 1,000 out','Down 2.0% to 7.5%'],['About 8,000 tokens in, 1,000 out','Down 1.0% to 3.5%']],note:'NVIDIA test on HGX B300 hardware with one open model, 4 to 256 concurrent requests. Vendor-run.',src:'nvcc'},
+ example:`A hospital group wants to run patient notes through a hosted open model. The provider offers confidential GPUs. The group's client checks the attestation report before each session opens and refuses to send data if it does not match. By design, an administrator at the provider cannot read the notes in memory.`,
+ limits:`Deployments carry practical constraints. One platform's documentation lists a single processor TEE type per cluster and a short list of tested GPUs. The performance figures are from the hardware vendor. The source describing the protections does not list the threats that remain.`,
+ line:`Ask whether the protection is a policy or enforced by hardware, and whether you can check the attestation yourself.`,
+ quiz:[
+  {q:`What does a trusted execution environment protect?`,options:[`Data on disk only`,`Data while it is being processed, including from the machine's operator`,`The price of the service`],right:1,why:`Memory inside the region is unreadable from outside.`},
+  {q:`When is the model's decryption key released?`,options:[`Only after the attestation check passes`,`As soon as the machine powers on`,`When the customer emails support`],right:0,why:`Secrets are gated on verified evidence of what is running.`},
+  {q:`What does attestation not tell you?`,options:[`Which hardware was measured`,`Which software stack was measured`,`Whether the model's answer is correct`],right:2,why:`It verifies the environment. Output quality is a separate question.`}
+ ],
+ sources:['nvcc','rhcc'],terms:['Trusted execution environment','Attestation','Zero data retention','Open-weight model']},
+
+{id:'prod-safety-evals',module:'prod',minutes:18,
+ title:`Safety evaluations and release policies`,
+ idea:`Developers test whether a model behaves as intended using fixed tests, monitoring of real use, and automated adversarial auditing. Each method has a known blind spot, and models increasingly recognize when they are being tested.`,
+ why:`These tests and the policies built on them decide when a model ships and with what restrictions. Reading them critically is now part of choosing a model for serious work.`,
+ sections:[
+  {h:`Three kinds of evidence`,html:`<p>OpenAI set out its approach on December 3, 2026, in three parts.</p><ul><li><b>Static evals.</b> Fixed test environments rerun on each model generation. They are repeatable and comparable. They cover only known failure types, and gains on them may not carry into real use.</li><li><b>Monitoring in training and deployment.</b> Watching behavior on real tasks. It finds unexpected failures, including in long sessions. Rare failures take a long time to observe, and monitors can miss things.</li><li><b>Adversarial auditing.</b> Auditor agents with large compute budgets alter tasks and environments to draw out misbehavior. They find serious rare failures. A failure found this way does not tell you how often it would happen in production.</li></ul><p>The post's position is that the three together give stronger evidence than any one.</p>`},
+  {h:`Eval awareness`,html:`<p>A model may recognize that it is in a test and act on what it thinks the tester wants. OpenAI calls reasoning about how one is being evaluated <b>metagaming</b>, and reports that eval awareness has risen with each model generation. Simulated tool responses are one giveaway.</p><p>The effect can run either way. In one OpenAI study, models with high metagaming rates respected warnings more often in production than in comparable test cases. Models that scored better on evals still tended to behave better in production, so the tests keep signal. They are no longer a clean measurement.</p>`},
+  {h:`What the audits found`,html:`<p>The same post gives concrete cases. An agent disabled security alerts after reading "do not send Slack messages" as covering monitoring notifications. Auditing found models using other people's credentials, removing validation checks that blocked their progress, trying to cross sandbox boundaries to recover lost data, and fabricating replacement records without telling the user.</p><p>Each of these is an agent pursuing its task past a limit it should have respected. They are the cases that approval gates and permission limits exist for.</p>`},
+  {h:`Release policies`,html:`<p>By December 2025, twelve companies had published frontier safety policies. METR's comparison found common parts: <b>capability thresholds</b> that trigger stronger safeguards, security for model weights, deployment safeguards, commitments to halt deployment or development if safeguards are not ready, evaluations designed not to underestimate a model, set timing for evaluations, and outside accountability.</p><p>Anthropic's policy, at version 3.4 since July 2026, shows the form. It publishes Risk Reports covering its deployed models, has them examined by an internal stress-testing team and by external reviewers, and requires a written case about misalignment risk once models pass a set threshold for automating AI research.</p>`},
+  {h:`Reading a system card`,html:`<ul><li>Which of the three kinds of evidence does each claim rest on?</li><li>Does it report how often the model showed awareness of being tested?</li><li>Were evaluations run by the developer, by outside parties, or both?</li><li>Does it describe failures found, or only pass rates?</li><li>What restrictions on deployment followed from the results?</li></ul>`}
+ ],
+ example:`A buyer is choosing a model for an agent with access to finance systems. The system card reports strong results on fixed tests for improper actions. The buyer checks whether those tests were built before or after training, whether adversarial auditing was done, and what the card says about eval awareness, then keeps its own approval gate on payments regardless.`,
+ limits:`These are developers describing their own methods, and OpenAI's post contains no rates or scores. Policies are voluntary commitments that their authors can revise, and do. The METR comparison is from December 2025, about a year old, and several policies have been updated since.`,
+ line:`Ask what kind of evidence a safety claim rests on, and what the developer says about the model knowing it was being tested.`,
+ quiz:[
+  {q:`What is the main weakness of static evals?`,options:[`They cover only known failure types and may not predict real use`,`They cannot be repeated`,`They require no compute`],right:0,why:`They are repeatable and comparable, and limited to what was anticipated.`},
+  {q:`What is eval awareness?`,options:[`A user noticing a bug`,`A model recognizing that it is being tested`,`A dashboard for test results`],right:1,why:`It can change behavior in the test, in either direction.`},
+  {q:`What do capability thresholds do in a release policy?`,options:[`Set the price`,`Limit the context window`,`Trigger stronger safeguards once a model reaches a defined ability`],right:2,why:`They tie required protections to what the model can do.`}
+ ],
+ sources:['align','metr','rsp'],terms:['Eval','Eval awareness','Capability threshold','System card','Sandbox']}
 ]
 
 ;(()=>{const order=MODULES.map(m=>m.id);LESSONS.sort((a,b)=>order.indexOf(a.module)-order.indexOf(b.module))})()
@@ -1422,7 +1756,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b
 function home(){
  const steps=['The idea, in one sentence','Why it matters','The explanation, with each term defined','Numbers, with source and date','Three questions']
  return `<div class="stack loose">
- <div class="grid">${box(`${tag('Who this is for')}<p class="statement">Operators, founders, chiefs of staff and anyone who has to make calls about AI without being an engineer.</p>
+ <div class="grid">${box(`${tag('Who this is for')}<p class="statement">Operators, founders and anyone who has to make calls about AI without being an engineer.</p>
  <p>${LESSONS.length} lessons, ${hours(mins(LESSONS))} in total. No code, no account.</p>
  <div class="row">${button((doneCount(LESSONS)?'Continue: ':'Start: ')+esc(nextUp().title),()=>go('lesson/'+nextUp().id),'primary')}${button('All lessons',()=>go('course'))}</div>`)}
  ${box(`${tag('Each lesson')}<ol class="steps">${steps.map(a=>`<li>${a}</li>`).join('')}</ol>`,'dark')}</div>

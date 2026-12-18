@@ -71,7 +71,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b
 function home(){
  const steps=['The idea, in one sentence','Why it matters','The explanation, with each term defined','Numbers, with source and date','Three questions']
  return `<div class="stack loose">
- <div class="grid">${box(`${tag('Who this is for')}<p class="statement">Operators, founders, chiefs of staff and anyone who has to make calls about AI without being an engineer.</p>
+ <div class="grid">${box(`${tag('Who this is for')}<p class="statement">Operators, founders and anyone who has to make calls about AI without being an engineer.</p>
  <p>${LESSONS.length} lessons, ${hours(mins(LESSONS))} in total. No code, no account.</p>
  <div class="row">${button((doneCount(LESSONS)?'Continue: ':'Start: ')+esc(nextUp().title),()=>go('lesson/'+nextUp().id),'primary')}${button('All lessons',()=>go('course'))}</div>`)}
  ${box(`${tag('Each lesson')}<ol class="steps">${steps.map(a=>`<li>${a}</li>`).join('')}</ol>`,'dark')}</div>
