@@ -2,7 +2,7 @@
 
 A free course on AI agents, data and quantum computing, written for people who run things and are not engineers.
 
-32 lessons, about six and a half hours. A five-qubit quantum computer simulator is built in. No account, and no code unless you want it.
+32 lessons, about six hours. A five-qubit quantum computer simulator is built in. No account, and no code unless you want it.
 
 **Open it:** https://renaobrien.github.io/moth-lab/
 
