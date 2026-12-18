@@ -32,6 +32,13 @@ const SRC={
  quantinuum:{label:'Quantinuum breaks error-correction world record by 10x',org:'Quantinuum',date:'2026-10-19',url:'https://www.quantinuum.com/press-releases/quantinuum-breaks-error-correction-world-record-by-10x-validating-its-leading-path-to-fault-tolerant-quantum-computing-by-2029'},
  echoes:{label:'Our Quantum Echoes algorithm is a big step toward real-world applications for quantum computing',org:'Google',date:'2025-10-22',url:'https://blog.google/innovation-and-ai/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/'},
  qubitreport:{label:'Quantum computing weekly round-up, week ending October 24, 2026',org:'The Qubit Report',date:'2026-10-23',url:'https://thequbitreport.com/quantum-computing-weekly-round-up/2026/10/23/quantum-computing-weekly-round-up-week-ending-october-24-2026/'},
+ ccbest:{label:'Rethinking Claude Code best practices',org:'Anthropic',date:'2026-12-16',url:'https://claude.dev/blog/rethinking-claude-code-best-practices/'},
+ modeleval:{label:'How to evaluate new models: four best practices from six teams',org:'Anthropic',date:'2026-12-17',url:'https://claude.com/resources/articles/how-teams-evaluate-new-models'},
+ harbor:{label:'Evaluating sandbox agents with Harbor on Gemini platform',org:'Google',date:'2026-12-16',url:'https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/'},
+ a2a:{label:'Beyond the chat window: Calling Gemini Enterprise agents with A2A',org:'Google',date:'2026-12-17',url:'https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/'},
+ swarms:{label:'Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?',org:'Hugging Face',date:'2026-12-11',url:'https://huggingface.co/blog/training-swarms-part-2'},
+ astra63:{label:'Introducing GPT-6.3 Astra',org:'OpenAI',date:'2026-12-11',url:'https://openai.com/index/introducing-gpt-6-3-astra/',note:'Date from OpenAI\'s news index. The page itself shows only the year.'},
+ skydive:{label:'Meet Skydive',org:'OpenAI',date:'2026-12-14',url:'https://openai.com/index/meet-skydive/'},
  ibmplans:{label:'Overview of plans (IBM Quantum Platform docs)',org:'IBM',date:'',url:'https://quantum.cloud.ibm.com/docs/en/guides/plans-overview',note:'Living page. It refers to changes made in November 2026.'},
  ibm:{label:'Quantum Business Foundations (free course)',org:'IBM Quantum Learning',date:'',url:'https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations'}
 }
@@ -89,6 +96,7 @@ const MODULES=[
   deeper:['Anthropic Academy courses on Agent Skills, MCP and the Claude API (free): https://anthropic.skilljar.com/']},
  {id:'exec',title:'Executive agents and decisions',blurb:'Always-on assistants, the small models that make yes or no calls, how to test any of it, and how to tell whether a job suits an agent.',
   deeper:['Neo4j and Generative AI certification (free): https://graphacademy.neo4j.com/certifications/']},
+ {id:'adv',title:'Advanced agents',blurb:'What changed in December 2026: setup over prompts, agents that run for a day, testing new models, grading outcomes, agents calling agents, and when a team of agents is worth it.'},
  {id:'data',title:'Systems and data',blurb:'The data layer every agent depends on: who can see which row, search by meaning, and how retrieval changed.',
   deeper:['Kleppmann and Riccomini, Designing Data-Intensive Applications, 2nd edition (book): https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/']},
  {id:'qc',title:'Run a quantum computer',blurb:'Hands-on. Eleven lessons, each with a circuit to run on the built-in quantum computer: interference, entanglement, teleportation, two algorithms, error correction, and real hardware.',
@@ -734,7 +742,132 @@ const LESSONS=[
   {q:'What is transpiling?',options:['Translating results into English','Rewriting a circuit into the gates a particular chip supports','Deleting a job'],right:1,why:'Each chip has its own native gates and wiring. The service converts your circuit to fit.'},
   {q:'A Bell pair on real hardware returns a few 01 and 10 results. Why?',options:['The circuit is wrong','Hardware errors','Entanglement failed completely'],right:1,why:'Ideal results are 00 and 11 only. The strays are noise from imperfect gates and reads.'}
  ],
- sources:['ibmplans'],terms:['Shot','Qubit','Fidelity']}
+ sources:['ibmplans'],terms:['Shot','Qubit','Fidelity']},
+// ───────────────────────── Advanced agents (December 2026 sources)
+{id:'adv-setup-over-prompts',module:'adv',minutes:14,
+ title:'From prompts to setup',
+ idea:'As agents run for hours without supervision, the jobs a person used to do by watching, such as approving and refusing, have to be built into the setup.',
+ why:'Most advice about agents is still about how to word the instructions. The guidance from the people who build these tools has moved on, and a client\'s setup is usually a year behind it.',
+ sections:[
+  {h:'Five jobs a person used to do',html:`<p>Anthropic's Claude Code team published a rethink of its own best practices in December 2026. Its starting point: when someone sat and watched an agent work, that person was doing five jobs. Steering it, approving actions, refusing bad ones, checking the result, and starting the next task. An agent that runs for hours has nobody watching, so each job has to go somewhere else.</p>`},
+  {h:'Where each job goes now',html:`<ul><li><b>Steering.</b> Old: a long instructions file full of capitalized warnings. New: keep only what the agent cannot learn from the work itself, explain the reasons, and move hard rules out of the text into enforced rules and automatic checks.</li><li><b>Approving.</b> Old: click yes on every action, or switch approvals off entirely. New: an automatic mode in which a classifier decides which actions are safe to run and which to stop.</li><li><b>Refusing.</b> Old: a person saying no. New: <b>deny rules</b>, fixed rules that run before anything else, plus a sandbox that limits what a command can reach.</li><li><b>Checking.</b> Old: asking the agent to double-check. New: acceptance tests written before the work starts, an automatic check that sends the agent back if it stops early, and a second agent with a fresh context reviewing the result.</li><li><b>Starting.</b> Old: a person juggling many sessions. New: one coordinating session that starts the others.</li></ul>`},
+  {h:'Where it runs',html:`<p>The same post recommends moving long jobs off the laptop and into cloud sessions: a fresh copy of the project, limited network access, and secrets supplied from outside the session so the agent never holds them.</p>`},
+  {h:'What stays imperfect',html:`<p>The post is direct about limits. The sandbox reduces what can go wrong and is described as not a security boundary. Automatic approval lowers risk without removing it. Cloud sessions do not load the project's local deny rules, so the automatic checks at the end have to catch what they miss.</p>`}
+ ],
+ numbers:{rows:[['People who caught a planted dangerous command, in a test of 1,053 users','About 14%'],['The same commands blocked by automatic mode','89%'],['Review rounds one change went through overnight','More than 50']],note:'Anthropic\'s own figures about its own product.',src:'ccbest'},
+ example:'A finance team has an agent that reconciles accounts overnight. Prompt-era setup: a two-page instruction file ending in "NEVER post without approval". Setup-era version: the posting tool is behind a fixed rule that requires a named approver, the agent runs in a session with read-only bank access, and a morning check compares its output against the ledger before anyone sees it.',
+ limits:'The post is about one coding product. The five jobs carry over to any agent. The specific features do not.',
+ line:'Stop asking how to word the instructions. Ask who steers, approves, refuses and checks when nobody is watching, and where each of those is built in.',
+ quiz:[
+  {q:'Which is NOT one of the five jobs a watching person used to do?',options:['Approving actions','Checking the result','Training the model'],right:2,why:'The five are steering, approving, refusing, checking and starting the next task.'},
+  {q:'Where should a rule that must never be broken live?',options:['In capital letters in the instructions','In an enforced deny rule or automatic check','In the agent\'s memory'],right:1,why:'Text is advice. A deny rule runs every time, before anything else.'},
+  {q:'In Anthropic\'s test, roughly what share of people caught a planted dangerous command?',options:['About 14%','About 60%','About 95%'],right:0,why:'People approving by hand caught few. The automatic mode blocked 89%.'}
+ ],
+ sources:['ccbest'],terms:['Harness','Deterministic check','Sandbox','System prompt']},
+
+{id:'adv-long-running',module:'adv',minutes:12,
+ title:'Agents that run for hours',
+ idea:'The newest models are built to stay on one task for hours or a full day and to operate a computer directly, which changes what you can hand over and what you have to check.',
+ why:'In December 2026 both capabilities shipped in mainstream products within a week of each other. Clients are asking what is now safe to delegate.',
+ sections:[
+  {h:'Persistent work',html:`<p>OpenAI's GPT-6.3 Astra, announced in December 2026, added what it calls <b>persistent mode</b>: the model can spend far longer on a single request, potentially hours or more than a day. OpenAI reports that on a set of open math research problems, giving the model up to 24 hours per problem raised its score from 67.3% to 78.5%.</p><p>The same announcement says the model takes audio and video directly, and tracks details across long projects and across apps.</p>`},
+  {h:'Operating a computer',html:`<p>A <b>computer-use agent</b> works the way a person does: it looks at the screen, moves the pointer, clicks and types. No connector is needed, so it can use any application.</p><p>OpenAI's Skydive, released on December 14, 2026, puts this in the ChatGPT desktop app for macOS. You give instructions by typing or by voice and can redirect it while it works.</p>`},
+  {h:'What changes for you',html:`<ul><li><b>The unit of work gets bigger.</b> You hand over a project with a definition of done, where before you handed over a step.</li><li><b>Checking moves to the end.</b> You cannot watch a 12-hour run. You need a test that tells you whether the result is right.</li><li><b>Reach gets wider.</b> A connector limits an agent to what that connector exposes. Screen control reaches everything you can reach, including things you would never have built a connector for.</li><li><b>Cost becomes time-based.</b> A long run on a top model is a real bill. GPT-6.3 Astra is listed at $8 per million input tokens and $40 per million output.</li></ul>`}
+ ],
+ numbers:{rows:[['Open math problems, maximum effort','67.3%'],['Same problems, persistent mode with up to 24 hours each','78.5%'],['Agentic coding benchmark (Terminal-Bench 4.1)','67.3%'],['Price per million tokens','$8 input, $40 output']],note:'All vendor-reported by OpenAI. The announcement page shows no exact date; OpenAI\'s news index lists it under December 11, 2026.',src:'astra63'},
+ example:'An operations lead wants a quarterly vendor review assembled from six systems, two of which have no connector. A long-running agent with screen control can do it overnight. The preparation is the work: a written definition of what the finished review contains, read-only logins where possible, and a checklist to verify the numbers in the morning.',
+ limits:'Longer runs give errors more room to compound. An agent with screen control acts with your permissions, so anything you can delete, it can delete.',
+ line:'Agents now run for a day and drive a screen. Hand over a project with a clear finish line, and put your effort into the check at the end.',
+ quiz:[
+  {q:'What is a computer-use agent?',options:['An agent that works through the screen, pointer and keyboard','An agent that only reads files','A faster chip'],right:0,why:'It operates applications the way a person does, so it needs no connector.'},
+  {q:'You cannot watch a 12-hour run. Where does your checking go?',options:['Nowhere','To a test of the finished result','To the first five minutes'],right:1,why:'Long unattended work needs a definition of done and a way to verify it.'},
+  {q:'Why is screen control a wider risk than a connector?',options:['It is slower','It reaches everything you can reach, not a limited set of actions','It costs less'],right:1,why:'A connector exposes chosen actions. Screen control inherits all of your access.'}
+ ],
+ sources:['astra63','skydive','ccbest'],terms:['Agent','Tool','Harness']},
+
+{id:'adv-testing-a-new-model',module:'adv',minutes:14,
+ title:'Testing a new model',
+ idea:'When a new model arrives, test it on your own work at every effort setting, measure cost and consistency as well as accuracy, and check that the test itself is still sound.',
+ why:'A new flagship model lands every few weeks. "Should we switch?" is now a recurring operating decision, and vendor benchmarks do not answer it.',
+ sections:[
+  {h:'Build the test from real work',html:`<p>Anthropic gathered practices from six teams in December 2026: a trading firm, a finance AI company, a consultancy, a hedge fund, a coding-agent company and a content platform.</p><p>The first practice is to test on tasks from your own business. One team, Rogo, built a finance benchmark of 928 open-ended tasks with 15,656 grading criteria, written by 52 finance professionals. You do not need that scale. You need tasks that look like your Tuesday.</p>`},
+  {h:'Re-test every effort setting',html:`<p>Each new model shifts where the best setting is. The trading firm Optiver found the newer model at medium effort scored slightly higher than the older model at its highest setting, using 53% fewer output tokens. The coding company Factory made medium its default for the same reason.</p><p>The habit to drop: assuming last quarter's settings still apply.</p>`},
+  {h:'Score more than pass or fail',html:`<p>Accuracy alone hides a lot. One team tracks tokens, cost, time, and <b>consistency</b>, meaning whether repeated runs of the same task give the same result. Another counts two kinds of error separately: problems the model missed, and false alarms it raised.</p>`},
+  {h:'Check the test',html:`<p>Tests go stale. One team retires any task that every model now passes, since it no longer tells models apart. Another found a newer model catching a flaw in the test itself that no earlier model had noticed.</p>`},
+  {h:'Cheap is not always cheaper',html:`<p>Lower effort often works. The consultancy's caution is that a cheap answer that has to be rerun or fixed can cost more in the end. Measure the cost of getting to a correct result.</p>`}
+ ],
+ numbers:{rows:[['Newer model, medium effort (Optiver)','75.7%'],['Older model, highest effort (Optiver)','75.0%'],['Output tokens saved by the newer model at medium','53%'],['Known bugs caught: newer model at lowest effort against older at high (Deloitte)','72% against 56%']],note:'Reported by Anthropic about its own models, from customers it selected.',src:'modeleval'},
+ example:'A support team keeps 60 real tickets with agreed correct answers. When a new model ships, they run all 60 at three effort settings, three times each. They record accuracy, cost per ticket, and how often the three runs agree. The decision takes an afternoon and rests on their own tickets.',
+ limits:'These are one vendor\'s customers describing that vendor\'s models. The method applies to any model. The scores do not transfer.',
+ line:'We don\'t switch models on a press release. We rerun our own tasks at every setting and compare cost per correct answer.',
+ quiz:[
+  {q:'What should a model test be built from?',options:['Public benchmark questions','Tasks from your own work','Whatever the vendor suggests'],right:1,why:'Your decision is about your work. Public benchmarks measure something else.'},
+  {q:'A new model arrives. What do you do with last quarter\'s effort settings?',options:['Keep them','Re-test every setting','Set everything to maximum'],right:1,why:'Teams found the newer model at medium matched the older one at its highest, at much lower cost.'},
+  {q:'Every model now passes one of your test tasks. What should happen to it?',options:['Keep it forever','Retire or replace it','Count it double'],right:1,why:'A task everything passes no longer separates good from bad.'}
+ ],
+ sources:['modeleval'],terms:['Eval','Reasoning effort','Token','Model']},
+
+{id:'adv-grade-the-outcome',module:'adv',minutes:13,
+ title:'Grade the outcome',
+ idea:'For an agent that takes actions, test what it actually left behind, such as the file, the record or the booking, and treat what it says it did as unverified.',
+ why:'An agent can report success while the work is wrong. Most agent failures that reach customers are of this kind, and most test setups still read the reply.',
+ sections:[
+  {h:'Replies are claims',html:`<p>A chat model is graded on its answer. An agent that edits files, updates records or runs commands produces two things: a reply, and a changed world. Google's developer team put the point plainly in December 2026: an agent can say everything checked out while the saved file is wrong, and a log full of successful commands does not prove the result.</p>`},
+  {h:'How a task is packaged',html:`<p>Their post uses an open-source framework called Harbor, which defines each test task as four parts. The names are technical. The idea is general:</p><ul><li><b>The instruction.</b> What the agent is asked to do.</li><li><b>The environment.</b> The starting files, tools and skills, in a sealed container.</li><li><b>The limits.</b> How long it may run and what resources it gets.</li><li><b>The check.</b> A script that runs after the agent stops and inspects what is actually there.</li></ul>`},
+  {h:'Two graders',html:`<p>The recommended pairing:</p><ul><li>An <b>outcome check</b>: code that verifies the end state. Is the total in the report correct? Was the right row updated?</li><li>A <b>trajectory judge</b>: a model that reviews the path the agent took. Did it follow the policy? Did it do anything it should not have?</li></ul><p>The first tells you whether the job got done. The second tells you whether it got done acceptably.</p>`},
+  {h:'What a skill is worth',html:`<p>The post includes a measurement. On six expense-audit tasks that depend on company rules, agents without the relevant skill failed all six every time. With the skill they passed all six. Without it, most runs hit the time limit hunting for the rules, and used at least 30 times more input tokens.</p>`}
+ ],
+ numbers:{rows:[['Tasks passed without the policy skill','0 of 6'],['Tasks passed with it','6 of 6'],['Runs without the skill that hit the 600-second limit','30 of 36'],['Extra input tokens without the skill','At least 30 times']],note:'Google\'s own experiment: six tasks, two models, three runs each. Small, and useful as an illustration.',src:'harbor'},
+ example:'A booking agent replies, "Done, your meeting is moved to Thursday." The outcome check opens the calendar and looks. The trajectory judge reads the steps and confirms it did not cancel the original before the new slot was confirmed.',
+ limits:'An outcome check only covers what you thought to inspect. It needs a test environment that can be reset, which takes work to set up.',
+ line:'Don\'t grade what the agent says it did. Open the file and look.',
+ quiz:[
+  {q:'An agent replies "all checks passed". What have you learned?',options:['That the work is correct','What the agent claims, which still needs verifying','Nothing at all'],right:1,why:'The reply is a claim. The end state is the evidence.'},
+  {q:'What does an outcome check look at?',options:['The agent\'s tone','The actual end state, such as the saved file','The model\'s name'],right:1,why:'Code inspects what was left behind after the agent stopped.'},
+  {q:'What is the trajectory judge for?',options:['Speeding the agent up','Reviewing whether the path it took was acceptable','Choosing the model'],right:1,why:'A correct result reached by breaking policy is still a failure.'}
+ ],
+ sources:['harbor'],terms:['Eval','Sandbox','Skill','Trace','Deterministic check']},
+
+{id:'adv-agents-calling-agents',module:'adv',minutes:12,
+ title:'Agents calling agents',
+ idea:'A2A is an open standard that lets one agent or application send work to another agent, and the hard part is deciding who is allowed to call whom.',
+ why:'Companies are starting to expose their agents to partners and to each other\'s software. The permission questions are the same ones as any integration, and they are easy to skip.',
+ sections:[
+  {h:'Two standards, two jobs',html:`<p><b>MCP</b> connects an agent to tools and data. <b>A2A</b>, the Agent2Agent protocol, connects an agent or an application to another agent. With MCP you call a function. With A2A you hand a task to something that will work out the steps itself.</p><p>Google's December 2026 guide shows the practical version: an outside application sending messages to an agent that lives inside a company's Gemini Enterprise setup, over ordinary secure web requests.</p>`},
+  {h:'The agent card',html:`<p>An agent advertises itself with an <b>agent card</b>: its name, a description, and what kinds of input and output it handles. A calling system reads the card to learn what the agent is for. In Google's setup only administrators and the agent's owner can fetch the card.</p>`},
+  {h:'Who may call',html:`<p>This is the substance of the guide. The caller signs in with real credentials and needs a specific role. An agent that is not shared across the whole organization must be shared with each caller individually.</p><p>The warning worth remembering: do not give callers an administrator or editor role to make things work. Those roles bypass the per-agent sharing rules, so every agent becomes callable.</p>`},
+  {h:'What does not carry across',html:`<p>A simple message call cannot pause mid-task to ask the user a question, wait for a confirmation, or complete a sign-in. Those cases come back as a task to be continued. An approval step that works in the chat window may not exist when the same agent is called by another system.</p>`}
+ ],
+ example:'A logistics firm lets a customer\'s procurement agent query its shipment-status agent. The intake questions: which identity does the customer\'s agent sign in with, which single agent can that identity call, what can that agent read, and what happens to the "confirm before changing a delivery" step when no person is in the loop.',
+ limits:'The guide describes one vendor\'s implementation of the standard, at a specific version. The page itself does not compare A2A with MCP. That comparison is general background.',
+ line:'MCP gives an agent tools. A2A lets agents hand work to each other. Before connecting two, write down who may call whom and what happens to approvals.',
+ quiz:[
+  {q:'What is A2A for?',options:['Connecting an agent to a database','Letting an agent or application send work to another agent','Compressing prompts'],right:1,why:'MCP is agent-to-tool. A2A is agent-to-agent.'},
+  {q:'A call fails on permissions. What is the wrong fix?',options:['Sharing the specific agent with the caller','Giving the caller an administrator role','Checking the caller\'s identity'],right:1,why:'Admin and editor roles bypass per-agent sharing and expose every agent.'},
+  {q:'An agent normally asks the user to confirm before acting. Another system calls it directly. What should you check?',options:['The font','Whether that confirmation step still happens','The time zone'],right:1,why:'A simple message call cannot pause for user input. The safeguard may be gone.'}
+ ],
+ sources:['a2a','mcp'],terms:['MCP','Agent','Tool']},
+
+{id:'adv-when-teams-help',module:'adv',minutes:13,
+ title:'When several agents help',
+ idea:'Letting agents talk to each other helps when each holds different information, and helps little when all of them see the same thing.',
+ why:'"One loop first" says to default to a single agent. This is the evidence for when to depart from that, with numbers.',
+ sections:[
+  {h:'The experiment',html:`<p>Hugging Face published a study in December 2026 comparing three ways to spend the same budget:</p><ul><li><b>Solo.</b> One agent gets the whole budget.</li><li><b>Independent vote.</b> Four agents work separately and the most common answer wins.</li><li><b>Communicating team.</b> Four agents post what they know to a shared message board, then vote.</li></ul>`},
+  {h:'When talking won',html:`<p>When the facts needed were split across the agents, so that no one agent held enough to answer, the team that shared notes clearly beat the independent vote. On one set of 60 questions it got 10 more right.</p><p>How they shared mattered a great deal. On a benchmark of hidden-information tasks, a plain shared board scored 36.9%, worse than voting. A protocol in which agents forwarded specific facts to each other scored 95.9%.</p>`},
+  {h:'When talking did nothing',html:`<p>When every agent saw the same information, debate, shared boards and coordinators did no better than simply voting. On a math benchmark, a single agent and an eight-agent organization reached the same score, 96.7%. The organization finished in about 10 minutes against about 32 for the single agent working through the problems in sequence.</p>`},
+  {h:'The rule',html:`<p>Three questions before building a team of agents:</p><ol><li>Does each agent have access to something the others lack? If not, you are paying for conversation.</li><li>Is the gain speed or quality? Parallel agents can be faster without being better.</li><li>What is the comparison? A team should be measured against the same number of agents working independently, since that is the cheaper way to get parallel speed.</li></ol>`}
+ ],
+ numbers:{rows:[['Split information: team with message board against independent vote','10 more correct of 60'],['Hidden-information tasks, plain shared board','36.9%'],['Same tasks, agents forwarding specific facts','95.9%'],['Math benchmark, single agent and eight-agent organization','96.7% each'],['Time taken','About 32 minutes solo, about 10 for the organization']],note:'Hugging Face\'s study, partly on small open models. The math result is cited from another lab\'s report.',src:'swarms'},
+ example:'A due-diligence task needs facts from legal, finance and engineering files, each behind separate access. Three agents, one per source, sharing specific findings, fits the evidence. A team of five agents all reading the same contract does not.',
+ limits:'The study uses puzzle-style tasks. Real work is messier, and the cost of coordination tends to be higher than in a benchmark.',
+ line:'Multiple agents earn their cost when the knowledge is split between them. If they all see the same thing, use one, or run several independently and vote.',
+ quiz:[
+  {q:'When did agents sharing notes clearly beat independent voting?',options:['When every agent saw the same information','When the needed facts were split across agents','Never'],right:1,why:'Communication pays when no single agent holds enough to answer.'},
+  {q:'A plain shared board scored 36.9% and a fact-forwarding protocol scored 95.9%. What does that show?',options:['How agents communicate matters as much as whether they do','Boards always fail','Voting is useless'],right:0,why:'An unstructured board was worse than not talking. A specific protocol was far better.'},
+  {q:'What should a multi-agent setup be compared against?',options:['Nothing','The same number of agents working independently','A person with a spreadsheet'],right:1,why:'Independent parallel runs are the cheap alternative. A team has to beat that to justify coordination.'}
+ ],
+ sources:['swarms','fold'],terms:['Agent','Subagent','Context window']}
 ]
 
 ;(()=>{const order=MODULES.map(m=>m.id);LESSONS.sort((a,b)=>order.indexOf(a.module)-order.indexOf(b.module))})()
